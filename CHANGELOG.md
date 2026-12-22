@@ -110,6 +110,11 @@ shared.css            OLD stylesheet, only used by homepage.html
 - `/news` redesigned: today's warnings and Kerry forecast, stories as cards with a topic and a one-line summary, the next events, National Park notices, and picks for the month from our own guides.
 - The collector reads two pages of the Killarney Advertiser's feed (18 stories instead of 8) and keeps stories for 60 days.
 
+### 2026-12-22 — Lake shore locations corrected
+- Ross Castle is on Lough Leane's eastern shore, the town side, where Ross Island meets the mainland. The Three Lakes and Ross Island guides said western shore, and Ross Island put it at the tip. Checked against Heritage Ireland's map location and Google Maps.
+- Killarney Golf & Fishing Club is on the northern shore, not the western (Discover Ireland's map location).
+- Reenadinna Yew Wood is on the Muckross Peninsula, between Muckross Lake and Lough Leane (Ancient Yew Group).
+
 ### 2026-12-22 — Old Cloudflare project deleted
 - Removed the `www.killarney.ai` custom domain from the old `killarney-ai` Pages project in the second Cloudflare account (Bart's personal login) and deleted that project. The live site was unaffected: www still serves the project in the killarneyai@gmail.com account, and `killarney.ai` still 301s to www.
 
