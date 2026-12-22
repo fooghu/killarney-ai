@@ -107,6 +107,10 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 ## Changelog
 
+### Gap of Dunloe guide rewritten (first of ten)
+- Now a step-by-step guide: which way suits you, how to get back, the route, winter, and links to boat and tour companies (alphabetical, not ranked).
+- Uses Bart's own advice to guests. Prices, times and seasons come from the companies' websites, read on 22 December 2026: check them again each spring.
+
 ### Honest dates and a privacy page
 - "Updated <month>" is gone from every guide, the hidden page data and the sitemap. A guide shows "Checked on <date>, by visit" (or phone) only when it is listed in `tools/checked-dates.json`. The list starts empty.
 - About no longer says every fact is verified by a local. It says what a "Checked on" date means and that some pages have not been checked yet.
