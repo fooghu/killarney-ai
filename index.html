@@ -205,15 +205,37 @@
   <img class="hero-photo" src="/img-sunset.jpg" alt="Sunset over Lough Leane with the mountains of Killarney National Park" fetchpriority="high">
   <canvas id="terrain" aria-hidden="true"></canvas>
   <div class="pins" aria-label="Places on the map">
-    <a class="map-pin town" href="/eat-drink/town-laneways" data-lon="-9.504" data-lat="52.059"><span>Killarney town</span><i></i></a>
+    <!-- level 1: overview -->
+    <a class="map-pin town" href="/eat-drink/town-laneways" data-lon="-9.507" data-lat="52.0605" data-lift="0.14"><span>Killarney town</span><i></i></a>
     <a class="map-pin" href="/discover/macgillycuddys-reeks" data-lon="-9.742" data-lat="51.999"><span>Carrauntoohil</span><i></i></a>
-    <a class="map-pin" href="/discover/gap-of-dunloe" data-lon="-9.645" data-lat="52.025"><span>Gap of Dunloe</span><i></i></a>
+    <a class="map-pin" href="/discover/gap-of-dunloe" data-lon="-9.649" data-lat="52.014"><span>Gap of Dunloe</span><i></i></a>
     <a class="map-pin" href="/discover/three-lakes" data-lon="-9.585" data-lat="52.048"><span>Lough Leane</span><i></i></a>
-    <a class="map-pin minor" href="/heritage/ross-island" data-lon="-9.531" data-lat="52.043"><span>Ross Castle</span><i></i></a>
     <a class="map-pin" href="/discover/torc-waterfall" data-lon="-9.508" data-lat="52.000"><span>Torc Waterfall</span><i></i></a>
-    <a class="map-pin minor" href="/discover/muckross-gardens" data-lon="-9.503" data-lat="52.020"><span>Muckross House</span><i></i></a>
+    <a class="map-pin minor" href="/heritage/ross-island" data-lon="-9.5318" data-lat="52.0427" data-lift="0.17"><span>Ross Castle</span><i></i></a>
+    <a class="map-pin minor" href="/discover/muckross-gardens" data-lon="-9.503" data-lat="52.0185" data-lift="0.12"><span>Muckross House</span><i></i></a>
     <a class="map-pin minor" href="/discover/ladies-view" data-lon="-9.592" data-lat="51.962"><span>Ladies View</span><i></i></a>
     <a class="map-pin minor" href="/discover/black-valley" data-lon="-9.665" data-lat="51.978"><span>Black Valley</span><i></i></a>
+    <!-- level 2: zoomed to an area -->
+    <a class="map-pin" data-level="2" href="/heritage/muckross-abbey" data-lon="-9.504" data-lat="52.0307" data-lift="0.1"><span>Muckross Abbey</span><i></i></a>
+    <a class="map-pin" data-level="2" href="/heritage/innisfallen-island" data-lon="-9.552" data-lat="52.0505"><span>Innisfallen Island</span><i></i></a>
+    <a class="map-pin" data-level="2" href="/heritage/aghadoe" data-lon="-9.553" data-lat="52.0715" data-lift="0.1"><span>Aghadoe</span><i></i></a>
+    <a class="map-pin" data-level="2" href="/discover/purple-mountain" data-lon="-9.625" data-lat="52.012"><span>Purple Mountain</span><i></i></a>
+    <a class="map-pin" data-level="2" href="/discover/three-lakes" data-lon="-9.535" data-lat="52.012"><span>Muckross Lake</span><i></i></a>
+    <a class="map-pin" data-level="2" href="/discover/three-lakes" data-lon="-9.603" data-lat="51.985"><span>Upper Lake</span><i></i></a>
+    <a class="map-pin" data-level="2" href="/discover/reenadinna-yew-wood" data-lon="-9.522" data-lat="52.021"><span>Reenadinna Yew Wood</span><i></i></a>
+    <a class="map-pin" data-level="2" href="/activities/golf" data-lon="-9.548" data-lat="52.058"><span>Golf by the lake</span><i></i></a>
+    <span class="map-pin info" data-level="2" data-lon="-9.637" data-lat="52.041"><span>Kate Kearney's Cottage</span><i></i></span>
+    <span class="map-pin info" data-level="2" data-lon="-9.538" data-lat="52.008"><span>Meeting of the Waters</span><i></i></span>
+    <span class="map-pin info" data-level="2" data-lon="-9.636" data-lat="51.983"><span>Lord Brandon's Cottage</span><i></i></span>
+    <span class="map-pin info" data-level="2" data-lon="-9.482" data-lat="51.958"><span>Mangerton</span><i></i></span>
+    <!-- level 3: in town -->
+    <span class="map-pin info" data-level="3" data-lon="-9.516" data-lat="52.0597" data-lift="0.2"><span>St Mary's Cathedral</span><i></i></span>
+    <span class="map-pin info" data-level="3" data-lon="-9.5125" data-lat="52.0587" data-lift="0.07"><span>Killarney House &amp; Gardens</span><i></i></span>
+    <span class="map-pin info" data-level="3" data-lon="-9.501" data-lat="52.0594" data-lift="0.06"><span>Train &amp; bus station</span><i></i></span>
+    <a class="map-pin" data-level="3" href="/eat-drink/live-music-pubs" data-lon="-9.5072" data-lat="52.0612" data-lift="0.07"><span>Pubs &amp; trad music</span><i></i></a>
+    <a class="map-pin" data-level="3" href="/eat-drink/restaurants" data-lon="-9.5045" data-lat="52.0596" data-lift="0.07"><span>Restaurants</span><i></i></a>
+    <a class="map-pin" data-level="3" href="/activities/jaunting-car" data-lon="-9.5085" data-lat="52.0578" data-lift="0.06"><span>Jaunting cars</span><i></i></a>
+    <a class="map-pin" data-level="3" href="/eat-drink/top-5-coffee" data-lon="-9.5068" data-lat="52.0585" data-lift="0.07"><span>Coffee</span><i></i></a>
   </div>
   <div class="hero-shade"></div>
 
@@ -237,7 +259,24 @@
 
   <div class="hero-foot wrap">
     <span class="pill"><span class="pill-dot"></span><span data-weather="short">Killarney, County Kerry</span></span>
-    <span class="hint">Tap a place on the map to explore</span>
+    <button class="map-open" type="button" data-map-open><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Explore the 3D map</button>
+  </div>
+
+  <!-- Map mode controls -->
+  <div class="map-ui" aria-label="Map controls">
+    <button class="map-close" type="button" data-map-close aria-label="Close map"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Back</span></button>
+    <div class="map-zoom">
+      <button type="button" data-map-zoom="0.7" aria-label="Zoom in">+</button>
+      <button type="button" data-map-zoom="1.4" aria-label="Zoom out">−</button>
+    </div>
+    <div class="map-views" role="group" aria-label="Jump to an area">
+      <button type="button" data-map-view="overview">Overview</button>
+      <button type="button" data-map-view="town">Town</button>
+      <button type="button" data-map-view="lakes">Lakes &amp; Ross Castle</button>
+      <button type="button" data-map-view="muckross">Muckross &amp; Torc</button>
+      <button type="button" data-map-view="gap">Gap of Dunloe</button>
+    </div>
+    <p class="map-help">Drag to move · scroll or pinch to zoom · right-drag or two fingers to turn</p>
   </div>
 </section>
 
