@@ -13,7 +13,7 @@ memory of past work) pick up the site from GitHub alone.
 | Source | this repo, `fooghu/killarney-ai` (public) |
 | Hosting | **Cloudflare Pages**, project `killarney-ai` in the Cloudflare account **killarneyai@gmail.com** (test address `https://killarney-ai-d8k.pages.dev`), connected to this repo. Every push to `main` deploys in about 1 minute. A push to any other branch builds an unlisted (but public) preview at `https://<hash>.killarney-ai-d8k.pages.dev`. |
 | Domain & DNS | `killarney.ai` is registered at **Wix**. Since 22 Dec 2026 its nameservers point to Cloudflare (`jasper.ns.cloudflare.com`, `olga.ns.cloudflare.com`), and DNS is managed in the killarneyai@gmail.com Cloudflare account. The DNS records are `www` (a CNAME to `killarney-ai-d8k.pages.dev`, proxied) and `killarney.ai` (an A record to 192.0.2.1, proxied, a placeholder only). The redirect rule "killarney.ai to www" (Rules › Redirect Rules) 301s `http(s)://killarney.ai/*` to `https://www.killarney.ai/…`. An older Pages project in a second Cloudflare account is disconnected from GitHub and due to be deleted. |
-| Caching | `_headers`: photos and icons are cached for 30 days, CSS/JS for 1 hour. If you replace a photo, use a new file name. |
+| Caching | `_headers`: photos and icons are cached for 30 days, CSS/JS for 1 hour. Cloudflare itself stretches CSS/JS to 4 hours, so pages link to them with a version (`/js/site.js?v=…`) that changes with every edit. **After editing anything in `css/` or `js/`, run `node tools/seo-pass.mjs`**, or visitors keep the old files. If you replace a photo, use a new file name. |
 | Build step | None. Plain HTML/CSS/JS, served as-is. Clean URLs: `/discover/torc-waterfall` serves `discover/torc-waterfall.html`. |
 | Newsletter | `functions/subscribe.js` (Cloudflare Pages Function) forwards signups to Web3Forms. The form posts to `/subscribe`. |
 | Redirects | `_redirects` (Cloudflare format) |
@@ -31,6 +31,7 @@ data/search.json      Text of every guide for the search. Generated, don't edit 
 js/terrain.js         The 3D map (plain WebGL, no library)
 tools/redesign.mjs    Applies the shared header/menus/footer to every guide page
 tools/seo-pass.mjs    Titles, descriptions, social tags, canonical, structured data, byline, sitemap lastmod
+tools/version-assets.mjs  Puts the version on CSS/JS links (seo-pass runs it for you)
 tools/search-index.mjs  Builds data/search.json (seo-pass runs it for you)
 tools/search-names.json Short name and extra search words per page (optional)
 tools/search-test.mjs   Search tests
@@ -99,6 +100,10 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — Visitors get new CSS and JS straight away
+- After the last two releases the live site kept serving older copies of `site.js` and `site.css` from Cloudflare's cache, so the new search and the homepage "What's on" strip didn't work for visitors.
+- CSS and JS links now carry a version that changes with every edit, so a new release shows at once.
 
 ### 2026-12-22 — Full search
 - Search now looks through the full text of every guide, the upcoming events and the current headlines. Before, it only knew page titles and a few keywords.

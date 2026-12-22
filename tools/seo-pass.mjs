@@ -135,6 +135,10 @@ sm = sm.replace(/(<loc>([^<]+)<\/loc>)/g, (m, loc, u) => {
 fs.writeFileSync(smFile, sm);
 console.log(`SEO pass: ${changed} pages updated, sitemap lastmod set.`);
 
+// CSS/JS links get a version, so visitors never keep old files after a release
+const { versionAssets } = await import('./version-assets.mjs');
+versionAssets();
+
 // Search index: always built from the finished pages
 const { writeIndex } = await import('./search-index.mjs');
 writeIndex();

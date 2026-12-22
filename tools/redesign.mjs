@@ -70,7 +70,7 @@ for (const file of pages) {
   h = h.replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>/g, '');
   h = h.replace(/\s*<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/g, '');
   h = h.replace(/\s*<link rel="stylesheet" href="[./]*shared\.css">/g, '');
-  h = h.replace(/\s*<link rel="stylesheet" href="\/css\/(site|pages)\.css">/g, '');
+  h = h.replace(/\s*<link rel="stylesheet" href="\/css\/(site|pages)\.css(\?v=\w+)?">/g, '');
   h = h.replace(/\s*<link rel="icon" href="\/favicon\.svg"[^>]*>/g, '').replace(/\s*<meta name="theme-color"[^>]*>/g, '');
   h = h.replace(/\s*<script type="application\/ld\+json" data-auto="breadcrumb">[\s\S]*?<\/script>/g, '');
   h = h.replace(/'Playfair Display'(\s*,\s*(Georgia\s*,\s*)?serif)?/g, 'var(--display)');

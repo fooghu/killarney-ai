@@ -1,6 +1,7 @@
 /* killarney.ai — shared behaviour: theme, navigation, search, live info. */
 (function () {
   'use strict';
+  const VERSION = new URL(document.currentScript.src).search; // ?v=…, set by tools/version-assets.mjs
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -33,10 +34,10 @@
   // ── Search: guides, events and news. The engine and its data load on first use. ──
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let engine = null;
-  const loadSearch = () => engine ||= import('/js/search.js').then(async m => {
+  const loadSearch = () => engine ||= import('/js/search.js' + VERSION).then(async m => {
     const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
     const live = json('/api/search').catch(() => ({}));
-    const pages = await json('/data/search.json');
+    const pages = await json('/data/search.json' + VERSION);
     const e = { search: m.createSearch(pages), html: m.resultsHtml };
     live.then(l => { e.search = m.createSearch(pages, l); dispatchEvent(new Event('search-live')); });
     return e;
