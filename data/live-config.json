@@ -1,0 +1,16 @@
+{
+  "sources": [
+    { "name": "Killarney Advertiser", "feed": "https://killarneyadvertiser.ie/feed/", "mustMention": false },
+    { "name": "Killarney National Park", "feed": "https://www.nationalparks.ie/category/killarney/feed/", "mustMention": false }
+  ],
+  "maxAgeDays": 45,
+  "maxItems": 30,
+  "blockWords": [
+    "died", "dies", "dead", "death", "deaths", "fatal", "fatally", "funeral", "tragedy", "tragic", "tragically", "mourn", "mourning", "mourns", "condolences", "obituary", "rip", "the late",
+    "drowned", "drowning", "suicide", "killed", "murder", "manslaughter", "inquest", "coroner",
+    "court", "courts", "judge", "jury", "jail", "jailed", "prison", "sentenced", "sentence", "convicted", "conviction", "trial", "charged", "accused", "pleaded", "bail", "arrest", "arrested",
+    "assault", "assaulted", "rape", "sexual", "abuse", "abused", "stabbing", "stabbed", "robbery", "burglary", "drugs", "cocaine", "cannabis",
+    "missing person", "missing man", "missing woman", "missing teenager", "critical condition", "serious injuries", "seriously injured"
+  ],
+  "hiddenLinks": []
+}

@@ -1,0 +1,31 @@
+# Collects news headlines and event listings every 2 hours.
+# The result is saved to the separate "live-data" branch, which the website reads.
+# It never touches "main", so it never publishes the site itself.
+name: Update news and events
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: live-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: |
+          git fetch --depth=1 origin live-data && git show FETCH_HEAD:live.json > /tmp/previous.json || cp data/live.json /tmp/previous.json
+          node tools/live/update.mjs /tmp/live.json /tmp/previous.json
+      - name: Save to the live-data branch
+        run: |
+          # One commit, replaced each time, so the branch never grows.
+          # [CF-Pages-Skip] stops Cloudflare building a preview for it.
+          git checkout --orphan live-data
+          git rm -rfq --cached .
+          cp /tmp/live.json live.json
+          git add -f live.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm '[CF-Pages-Skip] Update news and events'
+          git push -f origin live-data

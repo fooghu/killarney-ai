@@ -40,7 +40,7 @@ const pages = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const rel = path.posix.join(dir, e.name);
-    if (e.isDirectory()) { if (!/^(\.git|css|js|tools|seo|functions|node_modules)$/.test(e.name)) walk(rel); }
+    if (e.isDirectory()) { if (!/^(\.git|css|js|tools|seo|functions|data|node_modules)$/.test(e.name)) walk(rel); }
     else if (e.name.endsWith('.html') && !['index.html', 'homepage.html', '404.html'].includes(rel)) pages.push(rel);
   }
 })('');

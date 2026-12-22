@@ -35,6 +35,14 @@ seo/baseline.sh       SEO snapshot script (crawls the live sitemap)
 seo/baseline-2026-12-22.tsv   "Before" SEO snapshot, taken just before the redesign
 seo/audit.mjs         Full SEO audit (node seo/audit.mjs) → seo/audit-<date>.json/.tsv
 seo/report-2026-12-22.md      SEO analysis + prioritised to-do list (read this for SEO work)
+whats-on.html, news.html   Live pages. The parts between <!--live:…--> markers are filled in on Cloudflare
+functions/_lib/live.js     Loads the live data and builds the HTML for /whats-on, /news and /api/live
+functions/news.js, whats-on.js, api/live.js   The three routes (api/live feeds the homepage strip)
+tools/live/                Collector for headlines and events (update.mjs, parse.mjs) and its tests (test.mjs)
+data/live-config.json      News sources, blocked words, hidden links
+data/festivals.json        Our own festivals with confirmed dates, shown on /whats-on
+data/live.json             Fallback copy of the live data, used only if the live-data branch can't be read
+.github/workflows/live-data.yml   Runs the collector every 2 hours
 icons.svg             Line-icon sprite used by cards (#gap, #waterfall, #abbey, …)
 discover/ heritage/ activities/ eat-drink/ events/   The guides (one .html each)
 discover.html heritage.html activities.html eat-drink.html events.html about.html   Section hubs
@@ -56,6 +64,16 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 **Change the menu or footer.** Edit them in `index.html` only, then run `node tools/redesign.mjs`. It copies them into every page.
 
+**News and What's on (self-updating).**
+- *How it works:* every 2 hours GitHub Actions runs `tools/live/update.mjs`, which saves headlines and events to the separate `live-data` branch. It never commits to `main`, so it never publishes the site. The pages read that branch on each visit (cached 10 minutes). Weather warnings come straight from Met Éireann (cached 5 minutes). Past events and expired warnings drop off by themselves. If a source fails, its last good data stays.
+- *Hide a headline:* add its link to `hiddenLinks` in `data/live-config.json` and publish. It goes at the next update, or at once if you run the update by hand.
+- *Block a topic:* add a word to `blockWords` in the same file. Stories about deaths, crime and court cases are already blocked.
+- *Add a source:* add its RSS feed to `sources`, after checking that its terms allow it. We show headline, source, date and link only, never article text or photos.
+- *Add a festival:* once its dates are confirmed, add it to `data/festivals.json`.
+- *Run an update by hand:* GitHub › Actions › "Update news and events" › Run workflow. A red run means every source failed; yellow warnings name the one that did.
+- *Tests:* `node --test tools/live/test.mjs`. To preview with the functions: `npx wrangler pages dev .` from the repo folder.
+- *Sources left out on purpose:* killarneytoday.com (hardly any new posts since May 2026), RTÉ (feeds are for personal, non-commercial use only) and Radio Kerry (terms don't allow copying) unless they give permission. Kerry County Council has no dated news feed, so we link to its road closures page.
+
 **Preview locally.** Any static server works, for example `npx serve .`. Clean URLs need a server that maps `/x` to `x.html`; without one, open the `.html` paths directly.
 
 **Undo a bad release.** Run `git revert <commit>` and `git push`, and Cloudflare redeploys. Or in the Cloudflare dashboard (killarneyai@gmail.com), go to Workers & Pages › killarney-ai › Deployments and roll back.
@@ -70,6 +88,12 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — News and What's on this week
+- New pages `/news` and `/whats-on` that update themselves (see "News and What's on" above), linked from the menus, footer, search and sitemap.
+- Homepage strip with weather warnings, the next events and the latest headlines. It stays hidden if there's nothing to show.
+- Events: Fáilte Ireland open data (CC BY 4.0), within 35 km of Killarney; anything beyond 12 km is labelled "Nearby".
+- Fixed a script error in `js/site.js` that stopped the live weather, daylight times and newsletter message from working on every page.
 
 ### 2026-12-22 — SEO pass and Cloudflare move
 **The six "almost top 5" pages** (from Search Console data):
@@ -161,6 +185,7 @@ The full prioritised SEO list is in `seo/report-2026-12-22.md` §7.
   - new pages: Ross Castle, Ring of Kerry, lake boat tours, itineraries, getting here, where to stay.
 
 - **SEO after-report.** Re-run `seo/baseline.sh` in about 3–4 weeks (mid-January 2027) and compare it with `seo/baseline-2026-12-22.tsv`. Add Google Search Console data (rankings, clicks, impressions); the site is already verified there.
+- **Ask Radio Kerry for permission** to list its Killarney headlines on `/news`. If they agree, add their feed to `data/live-config.json`.
 - **Test on real phones.** The 3D map has so far been tested in desktop Chrome and phone-sized Chrome screenshots, not yet in iPhone Safari.
 - **Real photos** for Gap of Dunloe, Torc Waterfall, Muckross Abbey, Ladies View and Innisfallen, which show icons for now. Note that the Torc guide's hero is a general woodland photo.
 - **Faster images:** smaller WebP versions of the photos (currently 150–400 KB JPEGs).
