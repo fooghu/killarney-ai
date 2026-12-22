@@ -110,9 +110,10 @@ Steps 1 and 2 of the audit plan. Every correction has a source link on its page.
 - **Safety.** The swimming texts no longer call the lakes clean and now warn about algae. The Gap of Dunloe is no longer described as closed to traffic. The Reeks and Hiking guides show 112 / 999 and link to Kerry Mountain Rescue.
 - **Removed pages.** Pan Celtic (Carlow hosts it in 2026 and 2027) and Killarney Junction (no trace of it found). Both addresses redirect to `/events`, which has one line on Pan Celtic. To bring one back, restore its file from git and remove its lines from `_redirects`.
 - **Removed listing.** Jam café (closed October 2022). The coffee guide no longer says "Top 5"; its address is unchanged.
+- **Hidden until checked.** The Smoke House, The Stonechat and Café Mocha: it is not known whether they are open. Each card is still in its page inside a `<!-- hidden until checked: … -->` comment. To bring one back, remove the comment marks around it and run `node tools/seo-pass.mjs`.
 - **Corrected.** Wander Wild (April, not September), Killarney Races (four meetings in 2026, left-handed track), King Puck's hours on the platform, parade time, the park's highest point, woodpeckers, O'Connor's street, the Irish Open course, the cinemas, kayak permits and one-way cycle routes.
 - **"Updated" dates were left alone on purpose.** `tools/page-dates.json` was not changed, because the rest of each page has not been checked. Step 3 of the plan replaces these dates with real "Checked on" dates.
-- **To do:** ring or visit every food and pub listing (The Smoke House, Café Mocha and The Stonechat first), add the 2027 race dates and parade time when announced, and ask a ranger which way round Muckross is one-way.
+- **To do:** ring or visit every food and pub listing (the three hidden ones first), add the 2027 race dates and parade time when announced, and ask a ranger which way round Muckross is one-way.
 
 ### 2026-12-22 — One events page, richer news page
 - What's on and Events are now one page, `/events`: this week's listings first, later dates folded away by month, then the yearly festivals. `/whats-on` redirects there. The festival guides are unchanged.

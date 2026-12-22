@@ -44,6 +44,7 @@ export function buildIndex() {
       .replace(/<section class="hero">[\s\S]*?<\/section>/, '')
       .replace(/<div class="breadcrumb">[\s\S]*?<\/div>/, '').replace(/<p class="byline">[\s\S]*?<\/p>/, '')
       .replace(/<!--live:(\w+)-->[\s\S]*?<!--\/live:\1-->/g, '').replace(/<p class="live-more">[\s\S]*?<\/p>/g, '')
+      .replace(/<!--[\s\S]*?-->/g, '') // e.g. listings hidden until checked
       .replace(/<div class="pull-quote">[\s\S]*?<\/div>/g, '').replace(/<span class="tip-icon">[^<]*<\/span>/g, '')
       // Cards that lead to another guide: that guide is in the index itself
       .replace(/<a\b[^>]*class="(?:pillar|event)-card"[^>]*>[\s\S]*?<\/a>/g, '');
