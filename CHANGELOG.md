@@ -28,6 +28,8 @@ js/terrain.js         The 3D map (plain WebGL, no library)
 tools/redesign.mjs    Applies the shared header/menus/footer to every guide page
 seo/baseline.sh       SEO snapshot script (crawls the live sitemap)
 seo/baseline-2026-12-22.tsv   "Before" SEO snapshot, taken just before the redesign
+seo/audit.mjs         Full SEO audit (node seo/audit.mjs) → seo/audit-<date>.json/.tsv
+seo/report-2026-12-22.md      SEO analysis + prioritised to-do list (read this for SEO work)
 icons.svg             Line-icon sprite used by cards (#gap, #waterfall, #abbey, …)
 discover/ heritage/ activities/ eat-drink/ events/   The guides (one .html each)
 discover.html heritage.html activities.html eat-drink.html events.html about.html   Section hubs
@@ -59,6 +61,17 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — SEO analysis
+- Full audit of the live site after the redesign: `seo/report-2026-12-22.md` (findings and order of work), with raw data in `seo/audit-2026-12-22.*` and the re-runnable script `seo/audit.mjs`. No changes to the site itself.
+- Key findings:
+  - the bare domain `killarney.ai` is broken;
+  - the site barely shows in search yet;
+  - 27 titles and 40 descriptions are too long;
+  - the hub pages are thin;
+  - `/activities` canonical bug;
+  - no Event or TouristAttraction structured data on most pages;
+  - heavy images and no caching.
 
 ### 2026-12-22 — v2 redesign (live)
 **Homepage**
@@ -103,6 +116,21 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Open items / ideas
+
+The full prioritised SEO list is in `seo/report-2026-12-22.md` §7.
+
+- **Bare domain broken (urgent).** `killarney.ai` without www has its DNS at Wix (ns4/ns5.wixdns.net), with an A record of 192.0.2.1, a dead placeholder address. Move DNS to Cloudflare, add `killarney.ai` as a Pages custom domain, and 301 it to www. Needs the owner's Wix and Cloudflare logins.
+- **Search Console:** submit the sitemap, check indexing, request indexing for the homepage and hubs.
+- **Quick SEO fixes:**
+  - `/activities` canonical (currently points to `.html`);
+  - shorter titles and descriptions;
+  - sitemap `lastmod`;
+  - TouristAttraction and Event structured data;
+  - author line and "Last updated" on guides;
+  - `_headers` caching.
+- **Content:**
+  - expand `/activities` into a full "Things to do in Killarney" guide, then the other hubs;
+  - new pages: Ross Castle, Ring of Kerry, lake boat tours, itineraries, getting here, where to stay.
 
 - **SEO after-report.** Re-run `seo/baseline.sh` in about 3–4 weeks (mid-January 2027) and compare it with `seo/baseline-2026-12-22.tsv`. Add Google Search Console data (rankings, clicks, impressions); the site is already verified there.
 - **Test on real phones.** The 3D map has so far been tested in desktop Chrome and phone-sized Chrome screenshots, not yet in iPhone Safari.

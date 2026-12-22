@@ -1,0 +1,1854 @@
+{
+  "base": "https://www.killarney.ai",
+  "date": "2026-12-22",
+  "hasLastmod": false,
+  "sitemapUrls": 47,
+  "pages": [
+    {
+      "url": "https://www.killarney.ai/",
+      "path": "/",
+      "status": 200,
+      "ms": 52,
+      "kb": 37,
+      "title": "Killarney Travel Guide — Things to Do, Kerry | killarney.ai",
+      "desc": "The independent guide to Killarney, County Kerry: the National Park, Gap of Dunloe, lakes, heritage, food, activities and events, with live weather.",
+      "h1": [
+        "Lakes, mountains 4,500 years of stories"
+      ],
+      "h2": 6,
+      "canonical": "https://www.killarney.ai/",
+      "ogImage": "https://www.killarney.ai/img-sunset.jpg",
+      "ogTitle": true,
+      "robots": "",
+      "ld": [
+        "WebSite",
+        "TouristDestination"
+      ],
+      "words": 662,
+      "imgs": 9,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 2,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-sunset.jpg",
+        "/img-park.jpg",
+        "/img-ross-island.jpg",
+        "/img-forest.jpg",
+        "/img-eat-drink.jpg",
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/eat-drink/town-laneways",
+        "/discover/macgillycuddys-reeks",
+        "/discover/gap-of-dunloe",
+        "/discover/three-lakes",
+        "/discover/torc-waterfall",
+        "/heritage/ross-island",
+        "/discover/muckross-gardens",
+        "/discover/ladies-view",
+        "/discover/black-valley",
+        "/heritage/muckross-abbey",
+        "/heritage/innisfallen-island",
+        "/heritage/aghadoe",
+        "/discover/purple-mountain",
+        "/discover/reenadinna-yew-wood",
+        "/activities/golf",
+        "/eat-drink/live-music-pubs",
+        "/eat-drink/restaurants",
+        "/activities/jaunting-car",
+        "/eat-drink/top-5-coffee",
+        "/discover",
+        "/heritage",
+        "/activities",
+        "/eat-drink",
+        "/events",
+        "/discover/national-park",
+        "/activities/wellness",
+        "/activities/hiking",
+        "/activities/cycling",
+        "/activities/watersports",
+        "/activities/family",
+        "/discover/wildlife",
+        "/eat-drink/top-10-bars",
+        "/events/st-patricks-day",
+        "/events/pan-celtic",
+        "/events/killarney-races",
+        "/events/puck-fair",
+        "/events/wander-wild",
+        "/events/killarney-junction",
+        "/events/christmas-killarney"
+      ],
+      "inlinks": 46
+    },
+    {
+      "url": "https://www.killarney.ai/discover",
+      "path": "/discover",
+      "status": 200,
+      "ms": 181,
+      "kb": 26,
+      "title": "Discover Killarney — Nature, Landscapes & the National Park",
+      "desc": "Discover Killarney's natural world — the National Park, three glacial lakes, Gap of Dunloe, Torc Waterfall, MacGillycuddy's Reeks and Ireland's highest peak.",
+      "h1": [
+        "Discover Killarney"
+      ],
+      "h2": 1,
+      "canonical": "https://www.killarney.ai/discover",
+      "ogImage": "https://www.killarney.ai/img-park.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 421,
+      "imgs": 3,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 2,
+      "imgSrcs": [
+        "/img-park.jpg",
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover/national-park",
+        "/discover/three-lakes",
+        "/discover/wildlife",
+        "/discover/gap-of-dunloe",
+        "/discover/torc-waterfall",
+        "/discover/ladies-view",
+        "/discover/black-valley",
+        "/discover/macgillycuddys-reeks",
+        "/discover/purple-mountain",
+        "/discover/killarneywood",
+        "/discover/reenadinna-yew-wood",
+        "/discover/muckross-gardens"
+      ],
+      "inlinks": 14
+    },
+    {
+      "url": "https://www.killarney.ai/discover/national-park",
+      "path": "/discover/national-park",
+      "status": 200,
+      "ms": 231,
+      "kb": 28,
+      "title": "Killarney National Park — Ireland's Oldest National Park",
+      "desc": "Killarney National Park covers 26,000 acres of ancient oak woodland, glacial lakes and mountain terrain. Ireland's first UNESCO Biosphere Reserve and home to the country's only wild native red deer herd.",
+      "h1": [
+        "Killarney National Park"
+      ],
+      "h2": 6,
+      "canonical": "https://www.killarney.ai/discover/national-park",
+      "ogImage": "https://www.killarney.ai/img-park.jpg",
+      "ogTitle": true,
+      "robots": "",
+      "ld": [
+        "TouristAttraction",
+        "BreadcrumbList"
+      ],
+      "words": 809,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 1,
+      "imgSrcs": [
+        "/img-park.jpg",
+        "/img-sunset.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/gap-of-dunloe",
+        "/discover/torc-waterfall",
+        "/heritage/muckross-abbey"
+      ],
+      "inlinks": 12
+    },
+    {
+      "url": "https://www.killarney.ai/discover/gap-of-dunloe",
+      "path": "/discover/gap-of-dunloe",
+      "status": 200,
+      "ms": 238,
+      "kb": 28,
+      "title": "Gap of Dunloe — Killarney's Most Dramatic Glacial Valley",
+      "desc": "The Gap of Dunloe is a narrow glacial mountain pass cutting through the MacGillycuddy's Reeks west of Killarney. Walk, cycle or take a jaunting car through one of Ireland's most spectacular landscapes.",
+      "h1": [
+        "Gap of Dunloe"
+      ],
+      "h2": 5,
+      "canonical": "https://www.killarney.ai/discover/gap-of-dunloe",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": true,
+      "robots": "",
+      "ld": [
+        "TouristAttraction",
+        "BreadcrumbList"
+      ],
+      "words": 786,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 1,
+      "imgSrcs": [
+        "/img-forest.jpg",
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/national-park",
+        "/discover/torc-waterfall",
+        "/discover/black-valley"
+      ],
+      "inlinks": 11
+    },
+    {
+      "url": "https://www.killarney.ai/discover/torc-waterfall",
+      "path": "/discover/torc-waterfall",
+      "status": 200,
+      "ms": 74,
+      "kb": 31,
+      "title": "Torc Waterfall — Killarney's Most Popular Short Walk",
+      "desc": "Torc Waterfall is one of Ireland's most visited waterfalls — a 15-minute walk through ancient oak woodland in Killarney National Park to a spectacular 20-metre cascade.",
+      "h1": [
+        "Torc Waterfall"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/discover/torc-waterfall",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": true,
+      "robots": "",
+      "ld": [
+        "TouristAttraction",
+        "BreadcrumbList"
+      ],
+      "words": 877,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 1,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/national-park",
+        "/discover/gap-of-dunloe",
+        "/discover/muckross-gardens"
+      ],
+      "inlinks": 7
+    },
+    {
+      "url": "https://www.killarney.ai/discover/three-lakes",
+      "path": "/discover/three-lakes",
+      "status": 200,
+      "ms": 228,
+      "kb": 25,
+      "title": "The Three Lakes of Killarney — Lough Leane, Muckross Lake & Upper Lake",
+      "desc": "The three glacial lakes of Killarney — Lough Leane, Muckross Lake and the Upper Lake — form the heart of Killarney National Park and one of Ireland's most iconic landscapes.",
+      "h1": [
+        "The Three Lakes"
+      ],
+      "h2": 5,
+      "canonical": "https://www.killarney.ai/discover/three-lakes",
+      "ogImage": "https://www.killarney.ai/img-sunset.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 731,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 1,
+      "imgSrcs": [
+        "/img-sunset.jpg",
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/national-park",
+        "/heritage/innisfallen-island",
+        "/discover/gap-of-dunloe"
+      ],
+      "inlinks": 10
+    },
+    {
+      "url": "https://www.killarney.ai/discover/ladies-view",
+      "path": "/discover/ladies-view",
+      "status": 200,
+      "ms": 217,
+      "kb": 24,
+      "title": "Ladies View & Moll's Gap — Killarney's Great Mountain Viewpoints",
+      "desc": "Ladies View and Moll's Gap are two of the most spectacular viewpoints in County Kerry — panoramic vistas over the Upper Lake and the MacGillycuddy's Reeks on the Ring of Kerry road.",
+      "h1": [
+        "Ladies View Moll's Gap"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/discover/ladies-view",
+      "ogImage": "https://www.killarney.ai/img-sunset.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 599,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 1,
+      "imgSrcs": [
+        "/img-sunset.jpg",
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/three-lakes",
+        "/discover/macgillycuddys-reeks",
+        "/discover/black-valley"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/discover/macgillycuddys-reeks",
+      "path": "/discover/macgillycuddys-reeks",
+      "status": 200,
+      "ms": 281,
+      "kb": 26,
+      "title": "MacGillycuddy's Reeks & Carrauntoohil — Ireland's Highest Mountains",
+      "desc": "MacGillycuddy's Reeks is Ireland's only alpine-style mountain range, home to Carrauntoohil — Ireland's highest peak at 1,038 metres. A serious but accessible challenge for hillwalkers near Killarney.",
+      "h1": [
+        "MacGillycuddy's Reeks"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/discover/macgillycuddys-reeks",
+      "ogImage": "https://www.killarney.ai/img-park.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 608,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/gap-of-dunloe",
+        "/discover/purple-mountain",
+        "/discover/national-park"
+      ],
+      "inlinks": 6
+    },
+    {
+      "url": "https://www.killarney.ai/discover/black-valley",
+      "path": "/discover/black-valley",
+      "status": 200,
+      "ms": 231,
+      "kb": 23,
+      "title": "Black Valley — Killarney's Most Remote and Beautiful Valley",
+      "desc": "The Black Valley is one of the most remote and beautiful places in Kerry — a glacial valley surrounded by high moorland, the last in Ireland to receive electricity, and a world away from the tourist trail.",
+      "h1": [
+        "Black Valley"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/discover/black-valley",
+      "ogImage": "https://www.killarney.ai/img-park.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 535,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/gap-of-dunloe",
+        "/discover/macgillycuddys-reeks",
+        "/discover/ladies-view"
+      ],
+      "inlinks": 5
+    },
+    {
+      "url": "https://www.killarney.ai/discover/wildlife",
+      "path": "/discover/wildlife",
+      "status": 200,
+      "ms": 157,
+      "kb": 23,
+      "title": "Wildlife of Killarney — Red Deer, White-Tailed Eagles & More",
+      "desc": "Killarney National Park is home to Ireland's only wild native red deer herd, reintroduced white-tailed eagles, otters, pine martens and rare bird species. A guide to the wildlife of Killarney.",
+      "h1": [
+        "Wildlife of Killarney"
+      ],
+      "h2": 1,
+      "canonical": "https://www.killarney.ai/discover/wildlife",
+      "ogImage": "https://www.killarney.ai/img-park.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 577,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/national-park",
+        "/discover/killarneywood",
+        "/discover/three-lakes"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/discover/reenadinna-yew-wood",
+      "path": "/discover/reenadinna-yew-wood",
+      "status": 200,
+      "ms": 223,
+      "kb": 22,
+      "title": "Reenadinna Yew Wood — One of Europe's Rarest Woodlands",
+      "desc": "Reenadinna Yew Wood is one of only three pure yew woodlands in Europe — ancient, atmospheric and unlike anywhere else in Ireland, growing on a limestone peninsula in Killarney National Park.",
+      "h1": [
+        "Reenadinna Yew Wood"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/discover/reenadinna-yew-wood",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 450,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/national-park",
+        "/discover/muckross-gardens",
+        "/discover/killarneywood"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/discover/killarneywood",
+      "path": "/discover/killarneywood",
+      "status": 200,
+      "ms": 204,
+      "kb": 21,
+      "title": "Killarneywood — Ancient Oak Woodland in Killarney National Park",
+      "desc": "Killarneywood is one of the last surviving examples of ancient Irish oak woodland — a living ecosystem largely unchanged for thousands of years in Killarney National Park.",
+      "h1": [
+        "Killarneywood"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/discover/killarneywood",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 400,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/national-park",
+        "/discover/wildlife",
+        "/discover/reenadinna-yew-wood"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/discover/muckross-gardens",
+      "path": "/discover/muckross-gardens",
+      "status": 200,
+      "ms": 235,
+      "kb": 22,
+      "title": "Muckross House & Gardens — Victorian Estate on the Lakes of Killarney",
+      "desc": "Muckross House is a Victorian mansion set in manicured gardens on the shores of Muckross Lake in Killarney National Park — with the MacGillycuddy's Reeks as a backdrop.",
+      "h1": [
+        "Muckross House Gardens"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/discover/muckross-gardens",
+      "ogImage": "https://www.killarney.ai/img-park.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 467,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/heritage/muckross-abbey",
+        "/discover/torc-waterfall",
+        "/discover/reenadinna-yew-wood"
+      ],
+      "inlinks": 5
+    },
+    {
+      "url": "https://www.killarney.ai/discover/purple-mountain",
+      "path": "/discover/purple-mountain",
+      "status": 200,
+      "ms": 173,
+      "kb": 22,
+      "title": "Purple Mountain — An Accessible Killarney Mountain Hike with Stunning Views",
+      "desc": "Purple Mountain offers one of the best accessible mountain hikes in Killarney — outstanding views over the Gap of Dunloe and Lough Leane without the challenge of the Reeks.",
+      "h1": [
+        "Purple Mountain"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/discover/purple-mountain",
+      "ogImage": "https://www.killarney.ai/img-park.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 483,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-park.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/discover/gap-of-dunloe",
+        "/discover/macgillycuddys-reeks",
+        "/discover/black-valley"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/heritage",
+      "path": "/heritage",
+      "status": 200,
+      "ms": 173,
+      "kb": 23,
+      "title": "Heritage — Celtic & Ancient History of Killarney",
+      "desc": "Discover the Celtic and ancient heritage of Killarney — Innisfallen Island monastery, Ross Island copper mines, Muckross Abbey, Aghadoe and ancient stone circles.",
+      "h1": [
+        "Heritage"
+      ],
+      "h2": 1,
+      "canonical": "https://www.killarney.ai/heritage",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 371,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg",
+        "/img-ross-island.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage/innisfallen-island",
+        "/heritage/muckross-abbey",
+        "/heritage/aghadoe",
+        "/heritage/ross-island",
+        "/heritage/kenmare-stone-circle",
+        "/heritage/ringforts-ogham",
+        "/heritage/puck-fair",
+        "/heritage/traditional-music"
+      ],
+      "inlinks": 10
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/innisfallen-island",
+      "path": "/heritage/innisfallen-island",
+      "status": 200,
+      "ms": 190,
+      "kb": 23,
+      "title": "Innisfallen Island — 7th Century Monastery on Lough Leane, Killarney",
+      "desc": "Innisfallen Island is one of Ireland's most important early Christian sites — a 7th century monastery on an island in Lough Leane where the Annals of Innisfallen were written over 400 years.",
+      "h1": [
+        "Innisfallen Island"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/heritage/innisfallen-island",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 551,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/discover/three-lakes",
+        "/heritage/muckross-abbey",
+        "/heritage/aghadoe"
+      ],
+      "inlinks": 7
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/muckross-abbey",
+      "path": "/heritage/muckross-abbey",
+      "status": 200,
+      "ms": 235,
+      "kb": 23,
+      "title": "Muckross Abbey — 15th Century Franciscan Friary in Killarney National Park",
+      "desc": "Muckross Abbey is a remarkably well-preserved 15th century Franciscan friary in Killarney National Park — with an ancient yew tree at its heart that is as old as the abbey itself.",
+      "h1": [
+        "Muckross Abbey"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/heritage/muckross-abbey",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 562,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/heritage/innisfallen-island",
+        "/heritage/aghadoe",
+        "/discover/muckross-gardens"
+      ],
+      "inlinks": 6
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/aghadoe",
+      "path": "/heritage/aghadoe",
+      "status": 200,
+      "ms": 224,
+      "kb": 23,
+      "title": "Aghadoe — Round Tower & Romanesque Church Overlooking the Killarney Lakes",
+      "desc": "Aghadoe is an early Christian hilltop site overlooking the Killarney lakes — with the remains of a round tower, Romanesque church and one of the finest views in Kerry.",
+      "h1": [
+        "Aghadoe"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/heritage/aghadoe",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 511,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/heritage/innisfallen-island",
+        "/heritage/muckross-abbey",
+        "/discover/three-lakes"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/ross-island",
+      "path": "/heritage/ross-island",
+      "status": 200,
+      "ms": 155,
+      "kb": 23,
+      "title": "Ross Island Copper Mines — 4,500 Year Old Bronze Age Mines in Killarney",
+      "desc": "Ross Island in Killarney National Park contains some of the oldest copper mines in Europe — worked by Bronze Age miners 4,500 years ago, they helped kickstart the Bronze Age in Ireland and Britain.",
+      "h1": [
+        "Ross Island Copper Mines"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/heritage/ross-island",
+      "ogImage": "https://www.killarney.ai/img-ross-island.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 560,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-ross-island.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/heritage/innisfallen-island",
+        "/heritage/kenmare-stone-circle",
+        "/discover/three-lakes"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/kenmare-stone-circle",
+      "path": "/heritage/kenmare-stone-circle",
+      "status": 200,
+      "ms": 159,
+      "kb": 23,
+      "title": "Kenmare Stone Circle — One of the Largest Bronze Age Stone Circles in Southwest Ireland",
+      "desc": "The Kenmare Stone Circle is one of the largest and best-preserved Bronze Age stone circles in southwest Ireland — fifteen standing stones in a ceremonial ring near the town of Kenmare, County Kerry.",
+      "h1": [
+        "Kenmare Stone Circle"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/heritage/kenmare-stone-circle",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 505,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg",
+        "/img-ross-island.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/heritage/ross-island",
+        "/heritage/ringforts-ogham",
+        "/discover/ladies-view"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/ringforts-ogham",
+      "path": "/heritage/ringforts-ogham",
+      "status": 200,
+      "ms": 241,
+      "kb": 24,
+      "title": "Ringforts & Ogham Stones — Celtic Ireland in County Kerry",
+      "desc": "Kerry has one of the highest concentrations of ringforts in Ireland — circular Celtic farmsteads dotting the landscape alongside rare Ogham-inscribed standing stones, the earliest form of written Irish.",
+      "h1": [
+        "Ringforts Ogham Stones"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/heritage/ringforts-ogham",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 600,
+      "imgs": 2,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg",
+        "/img-ross-island.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/heritage/kenmare-stone-circle",
+        "/heritage/ross-island",
+        "/heritage/puck-fair"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/puck-fair",
+      "path": "/heritage/puck-fair",
+      "status": 200,
+      "ms": 210,
+      "kb": 23,
+      "title": "Puck Fair — Ireland's Oldest Fair and Its Celtic Origins",
+      "desc": "Puck Fair is one of Ireland's oldest and most unusual festivals, held in Killorglin each August. Its origins lie in ancient Celtic harvest traditions — a direct connection to pre-Christian Kerry.",
+      "h1": [
+        "Puck Fair"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/heritage/puck-fair",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 540,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/heritage/ringforts-ogham",
+        "/heritage/kenmare-stone-circle",
+        "/events/puck-fair"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/heritage/traditional-music",
+      "path": "/heritage/traditional-music",
+      "status": 200,
+      "ms": 220,
+      "kb": 24,
+      "title": "Traditional Music in Kerry — Sliabh Luachra and the Living Tradition",
+      "desc": "Kerry has one of the strongest traditional music traditions in Ireland — the distinctive Sliabh Luachra style, sean-nós singing and pub session culture that has been passed down for generations.",
+      "h1": [
+        "Traditional Music in Kerry"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/heritage/traditional-music",
+      "ogImage": "https://www.killarney.ai/img-heritage.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 602,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-heritage.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/heritage",
+        "/heritage/puck-fair",
+        "/events/pan-celtic",
+        "/eat-drink/live-music-pubs"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/activities",
+      "path": "/activities",
+      "status": 200,
+      "ms": 220,
+      "kb": 22,
+      "title": "Things to Do in Killarney — Activities & Experiences",
+      "desc": "Things to do in Killarney — hiking, cycling, golf, fishing, wellness, jaunting cars, watersports and family activities in County Kerry.",
+      "h1": [
+        "Activities"
+      ],
+      "h2": 1,
+      "canonical": "https://www.killarney.ai/activities.html",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 312,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities/hiking",
+        "/activities/cycling",
+        "/activities/fishing",
+        "/activities/watersports",
+        "/activities/jaunting-car",
+        "/activities/golf",
+        "/activities/wellness",
+        "/activities/family"
+      ],
+      "inlinks": 10
+    },
+    {
+      "url": "https://www.killarney.ai/activities/hiking",
+      "path": "/activities/hiking",
+      "status": 200,
+      "ms": 240,
+      "kb": 25,
+      "title": "Hiking & Walking in Killarney — Trails for Every Level",
+      "desc": "A guide to hiking and walking in Killarney — from short National Park strolls to the summit of Carrauntoohil, Ireland's highest mountain. Routes for every level of experience.",
+      "h1": [
+        "Hiking Walking"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/activities/hiking",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 679,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/discover/gap-of-dunloe",
+        "/discover/torc-waterfall",
+        "/discover/macgillycuddys-reeks"
+      ],
+      "inlinks": 6
+    },
+    {
+      "url": "https://www.killarney.ai/activities/cycling",
+      "path": "/activities/cycling",
+      "status": 200,
+      "ms": 185,
+      "kb": 24,
+      "title": "Cycling in Killarney — Routes Through the National Park and Beyond",
+      "desc": "Cycling in Killarney is one of the great outdoor experiences in Kerry — hire a bike in town and explore the National Park on quiet, largely car-free roads through ancient woodland and along the lakes.",
+      "h1": [
+        "Cycling in Killarney"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/activities/cycling",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 618,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/activities/hiking",
+        "/discover/gap-of-dunloe",
+        "/activities/jaunting-car"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/activities/golf",
+      "path": "/activities/golf",
+      "status": 200,
+      "ms": 199,
+      "kb": 23,
+      "title": "Golf in Killarney — Championship Courses on the Shores of Lough Leane",
+      "desc": "Killarney Golf and Fishing Club offers two championship courses set on the shores of Lough Leane with the MacGillycuddy's Reeks as a backdrop — among the most scenic golf courses in Ireland.",
+      "h1": [
+        "Golf in Killarney"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/activities/golf",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 486,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/activities/hiking",
+        "/activities/fishing",
+        "/discover/three-lakes"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/activities/fishing",
+      "path": "/activities/fishing",
+      "status": 200,
+      "ms": 222,
+      "kb": 24,
+      "title": "Fishing in Killarney — Brown Trout and Salmon on the Killarney Lakes",
+      "desc": "The Killarney lakes and rivers offer some of Ireland's finest brown trout and salmon fishing — with a season running from spring through autumn and some of the most beautiful water in the country.",
+      "h1": [
+        "Fishing in Killarney"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/activities/fishing",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 498,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/activities/golf",
+        "/activities/watersports",
+        "/discover/three-lakes"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/activities/wellness",
+      "path": "/activities/wellness",
+      "status": 200,
+      "ms": 231,
+      "kb": 24,
+      "title": "Wellness & Spa in Killarney — Hotels, Spas and Natural Wellbeing",
+      "desc": "Killarney has some of Ireland's finest hotel spas — and the National Park itself offers natural wellness through walking, wild swimming and slow travel in extraordinary surroundings.",
+      "h1": [
+        "Wellness Spa"
+      ],
+      "h2": 5,
+      "canonical": "https://www.killarney.ai/activities/wellness",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 565,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/activities/hiking",
+        "/events/wander-wild",
+        "/discover/national-park"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/activities/jaunting-car",
+      "path": "/activities/jaunting-car",
+      "status": 200,
+      "ms": 182,
+      "kb": 24,
+      "title": "Jaunting Cars in Killarney — A Living Tradition",
+      "desc": "The jaunting car — a horse-drawn trap driven by a local jarvey — is one of Killarney's oldest and most genuine traditions. A relaxed way to explore the National Park with local commentary.",
+      "h1": [
+        "Jaunting Cars"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/activities/jaunting-car",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 564,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/activities/hiking",
+        "/activities/cycling",
+        "/discover/gap-of-dunloe"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/activities/watersports",
+      "path": "/activities/watersports",
+      "status": 200,
+      "ms": 217,
+      "kb": 24,
+      "title": "Watersports in Killarney — Kayaking, Paddleboarding and Boat Tours",
+      "desc": "Kayaking, paddleboarding and boat tours on the Killarney lakes — exploring three glacially carved lakes with the MacGillycuddy's Reeks reflected in the water around you.",
+      "h1": [
+        "Watersports"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/activities/watersports",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 552,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/activities/fishing",
+        "/discover/three-lakes",
+        "/heritage/innisfallen-island"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/activities/family",
+      "path": "/activities/family",
+      "status": 200,
+      "ms": 213,
+      "kb": 24,
+      "title": "Family Activities in Killarney — Things to Do with Kids",
+      "desc": "A guide to family activities in Killarney — jaunting cars, bike rides, boat trips, National Park walks and rainy day options for all ages.",
+      "h1": [
+        "Family Activities"
+      ],
+      "h2": 6,
+      "canonical": "https://www.killarney.ai/activities/family",
+      "ogImage": "https://www.killarney.ai/img-forest.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 601,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-forest.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/activities",
+        "/activities/jaunting-car",
+        "/activities/cycling",
+        "/discover/torc-waterfall"
+      ],
+      "inlinks": 2
+    },
+    {
+      "url": "https://www.killarney.ai/eat-drink",
+      "path": "/eat-drink",
+      "status": 200,
+      "ms": 229,
+      "kb": 20,
+      "title": "Eat & Drink in Killarney — Restaurants, Bars & Coffee",
+      "desc": "The best restaurants, bars, coffee shops and live music pubs in Killarney, County Kerry — a local guide to eating and drinking well.",
+      "h1": [
+        "Eat Drink"
+      ],
+      "h2": 1,
+      "canonical": "https://www.killarney.ai/eat-drink",
+      "ogImage": "https://www.killarney.ai/img-eat-drink.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 235,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-eat-drink.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/eat-drink/restaurants",
+        "/eat-drink/town-laneways",
+        "/eat-drink/top-10-bars",
+        "/eat-drink/live-music-pubs",
+        "/eat-drink/top-5-coffee"
+      ],
+      "inlinks": 7
+    },
+    {
+      "url": "https://www.killarney.ai/eat-drink/restaurants",
+      "path": "/eat-drink/restaurants",
+      "status": 200,
+      "ms": 210,
+      "kb": 28,
+      "title": "Restaurants in Killarney — A Local Guide to Eating Well",
+      "desc": "A local guide to the best restaurants in Killarney — from casual daytime spots to evening dining worth dressing up for, with Kerry produce at the heart of the menu.",
+      "h1": [
+        "Restaurants in Killarney"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/eat-drink/restaurants",
+      "ogImage": "https://www.killarney.ai/img-eat-drink.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 688,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-eat-drink.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/eat-drink",
+        "/eat-drink/top-10-bars",
+        "/eat-drink/town-laneways",
+        "/eat-drink/live-music-pubs"
+      ],
+      "inlinks": 5
+    },
+    {
+      "url": "https://www.killarney.ai/eat-drink/top-10-bars",
+      "path": "/eat-drink/top-10-bars",
+      "status": 200,
+      "ms": 194,
+      "kb": 31,
+      "title": "Top 10 Bars in Killarney — The Best Pubs for Atmosphere and a Good Pint",
+      "desc": "The ten best bars in Killarney — from traditional Irish pubs with nightly sessions to lively spots on the main street, a local guide to drinking well in Killarney.",
+      "h1": [
+        "Top 10 Bars in Killarney"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/eat-drink/top-10-bars",
+      "ogImage": "https://www.killarney.ai/img-eat-drink.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 842,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-eat-drink.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/eat-drink",
+        "/eat-drink/live-music-pubs",
+        "/eat-drink/restaurants",
+        "/heritage/traditional-music"
+      ],
+      "inlinks": 6
+    },
+    {
+      "url": "https://www.killarney.ai/eat-drink/top-5-coffee",
+      "path": "/eat-drink/top-5-coffee",
+      "status": 200,
+      "ms": 222,
+      "kb": 27,
+      "title": "Top 5 Coffee Shops in Killarney — The Best Independent Cafés",
+      "desc": "The five best independent coffee shops in Killarney — good coffee, good atmosphere and worth knowing if you're starting your day right in Kerry.",
+      "h1": [
+        "Top 5 Coffee Shops"
+      ],
+      "h2": 2,
+      "canonical": "https://www.killarney.ai/eat-drink/top-5-coffee",
+      "ogImage": "https://www.killarney.ai/img-eat-drink.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 645,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-eat-drink.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/eat-drink",
+        "/eat-drink/restaurants",
+        "/eat-drink/top-10-bars",
+        "/eat-drink/town-laneways"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/eat-drink/live-music-pubs",
+      "path": "/eat-drink/live-music-pubs",
+      "status": 200,
+      "ms": 166,
+      "kb": 27,
+      "title": "Live Music & Traditional Sessions in Killarney — Where to Find Them",
+      "desc": "Where to find live music and traditional Irish sessions in Killarney — the pubs that run genuine sessions, the best nights of the week, and what to expect from a real Kerry pub session.",
+      "h1": [
+        "Live Music Pub Sessions"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/eat-drink/live-music-pubs",
+      "ogImage": "https://www.killarney.ai/img-eat-drink.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 716,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-eat-drink.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/eat-drink",
+        "/eat-drink/top-10-bars",
+        "/heritage/traditional-music",
+        "/events/killarney-junction"
+      ],
+      "inlinks": 7
+    },
+    {
+      "url": "https://www.killarney.ai/eat-drink/town-laneways",
+      "path": "/eat-drink/town-laneways",
+      "status": 200,
+      "ms": 222,
+      "kb": 22,
+      "title": "Killarney Town & Laneways — Hidden Gems Off the Main Street",
+      "desc": "A local guide to the hidden spots of Killarney town — the laneways, courtyards and tucked-away places where the best food, drink and independent shops are often found.",
+      "h1": [
+        "Town Laneways"
+      ],
+      "h2": 5,
+      "canonical": "https://www.killarney.ai/eat-drink/town-laneways",
+      "ogImage": "https://www.killarney.ai/img-eat-drink.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 555,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-eat-drink.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/eat-drink",
+        "/eat-drink/restaurants",
+        "/eat-drink/top-5-coffee",
+        "/eat-drink/top-10-bars"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/events",
+      "path": "/events",
+      "status": 200,
+      "ms": 29,
+      "kb": 24,
+      "title": "Annual Events in Killarney — Festivals & Celebrations",
+      "desc": "Killarney's annual events — the Races, Puck Fair, Wander Wild Festival, Pan Celtic, Christmas in Killarney and more. Plan your visit around them.",
+      "h1": [
+        "Events"
+      ],
+      "h2": 1,
+      "canonical": "https://www.killarney.ai/events",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 385,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events/st-patricks-day",
+        "/events/pan-celtic",
+        "/events/killarney-races",
+        "/events/puck-fair",
+        "/events/wander-wild",
+        "/events/killarney-junction",
+        "/events/christmas-killarney"
+      ],
+      "inlinks": 9
+    },
+    {
+      "url": "https://www.killarney.ai/events/killarney-races",
+      "path": "/events/killarney-races",
+      "status": 200,
+      "ms": 219,
+      "kb": 23,
+      "title": "Killarney Races — Horse Racing at One of Ireland's Most Scenic Venues",
+      "desc": "Killarney Races are held twice annually in July and August — three days of National Hunt and flat racing at one of Ireland's most scenic racecourses, with the lakes and mountains as a backdrop.",
+      "h1": [
+        "Killarney Races"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/events/killarney-races",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 485,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events",
+        "/events/puck-fair",
+        "/events/wander-wild",
+        "/activities/golf"
+      ],
+      "inlinks": 5
+    },
+    {
+      "url": "https://www.killarney.ai/events/puck-fair",
+      "path": "/events/puck-fair",
+      "status": 200,
+      "ms": 223,
+      "kb": 23,
+      "title": "Puck Fair Killorglin — Ireland's Oldest Festival, Every August",
+      "desc": "Puck Fair is held in Killorglin every 10th–12th August — three days of ancient Celtic tradition, street music, markets and the crowning of a wild mountain goat as King Puck.",
+      "h1": [
+        "Puck Fair, Killorglin"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/events/puck-fair",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 516,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events",
+        "/events/killarney-races",
+        "/events/wander-wild",
+        "/heritage/puck-fair"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/events/wander-wild",
+      "path": "/events/wander-wild",
+      "status": 200,
+      "ms": 159,
+      "kb": 23,
+      "title": "Wander Wild Festival Killarney — Kerry's Outdoor Adventure and Wellness Festival",
+      "desc": "Wander Wild is Kerry's outdoor adventure and wellness festival held each September in Killarney — hiking, kayaking, yoga, wild swimming and talks set against the backdrop of the National Park.",
+      "h1": [
+        "Wander Wild Festival"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/events/wander-wild",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 449,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events",
+        "/events/killarney-races",
+        "/activities/wellness",
+        "/discover/national-park"
+      ],
+      "inlinks": 6
+    },
+    {
+      "url": "https://www.killarney.ai/events/pan-celtic",
+      "path": "/events/pan-celtic",
+      "status": 200,
+      "ms": 229,
+      "kb": 23,
+      "title": "Pan Celtic Festival Killarney — Celebrating the Six Celtic Nations",
+      "desc": "The Pan Celtic Festival brings together the six Celtic nations — Ireland, Scotland, Wales, Brittany, Cornwall and Galicia — for a week of music, dance, song and competition in Killarney each April.",
+      "h1": [
+        "Pan Celtic Festival"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/events/pan-celtic",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 457,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events",
+        "/events/st-patricks-day",
+        "/events/killarney-junction",
+        "/heritage/traditional-music"
+      ],
+      "inlinks": 4
+    },
+    {
+      "url": "https://www.killarney.ai/events/st-patricks-day",
+      "path": "/events/st-patricks-day",
+      "status": 200,
+      "ms": 218,
+      "kb": 23,
+      "title": "St Patrick's Day in Killarney — Parade and Celebrations on 17th March",
+      "desc": "St Patrick's Day in Killarney is a family occasion with a town parade, live music across the pubs and a festive atmosphere throughout the town centre on 17th March.",
+      "h1": [
+        "St Patrick's Day"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/events/st-patricks-day",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 483,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events",
+        "/events/pan-celtic",
+        "/events/killarney-races",
+        "/eat-drink/live-music-pubs"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/events/killarney-junction",
+      "path": "/events/killarney-junction",
+      "status": 200,
+      "ms": 190,
+      "kb": 23,
+      "title": "Killarney Junction Festival — Live Music in Killarney Every Autumn",
+      "desc": "The Killarney Junction Festival is an annual autumn music festival bringing national and international acts to Killarney venues — a growing fixture in the town's cultural calendar each October.",
+      "h1": [
+        "Killarney Junction Festival"
+      ],
+      "h2": 3,
+      "canonical": "https://www.killarney.ai/events/killarney-junction",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 479,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events",
+        "/events/wander-wild",
+        "/events/christmas-killarney",
+        "/eat-drink/live-music-pubs"
+      ],
+      "inlinks": 5
+    },
+    {
+      "url": "https://www.killarney.ai/events/christmas-killarney",
+      "path": "/events/christmas-killarney",
+      "status": 200,
+      "ms": 275,
+      "kb": 23,
+      "title": "Christmas in Killarney — Festive Markets, Lights and Winter Magic",
+      "desc": "Christmas in Killarney is genuinely magical — festive market stalls, lights along the main street, carol singers and the town at its most hospitable. A popular winter break destination in December.",
+      "h1": [
+        "Christmas in Killarney"
+      ],
+      "h2": 4,
+      "canonical": "https://www.killarney.ai/events/christmas-killarney",
+      "ogImage": "https://www.killarney.ai/img-events.jpg",
+      "ogTitle": false,
+      "robots": "",
+      "ld": [
+        "BreadcrumbList"
+      ],
+      "words": 581,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-events.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/events",
+        "/events/killarney-junction",
+        "/activities/wellness",
+        "/discover/national-park"
+      ],
+      "inlinks": 3
+    },
+    {
+      "url": "https://www.killarney.ai/about",
+      "path": "/about",
+      "status": 200,
+      "ms": 21,
+      "kb": 32,
+      "title": "About killarney.ai — An Independent Guide to Killarney, County Kerry",
+      "desc": "killarney.ai is an independent, locally written guide to Killarney and the National Park. No paid rankings, no invented listings — real places, checked at the source.",
+      "h1": [
+        "An independent guide to Killarney"
+      ],
+      "h2": 5,
+      "canonical": "https://www.killarney.ai/about",
+      "ogImage": "https://www.killarney.ai/img-town.jpg",
+      "ogTitle": true,
+      "robots": "",
+      "ld": [
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "words": 794,
+      "imgs": 1,
+      "imgsNoAlt": 0,
+      "imgsEmptyAlt": 0,
+      "imgsNoLazy": 0,
+      "imgSrcs": [
+        "/img-town.jpg"
+      ],
+      "outLinks": [
+        "/",
+        "/discover",
+        "/heritage",
+        "/activities",
+        "/eat-drink",
+        "/events"
+      ],
+      "inlinks": 0
+    }
+  ],
+  "dupTitles": [],
+  "dupDescs": [],
+  "tech": {
+    "http://www": "301 → https://www.killarney.ai/",
+    "https://apex": "ERR fetch failed",
+    "http://apex": "ERR fetch failed",
+    "unknown URL": "404",
+    "/homepage": "301 → /",
+    ".html form": "308 → /discover/torc-waterfall",
+    "trailing slash": "308 → /discover",
+    "robots.txt": "User-agent: * | Allow: / |  | Sitemap: https://www.killarney.ai/sitemap.xml",
+    "cache-control (html)": "public, max-age=0, must-revalidate",
+    "content-encoding": "br"
+  },
+  "assets": {
+    "/css/site.css": {
+      "status": 200,
+      "kb": 29,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/css/pages.css": {
+      "status": 200,
+      "kb": 7,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/js/site.js": {
+      "status": 200,
+      "kb": 12,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/js/terrain.js": {
+      "status": 200,
+      "kb": 28,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-sunset.jpg": {
+      "status": 200,
+      "kb": 148,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-park.jpg": {
+      "status": 200,
+      "kb": 282,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-forest.jpg": {
+      "status": 200,
+      "kb": 319,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-ross-island.jpg": {
+      "status": 200,
+      "kb": 356,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-heritage.jpg": {
+      "status": 200,
+      "kb": 370,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-eat-drink.jpg": {
+      "status": 200,
+      "kb": 263,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-events.jpg": {
+      "status": 200,
+      "kb": 284,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/img-town.jpg": {
+      "status": 200,
+      "kb": 249,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/killarney-bg.jpg": {
+      "status": 200,
+      "kb": 395,
+      "cache": "public, max-age=0, must-revalidate"
+    }
+  }
+}
