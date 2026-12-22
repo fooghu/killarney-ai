@@ -25,10 +25,15 @@ memory of past work) pick up the site from GitHub alone.
 index.html            Homepage: 3D map hero, plan bar, themes, must-sees, calendar
 css/site.css          Design system v2 (colours, type, nav, homepage sections, 3D map UI)
 css/pages.css         Guide-page components in the v2 style (hero, cards, breadcrumb…)
-js/site.js            Shared: theme, menus, search over all guides, live weather/daylight
+js/site.js            Shared: theme, menus, search box, live weather/daylight
+js/search.js          Search engine: ranking, typo tolerance, result list (loads when search is first used)
+data/search.json      Text of every guide for the search. Generated, don't edit by hand
 js/terrain.js         The 3D map (plain WebGL, no library)
 tools/redesign.mjs    Applies the shared header/menus/footer to every guide page
 tools/seo-pass.mjs    Titles, descriptions, social tags, canonical, structured data, byline, sitemap lastmod
+tools/search-index.mjs  Builds data/search.json (seo-pass runs it for you)
+tools/search-names.json Short name and extra search words per page (optional)
+tools/search-test.mjs   Search tests
 tools/seo-meta.json   The title + description for every page (edit here, then run seo-pass)
 tools/page-dates.json Date each page's content last changed (drives "Updated …" and sitemap lastmod)
 seo/baseline.sh       SEO snapshot script (crawls the live sitemap)
@@ -37,7 +42,7 @@ seo/audit.mjs         Full SEO audit (node seo/audit.mjs) → seo/audit-<date>.j
 seo/report-2026-12-22.md      SEO analysis + prioritised to-do list (read this for SEO work)
 whats-on.html, news.html   Live pages. The parts between <!--live:…--> markers are filled in on Cloudflare
 functions/_lib/live.js     Loads the live data and builds the HTML for /whats-on, /news and /api/live
-functions/news.js, whats-on.js, api/live.js   The three routes (api/live feeds the homepage strip)
+functions/news.js, whats-on.js, api/live.js, api/search.js   The routes (api/live feeds the homepage strip, api/search gives the search its events and headlines)
 tools/live/                Collector for headlines and events (update.mjs, parse.mjs) and its tests (test.mjs)
 data/live-config.json      News sources, blocked words, hidden links
 data/festivals.json        Our own festivals with confirmed dates, shown on /whats-on
@@ -55,12 +60,18 @@ shared.css            OLD stylesheet, only used by homepage.html
 **Add a new guide page**
 1. Copy an existing guide in the same section, e.g. `discover/torc-waterfall.html`, and edit the text and breadcrumb. Add its title (max 60 characters) and description (max 155) to `tools/seo-meta.json`, today's date to `tools/page-dates.json`, and the `<url>` to `sitemap.xml`. For a single place, add it to `PLACES` in `tools/seo-pass.mjs`; for an event with fixed dates, add it to `EVENTS`.
 2. Run `node tools/redesign.mjs`, then `node tools/seo-pass.mjs`. This refreshes the header, footer, breadcrumb data and links on every page, and reports any broken links.
-3. Add the page to the search list `PAGES` in `js/site.js`, to `sitemap.xml`, and if it belongs in a menu, to the menus in `index.html`. Then run step 2 again so every page gets the new menu.
+3. If it belongs in a menu, add it to the menus in `index.html`, then run step 2 again so every page gets the new menu. Search finds the page by itself. If people may use other words for it, add them to `tools/search-names.json` before running step 2.
 4. Optional: in `tools/redesign.mjs`, add the page to `MAP_AREA` to give it a "See it on the 3D map" button.
 
-**Edit a guide's text.** Change the page, set its date in `tools/page-dates.json` to today, then run `node tools/seo-pass.mjs`. This updates "Updated <month>" and the sitemap.
+**Edit a guide's text.** Change the page, set its date in `tools/page-dates.json` to today, then run `node tools/seo-pass.mjs`. This updates "Updated <month>", the sitemap and the search.
 
 **Change a page's Google title or description.** Edit `tools/seo-meta.json`, then run `node tools/seo-pass.mjs`.
+
+**Search.**
+- *What it covers:* the text of every guide, "Getting here" from the homepage, all upcoming events and the current headlines. Events and headlines come from the live data, so they need no work.
+- *After editing any page:* run `node tools/seo-pass.mjs`. It rebuilds `data/search.json` and gives new headings an id, so a result can open the guide at the right section.
+- *Help a page get found:* add words visitors use to its line in `tools/search-names.json`, then run seo-pass.
+- *Tests:* `node --test tools/search-test.mjs`. It also fails if `data/search.json` is out of date.
 
 **Change the menu or footer.** Edit them in `index.html` only, then run `node tools/redesign.mjs`. It copies them into every page.
 
@@ -88,6 +99,13 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — Full search
+- Search now looks through the full text of every guide, the upcoming events and the current headlines. Before, it only knew page titles and a few keywords.
+- Results are grouped into Guides, Events and News, with the matching sentence shown. A guide result opens at the section that matched.
+- Small typos are forgiven ("carrantuohill" finds Carrauntoohil), and the results say which spelling was used.
+- The homepage search box opens the same search panel as the menu; its own dropdown was cut off by the weather bar.
+- Every heading inside the guides has an id, so sections can be linked to.
 
 ### 2026-12-22 — News and What's on this week
 - New pages `/news` and `/whats-on` that update themselves (see "News and What's on" above), linked from the menus, footer, search and sitemap.
