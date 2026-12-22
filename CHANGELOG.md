@@ -12,7 +12,7 @@ memory of past work) pick up the site from GitHub alone.
 | Live site | https://www.killarney.ai |
 | Source | this repo, `fooghu/killarney-ai` (public) |
 | Hosting | **Cloudflare Pages**, project `killarney-ai` in the Cloudflare account **killarneyai@gmail.com** (test address `https://killarney-ai-d8k.pages.dev`), connected to this repo. Every push to `main` deploys in about 1 minute. A push to any other branch builds an unlisted (but public) preview at `https://<hash>.killarney-ai-d8k.pages.dev`. |
-| Domain & DNS | `killarney.ai` is registered at **Wix**. Since 22 Dec 2026 its nameservers point to Cloudflare (`jasper.ns.cloudflare.com`, `olga.ns.cloudflare.com`), and DNS is managed in the killarneyai@gmail.com Cloudflare account. The DNS records are `www` (a CNAME to `killarney-ai-d8k.pages.dev`, proxied) and `killarney.ai` (an A record to 192.0.2.1, proxied, a placeholder only). The redirect rule "killarney.ai to www" (Rules › Redirect Rules) 301s `http(s)://killarney.ai/*` to `https://www.killarney.ai/…`. An older Pages project in a second Cloudflare account is disconnected from GitHub and due to be deleted. |
+| Domain & DNS | `killarney.ai` is registered at **Wix**. Since 22 Dec 2026 its nameservers point to Cloudflare (`jasper.ns.cloudflare.com`, `olga.ns.cloudflare.com`), and DNS is managed in the killarneyai@gmail.com Cloudflare account. The DNS records are `www` (a CNAME to `killarney-ai-d8k.pages.dev`, proxied) and `killarney.ai` (an A record to 192.0.2.1, proxied, a placeholder only). The redirect rule "killarney.ai to www" (Rules › Redirect Rules) 301s `http(s)://killarney.ai/*` to `https://www.killarney.ai/…`. The old Pages project in a second Cloudflare account was deleted on 22 Dec 2026; only the killarneyai@gmail.com account hosts the site now. |
 | Caching | `_headers`: photos and icons are cached for 30 days, CSS/JS for 1 hour. Cloudflare itself stretches CSS/JS to 4 hours, so pages link to them with a version (`/js/site.js?v=…`) that changes with every edit. **After editing anything in `css/` or `js/`, run `node tools/seo-pass.mjs`**, or visitors keep the old files. If you replace a photo, use a new file name. |
 | Build step | None. Plain HTML/CSS/JS, served as-is. Clean URLs: `/discover/torc-waterfall` serves `discover/torc-waterfall.html`. |
 | Newsletter | `functions/subscribe.js` (Cloudflare Pages Function) forwards signups to Web3Forms. The form posts to `/subscribe`. |
@@ -100,6 +100,9 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — Old Cloudflare project deleted
+- Removed the `www.killarney.ai` custom domain from the old `killarney-ai` Pages project in the second Cloudflare account (Bart's personal login) and deleted that project. The live site was unaffected: www still serves the project in the killarneyai@gmail.com account, and `killarney.ai` still 301s to www.
 
 ### 2026-12-22 — Listing card labels fixed
 - The labels on 25 café, restaurant and pub cards ("Central", "Reliable", …) were split into one box per letter. Each label is one box again.
@@ -204,7 +207,6 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 The full prioritised SEO list is in `seo/report-2026-12-22.md` §7.
 
-- **Old Cloudflare project cleanup.** The domain move was completed on 22 Dec 2026 at 10:40: `killarney.ai` now 301s to `https://www.killarney.ai`, and www serves the new project. What's left: in the old account (Bart's personal login), remove the `www.killarney.ai` custom domain from the old `killarney-ai` Pages project and delete that project. It's no longer serving anything.
 - **Search Console** (property `https://www.killarney.ai/`, owned by a different Google account from the one Chrome usually uses): submit the sitemap and request indexing. Real data from Jul–Dec 2026 is in the SEO report §1.2: 22.8k impressions, 166 clicks, average position 16.7. Biggest win: push Ladies View, Jaunting Car, Muckross Abbey, Puck Fair, the Reeks and Top 5 Coffee from about position 11 into the top 5.
 - **Check in Search Console (mid-January):** whether the six reworked pages moved up from about position 11. Also see whether "hype coffee killarney" (89 impressions, position 6.6) is worth covering: Hype Coffee isn't in the coffee guide and needs checking first.
 - **Content:**
