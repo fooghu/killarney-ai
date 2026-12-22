@@ -108,7 +108,7 @@ shared.css            OLD stylesheet, only used by homepage.html
 ## Changelog
 
 ### 2026-12-22 — Cloudflare timer for news and events
-- GitHub's own schedule never fired, so a small Cloudflare Worker now starts the update every 2 hours. The schedule was removed from the workflow.
+- GitHub's own schedule was unreliable (its first run came about 10 hours late), so a small Cloudflare Worker now starts the update every 2 hours. The schedule was removed from the workflow.
 
 ### 2026-12-22 — One events page, richer news page
 - What's on and Events are now one page, `/events`: this week's listings first, later dates folded away by month, then the yearly festivals. `/whats-on` redirects there. The festival guides are unchanged.
