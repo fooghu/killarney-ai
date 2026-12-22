@@ -36,7 +36,7 @@
   "/eat-drink/top-5-coffee": ["Top 5 Coffee Shops", "cafe coffee breakfast"],
   "/eat-drink/live-music-pubs": ["Live Music & Trad Sessions", "pubs music session night"],
   "/eat-drink/town-laneways": ["Town & Laneways", "shopping town streets"],
-  "/events": ["Annual Events", "festivals calendar"],
+  "/events": ["What's On & Events", "today tonight this week weekend gigs concerts shows festivals calendar"],
   "/events/st-patricks-day": ["St Patrick's Day", "march parade"],
   "/events/pan-celtic": ["Pan Celtic Festival", "april celtic music"],
   "/events/killarney-races": ["Killarney Races", "july august horse racing"],
@@ -44,7 +44,6 @@
   "/events/wander-wild": ["Wander Wild Festival", "september outdoor wellness"],
   "/events/killarney-junction": ["Killarney Junction Festival", "october music"],
   "/events/christmas-killarney": ["Christmas in Killarney", "december market lights"],
-  "/whats-on": ["What's On This Week", "today tonight weekend gigs concerts shows events"],
   "/news": ["Killarney News", "headlines latest weather warnings road closures"],
   "/about": ["About killarney.ai", "about contact"]
 }

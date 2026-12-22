@@ -161,7 +161,7 @@
     const web = u => /^https?:\/\//.test(u) ? esc(u) : '#';
     $('[data-live-warnings]').innerHTML = d.warnings.map(w => `<a class="warn warn-${/^(yellow|orange|red)$/i.test(w.level) ? w.level.toLowerCase() : 'yellow'}" href="/news"><strong>${esc(w.headline)}</strong><small>Source: Met Éireann. See details</small></a>`).join('');
     const fill = (sel, items, row) => { const box = $(sel); box.hidden = !items.length; $('ul', box).innerHTML = items.map(row).join(''); };
-    fill('[data-live-events]', d.events, e => `<li><a class="live-item" href="/whats-on"><span class="live-date"><b>${day(e.start, { day: 'numeric' })}</b>${day(e.start, { month: 'short' })}</span><span class="live-body"><strong>${esc(e.name)}</strong><small>${full(e.start)}${e.end !== e.start ? ' – ' + full(e.end) : ''}${e.venue ? ' · ' + esc(e.venue) : ''}</small></span></a></li>`);
+    fill('[data-live-events]', d.events, e => `<li><a class="live-item" href="/events"><span class="live-date"><b>${day(e.start, { day: 'numeric' })}</b>${day(e.start, { month: 'short' })}</span><span class="live-body"><strong>${esc(e.name)}</strong><small>${full(e.start)}${e.end !== e.start ? ' – ' + full(e.end) : ''}${e.venue ? ' · ' + esc(e.venue) : ''}</small></span></a></li>`);
     fill('[data-live-news]', d.news, n => `<li><a class="live-item" href="${web(n.url)}" rel="noopener"><span class="live-body"><strong>${esc(n.title)}</strong><small>${esc(n.source)} · ${full(n.date)}</small></span></a></li>`);
     strip.hidden = !(d.warnings.length || d.events.length || d.news.length);
   }).catch(() => {});

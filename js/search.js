@@ -144,7 +144,7 @@ function snippet(text, match, size = 130) {
 
 const day = (s, o) => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', day: 'numeric', month: 'short', ...o }).format(new Date(s.length === 10 ? s + 'T12:00:00Z' : s));
 const row = (href, title, side, below) => `<li><a href="${esc(href)}"${/^https?:/.test(href) ? ' rel="noopener"' : ''}><span class="top"><span>${title}</span><small>${esc(side)}</small></span>${below ? `<span class="snip">${below}</span>` : ''}</a></li>`;
-const safe = u => /^(https?:\/\/|\/(?!\/))/.test(u || '') ? u : '/whats-on';
+const safe = u => /^(https?:\/\/|\/(?!\/))/.test(u || '') ? u : '/events';
 
 const ROWS = {
   guides({ item, part, inTitle }, match) {
