@@ -101,6 +101,10 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 ## Changelog
 
+### 2026-12-22 — Listing card labels fixed
+- The labels on 25 café, restaurant and pub cards ("Central", "Reliable", …) were split into one box per letter. Each label is one box again.
+- Removed the empty gap above the title inside cards and "at a glance" boxes.
+
 ### 2026-12-22 — Visitors get new CSS and JS straight away
 - After the last two releases the live site kept serving older copies of `site.js` and `site.css` from Cloudflare's cache, so the new search and the homepage "What's on" strip didn't work for visitors.
 - CSS and JS links now carry a version that changes with every edit, so a new release shows at once.

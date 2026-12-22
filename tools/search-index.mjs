@@ -14,11 +14,8 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', 
 
 const plain = html => html
   .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ' ')
-  // Tag chips: some pages have one chip per letter, so join those back into words
-  .replace(/<div class="tags">([\s\S]*?)<\/div>/g, (m, t) => {
-    const chips = [...t.matchAll(/<span class="tag">([^<]*)<\/span>/g)].map(x => x[1]);
-    return ' ' + chips.join(chips.every(c => c.length <= 1) ? '' : ' · ') + '. ';
-  })
+  // Tag chips read as a list
+  .replace(/<div class="tags">([\s\S]*?)<\/div>/g, (m, t) => ' ' + [...t.matchAll(/<span class="tag">([^<]*)<\/span>/g)].map(x => x[1]).join(' · ') + '. ')
   .replace(/<p class="cat-label">[^<]*<\/p>/g, ' ')
   .replace(/<p class="label">([^<]*)<\/p>/g, ' · $1: ')
   .replace(/<li><strong>([^<]*[^<:.!?])<\/strong>\s*(?=[^\s<—–,.])/g, ' · $1: ').replace(/<li\b[^>]*>/g, ' · ')

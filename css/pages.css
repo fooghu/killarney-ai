@@ -129,3 +129,6 @@
 /* Search results open a guide at a heading: keep it clear of the fixed menu and point it out */
 main [id]:is(h2, h3, h4) { scroll-margin-top: 110px; }
 main :is(h2, h3, h4):target { text-decoration: underline 3px var(--gold); text-underline-offset: 6px; }
+
+/* The article heading spacing left a gap above the titles inside these cards */
+.article-body :is(.listing-card, .route-card, .trail-card, .way-card, .lake-card, .fact-box) > :is(h3, h4):first-child { margin-top: 0; }
