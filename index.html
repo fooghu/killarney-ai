@@ -19,8 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/css/site.css?v=ec6bd3e4">
-  <link rel="preload" as="image" href="/img-sunset.jpg">
+  <link rel="stylesheet" href="/css/site.css?v=bb1996fe">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -201,7 +200,11 @@
 
 <!-- ═══ HERO: 3D landscape ═══ -->
 <section class="hero" aria-label="Killarney">
-  <img class="hero-photo" src="/img-sunset.jpg" alt="Sunset over Lough Leane with the mountains of Killarney National Park" fetchpriority="high">
+  <!-- The photo is only used when the browser can't show the 3D map (js/terrain.js) or has no JavaScript -->
+  <img class="hero-photo" data-src="/img-sunset.jpg" alt="" hidden>
+  <noscript><img class="hero-photo" src="/img-sunset.jpg" alt="Sunset over Lough Leane with the mountains of Killarney National Park"></noscript>
+  <div class="sky" aria-hidden="true"><canvas class="sky-stars"></canvas><canvas class="sky-moon" width="128" height="128"></canvas><i class="sky-sun"></i><i class="sky-far"></i><i class="sky-near"></i><i class="sky-fall"></i><i class="sky-dim"></i></div>
+  <script src="/js/sky.js?v=bb1996fe"></script>
   <canvas id="terrain" aria-hidden="true"></canvas>
   <div class="pins" aria-label="Places on the map">
     <!-- level 1: overview -->
@@ -516,7 +519,7 @@
   </div>
 </footer>
 
-<script src="/js/site.js?v=ec6bd3e4" defer></script>
-<script src="/js/terrain.js?v=ec6bd3e4" defer></script>
+<script src="/js/site.js?v=bb1996fe" defer></script>
+<script src="/js/terrain.js?v=bb1996fe" defer></script>
 </body>
 </html>
