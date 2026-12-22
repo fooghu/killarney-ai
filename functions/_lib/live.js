@@ -5,7 +5,7 @@ const KERRY = 'EI11';
 const LONG_RUN_DAYS = 21;
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const safeUrl = u => /^(https?:\/\/|\/(?!\/))/.test(u || '') ? u : '';
+export const safeUrl = u => /^(https?:\/\/|\/(?!\/))/.test(u || '') ? u : '';
 const addDays = (day, n) => new Date(Date.parse(day + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const span = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 export const dublinDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(d);
@@ -43,14 +43,19 @@ export function kerryWarnings(list, now) {
     .map(w => ({ level: String(w.level || ''), headline: String(w.headline || ''), description: String(w.description || ''), onset: w.onset, expiry: w.expiry }));
 }
 
-export function weekEvents(events, today = dublinDay()) {
-  const week = addDays(today, 6), month = addDays(today, 34);
-  // An event with several dates is listed once, at its next date, with the others in `also`.
+// Events that aren't over, soonest first. One with several dates is listed once, at its next date, with the others in `also`.
+export function upcomingEvents(events, today = dublinDay()) {
   const live = [];
   for (const e of events.filter(e => e.end >= today).sort((a, b) => a.start.localeCompare(b.start))) {
     const first = live.find(x => x.name === e.name && x.venue === e.venue);
     if (first) first.also.push(e.start); else live.push({ ...e, also: [] });
   }
+  return live;
+}
+
+export function weekEvents(events, today = dublinDay()) {
+  const week = addDays(today, 6), month = addDays(today, 34);
+  const live = upcomingEvents(events, today);
   const long = e => span(e.start, e.end) > LONG_RUN_DAYS;
   return {
     today: live.filter(e => !long(e) && e.start <= today),

@@ -5,7 +5,9 @@
 // - JSON-LD (data-auto="page"): WebPage with author + dateModified, plus a
 //   TouristAttraction (with coordinates) or Event where we know enough
 // - byline "By Bart · Updated <Month YYYY>" under the breadcrumb on guide pages
+// - an id on every heading, so search results can open a guide at the right section
 // - sitemap.xml <lastmod>
+// - data/search.json, the site search index (tools/search-index.mjs)
 // Dates come from tools/page-dates.json: the date of the last real content change.
 // When you change a page's content, update its date there and re-run.
 import fs from 'node:fs';
@@ -107,6 +109,19 @@ for (const p of pages) {
     else h = h.replace(/(<div class="container">\s*<div class="breadcrumb">[\s\S]*?<\/div>\s*<\/div>)/, `$1\n  ${byline}`);
   }
 
+  // Heading ids (existing ones are kept)
+  h = h.replace(/<main id="main">[\s\S]*?<\/main>/, main => {
+    const used = new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+    return main.replace(/<a\b[^>]*>[\s\S]*?<\/a>|<(h[2-4])((?:\s[^>]*)?)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, text) => {
+      if (!tag || /\sid="/.test(attrs)) return m;
+      const base = text.replace(/<[^>]+>|&[#\w]+;/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+      let id = base;
+      for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+      used.add(id);
+      return `<${tag} id="${id}"${attrs}>${text}</${tag}>`;
+    });
+  });
+
   if (h !== before) { fs.writeFileSync(file, h); changed++; }
 }
 
@@ -119,3 +134,7 @@ sm = sm.replace(/(<loc>([^<]+)<\/loc>)/g, (m, loc, u) => {
 });
 fs.writeFileSync(smFile, sm);
 console.log(`SEO pass: ${changed} pages updated, sitemap lastmod set.`);
+
+// Search index: always built from the finished pages
+const { writeIndex } = await import('./search-index.mjs');
+writeIndex();

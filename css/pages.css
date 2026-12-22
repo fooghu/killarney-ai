@@ -125,3 +125,7 @@
 .faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--ink-3); }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: 0 0 16px; color: var(--ink-2); }
+
+/* Search results open a guide at a heading: keep it clear of the fixed menu and point it out */
+main [id]:is(h2, h3, h4) { scroll-margin-top: 110px; }
+main :is(h2, h3, h4):target { text-decoration: underline 3px var(--gold); text-underline-offset: 6px; }

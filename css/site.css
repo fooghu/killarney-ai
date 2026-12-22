@@ -178,12 +178,19 @@ body:not(.has-hero) main { padding-top: var(--nav-h); }
 .results {
   position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20;
   background: var(--card); color: var(--ink); border-radius: var(--r); box-shadow: var(--shadow-lg); border: 1px solid var(--line);
-  list-style: none; padding: 8px; max-height: 340px; overflow-y: auto; display: none;
+  list-style: none; padding: 8px; max-height: min(440px, 60vh); overscroll-behavior: contain; text-align: left; overflow-y: auto; display: none;
 }
 .results.show { display: block; }
-.results a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
+.results a { display: block; padding: 10px 12px; border-radius: 10px; font-size: 15px; line-height: 1.4; }
 .results a:hover, .results a.hl { background: var(--paper-2); }
-.results small { color: var(--ink-3); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; align-self: center; }
+.results .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.results .top > span { min-width: 0; font-weight: 500; }
+.results small { flex: none; color: var(--ink-3); font-size: 13px; white-space: nowrap; }
+.results .snip { display: block; margin-top: 2px; color: var(--ink-2); font-size: 13.5px; }
+.results mark { background: var(--gold-soft); color: inherit; border-radius: 3px; }
+.results .group { padding: 12px 12px 4px; color: var(--ink-3); font-size: 13px; font-weight: 600; }
+.results li + .group { margin-top: 6px; border-top: 1px solid var(--line); }
+.results .note { padding: 8px 12px 2px; color: var(--ink-2); font-size: 14px; }
 .results .none { padding: 12px; color: var(--ink-3); font-size: 14px; }
 
 /* Search overlay (from nav) */

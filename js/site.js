@@ -30,98 +30,57 @@
   $$('[data-sheet-open]').forEach(b => b.addEventListener('click', () => setSheet(true)));
   $$('[data-sheet-close]').forEach(b => b.addEventListener('click', () => setSheet(false)));
 
-  // ── Search over every guide on the site ──
-  const PAGES = [
-    ['/discover', 'Discover Killarney', 'Discover', 'nature landscape scenery'],
-    ['/discover/national-park', 'Killarney National Park', 'Discover', 'park unesco biosphere deer oak'],
-    ['/discover/gap-of-dunloe', 'Gap of Dunloe', 'Discover', 'valley walk cycle pony kate kearney'],
-    ['/discover/torc-waterfall', 'Torc Waterfall', 'Discover', 'short walk waterfall rainy day'],
-    ['/discover/three-lakes', 'The Three Lakes', 'Discover', 'lough leane muckross upper lake boat'],
-    ['/discover/ladies-view', "Ladies View & Moll's Gap", 'Discover', 'viewpoint ring of kerry drive photo'],
-    ['/discover/macgillycuddys-reeks', "MacGillycuddy's Reeks & Carrauntoohil", 'Discover', 'mountain climb highest peak hike'],
-    ['/discover/black-valley', 'Black Valley', 'Discover', 'remote valley walk'],
-    ['/discover/wildlife', 'Wildlife of Killarney', 'Discover', 'red deer eagles birds animals'],
-    ['/discover/reenadinna-yew-wood', 'Reenadinna Yew Wood', 'Discover', 'forest woodland trees'],
-    ['/discover/killarneywood', 'Killarneywood', 'Discover', 'oak forest woodland'],
-    ['/discover/muckross-gardens', 'Muckross House & Gardens', 'Discover', 'house victorian gardens rainy day kids'],
-    ['/discover/purple-mountain', 'Purple Mountain', 'Discover', 'hike mountain'],
-    ['/heritage', 'Heritage of Killarney', 'Heritage', 'history celtic ancient'],
-    ['/heritage/muckross-abbey', 'Muckross Abbey', 'Heritage', 'friary ruin medieval'],
-    ['/heritage/innisfallen-island', 'Innisfallen Island', 'Heritage', 'monastery annals boat'],
-    ['/heritage/ross-island', 'Ross Island Copper Mines', 'Heritage', 'bronze age mines ross castle'],
-    ['/heritage/aghadoe', 'Aghadoe', 'Heritage', 'round tower church view'],
-    ['/heritage/kenmare-stone-circle', 'Kenmare Stone Circle', 'Heritage', 'bronze age stones'],
-    ['/heritage/ringforts-ogham', 'Ringforts & Ogham Stones', 'Heritage', 'celtic stones forts'],
-    ['/heritage/puck-fair', 'Puck Fair — the history', 'Heritage', 'goat killorglin tradition'],
-    ['/heritage/traditional-music', 'Traditional Music in Kerry', 'Heritage', 'sliabh luachra trad session'],
-    ['/activities', 'Things to Do in Killarney', 'Activities', 'activities experiences'],
-    ['/activities/hiking', 'Hiking & Walking', 'Activities', 'walks trails hike'],
-    ['/activities/cycling', 'Cycling', 'Activities', 'bike hire routes'],
-    ['/activities/golf', 'Golf', 'Activities', 'courses golf club'],
-    ['/activities/fishing', 'Fishing', 'Activities', 'trout salmon angling'],
-    ['/activities/watersports', 'Watersports', 'Activities', 'kayak paddleboard boat tour'],
-    ['/activities/wellness', 'Wellness & Spa', 'Activities', 'spa hotel relax rainy day'],
-    ['/activities/jaunting-car', 'Jaunting Cars', 'Activities', 'horse carriage jarvey'],
-    ['/activities/family', 'Family Activities', 'Activities', 'kids children family rainy day'],
-    ['/eat-drink', 'Eat & Drink', 'Eat & Drink', 'food drink'],
-    ['/eat-drink/restaurants', 'Restaurants', 'Eat & Drink', 'dinner lunch food'],
-    ['/eat-drink/top-10-bars', 'Top 10 Bars', 'Eat & Drink', 'pubs pint guinness'],
-    ['/eat-drink/top-5-coffee', 'Top 5 Coffee Shops', 'Eat & Drink', 'cafe coffee breakfast'],
-    ['/eat-drink/live-music-pubs', 'Live Music & Trad Sessions', 'Eat & Drink', 'pubs music session night'],
-    ['/eat-drink/town-laneways', 'Town & Laneways', 'Eat & Drink', 'shopping town streets'],
-    ['/events', 'Annual Events', 'Events', 'festivals calendar'],
-    ['/events/st-patricks-day', "St Patrick's Day", 'Events', 'march parade'],
-    ['/events/pan-celtic', 'Pan Celtic Festival', 'Events', 'april celtic music'],
-    ['/events/killarney-races', 'Killarney Races', 'Events', 'july august horse racing'],
-    ['/events/puck-fair', 'Puck Fair, Killorglin', 'Events', 'august festival goat'],
-    ['/events/wander-wild', 'Wander Wild Festival', 'Events', 'september outdoor wellness'],
-    ['/events/killarney-junction', 'Killarney Junction Festival', 'Events', 'october music'],
-    ['/events/christmas-killarney', 'Christmas in Killarney', 'Events', 'december market lights'],
-    ['/whats-on', "What's On This Week", 'Events', 'today tonight weekend gigs concerts shows events'],
-    ['/news', 'Killarney News', 'News', 'headlines latest weather warnings road closures'],
-    ['/about', 'About killarney.ai', 'Site', 'about contact'],
-  ];
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
-  const INDEX = PAGES.map(([u, t, s, k]) => ({ u, t, s, hay: norm(t + ' ' + s + ' ' + k) }));
-  function find(q) {
-    const words = norm(q).split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    return INDEX.map(p => {
-      let score = 0;
-      for (const w of words) {
-        if (!p.hay.includes(w)) return null;
-        score += norm(p.t).includes(w) ? 3 : 1;
-        if (norm(p.t).startsWith(w)) score += 2;
-      }
-      return [score, p];
-    }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 8).map(x => x[1]);
-  }
-  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $$('.search').forEach(box => {
+  // ── Search: guides, events and news. The engine and its data load on first use. ──
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let engine = null;
+  const loadSearch = () => engine ||= import('/js/search.js').then(async m => {
+    const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+    const live = json('/api/search').catch(() => ({}));
+    const pages = await json('/data/search.json');
+    const e = { search: m.createSearch(pages), html: m.resultsHtml };
+    live.then(l => { e.search = m.createSearch(pages, l); dispatchEvent(new Event('search-live')); });
+    return e;
+  }).catch(err => { engine = null; throw err; });
+  $$('.search-modal .search').forEach(box => {
     const input = $('input', box), list = $('.results', box);
-    let hl = -1;
-    const render = () => {
-      const r = find(input.value); hl = -1;
-      if (!input.value.trim()) { list.classList.remove('show'); return; }
-      list.innerHTML = r.length
-        ? r.map(p => `<li><a href="${p.u}"><span>${esc(p.t)}</span><small>${esc(p.s)}</small></a></li>`).join('')
-        : `<li class="none">No guide matches “${esc(input.value)}” yet.</li>`;
+    let hl = -1, shown = '';
+    const status = document.createElement('span');
+    status.className = 'sr-only'; status.setAttribute('role', 'status'); box.append(status);
+    const message = text => { list.innerHTML = `<li class="none">${esc(text)}</li>`; status.textContent = text; };
+    const render = async () => {
+      const q = input.value;
+      if (!q.trim()) { list.classList.remove('show'); shown = ''; return; }
+      if (!shown) message('Searching…');
       list.classList.add('show');
+      try {
+        const e = await loadSearch();
+        if (q !== input.value) return;
+        const r = e.search(q), keep = q === shown && hl >= 0 ? $$('a', list)[hl]?.href : null;
+        shown = q; hl = -1;
+        if (!r.count) return message(`Nothing on killarney.ai matches “${q.trim()}” yet.`);
+        list.innerHTML = e.html(r);
+        status.textContent = `${r.count} result${r.count === 1 ? '' : 's'}`;
+        if (keep) { const links = $$('a', list); hl = links.findIndex(a => a.href === keep); if (hl >= 0) links[hl].classList.add('hl'); }
+        else list.scrollTop = 0;
+      } catch { shown = ''; message('Search couldn’t load. Check your connection and try again.'); }
     };
+    const go = async () => { await render(); const a = $$('a', list)[Math.max(hl, 0)]; if (a) a.click(); };
+    list.addEventListener('click', e => { if (e.target.closest('a')) { list.classList.remove('show'); closeModal(); } });
     input.addEventListener('input', render);
-    input.addEventListener('focus', render);
+    input.addEventListener('focus', () => { loadSearch().catch(() => {}); render(); });
+    addEventListener('search-live', () => { if (list.classList.contains('show')) render(); });
     input.addEventListener('keydown', e => {
       const links = $$('a', list);
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault(); if (!links.length) return;
-        hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        hl = e.key === 'ArrowDown' ? (hl + 1) % links.length : (hl <= 0 ? links.length : hl) - 1;
         links.forEach((a, i) => a.classList.toggle('hl', i === hl));
-      } else if (e.key === 'Enter') {
-        e.preventDefault(); const a = links[hl] || links[0]; if (a) location.href = a.href;
-      } else if (e.key === 'Escape') { list.classList.remove('show'); input.blur(); closeModal(); }
+        links[hl].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') { e.preventDefault(); go(); }
+      else if (e.key === 'Escape') { list.classList.remove('show'); input.blur(); closeModal(); }
     });
     const form = input.closest('form');
-    if (form) form.addEventListener('submit', e => { e.preventDefault(); const a = $('a', list); if (a) location.href = a.href; else render(); });
+    if (form) form.addEventListener('submit', e => { e.preventDefault(); go(); });
     document.addEventListener('click', e => { if (!box.contains(e.target)) list.classList.remove('show'); });
   });
   $$('[data-search-chip]').forEach(c => c.addEventListener('click', e => {
@@ -131,12 +90,24 @@
 
   const modal = $('#searchModal');
   function closeModal() { if (modal) modal.classList.remove('open'); }
-  $$('[data-search-open]').forEach(b => b.addEventListener('click', () => {
-    setSheet(false); modal.classList.add('open'); $('input', modal).focus();
-  }));
+  function openSearch(text) {
+    if (!modal) return;
+    const input = $('input', modal);
+    setSheet(false); modal.classList.add('open');
+    if (text != null) input.value = text;
+    input.focus();
+  }
+  $$('[data-search-open]').forEach(b => b.addEventListener('click', () => openSearch()));
+  // The homepage search box opens the same panel, where the results have room
+  $$('.hero .search').forEach(box => {
+    const input = $('input', box), open = () => { openSearch(input.value); input.value = ''; };
+    input.addEventListener('focus', open);
+    input.addEventListener('input', open);
+    box.addEventListener('submit', e => { e.preventDefault(); open(); });
+  });
   if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => {
-    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && modal) { e.preventDefault(); modal.classList.add('open'); $('input', modal).focus(); }
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && modal) { e.preventDefault(); openSearch(); }
     if (e.key === 'Escape') { closeModal(); setSheet(false); }
   });
 
