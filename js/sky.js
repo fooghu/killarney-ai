@@ -128,8 +128,11 @@
     x.ellipse(0, 0, r * Math.abs(1 - 2 * m.lit), r, 0, Math.PI / 2, -Math.PI / 2, m.lit < 0.5);
     x.closePath(); x.save(); x.clip();
     x.fillStyle = '#fffef6'; x.fillRect(-S, -S, 2 * S, 2 * S);
-    x.fillStyle = 'rgba(120,132,152,.2)';
-    for (const [a, b, s] of [[-.32, -.3, .3], [.12, -.38, .2], [.32, -.12, .2], [-.45, .1, .26], [.42, .16, .15], [-.1, .34, .15]]) { x.beginPath(); x.arc(a * r, b * r, s * r, 0, 7); x.fill(); }
+    for (const [a, b, s] of [[-.32, -.3, .42], [.14, -.38, .3], [.34, -.1, .3], [-.45, .12, .38], [.42, .18, .22], [-.1, .36, .24]]) { // soft grey seas
+      const g = x.createRadialGradient(a * r, b * r, 0, a * r, b * r, s * r);
+      g.addColorStop(0, 'rgba(112,126,150,.3)'); g.addColorStop(1, 'rgba(112,126,150,0)');
+      x.fillStyle = g; x.fillRect(-S, -S, 2 * S, 2 * S);
+    }
     x.restore();
   }
 
