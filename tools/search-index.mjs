@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data/search.json');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const SECTIONS = { discover: 'Discover', heritage: 'Heritage', activities: 'Things to do', 'eat-drink': 'Eat & Drink', events: 'Events', news: 'News', about: 'About' };
+const SECTIONS = { discover: 'Discover', heritage: 'Heritage', activities: 'Things to do', 'eat-drink': 'Eat & Drink', events: 'Events', news: 'News', about: 'About', privacy: 'About' };
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', hellip: '…', eacute: 'é', euro: '€' };
 
 const plain = html => html

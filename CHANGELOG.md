@@ -36,7 +36,7 @@ tools/search-index.mjs  Builds data/search.json (seo-pass runs it for you)
 tools/search-names.json Short name and extra search words per page (optional)
 tools/search-test.mjs   Search tests
 tools/seo-meta.json   The title + description for every page (edit here, then run seo-pass)
-tools/page-dates.json Date each page's content last changed (drives "Updated …" and sitemap lastmod)
+tools/checked-dates.json Pages a person really checked, with date and how (drives "Checked on …" and sitemap lastmod)
 seo/baseline.sh       SEO snapshot script (crawls the live sitemap)
 seo/baseline-2026-12-22.tsv   "Before" SEO snapshot, taken just before the redesign
 seo/audit.mjs         Full SEO audit (node seo/audit.mjs) → seo/audit-<date>.json/.tsv
@@ -60,12 +60,14 @@ shared.css            OLD stylesheet, only used by homepage.html
 ### Common jobs
 
 **Add a new guide page**
-1. Copy an existing guide in the same section, e.g. `discover/torc-waterfall.html`, and edit the text and breadcrumb. Add its title (max 60 characters) and description (max 155) to `tools/seo-meta.json`, today's date to `tools/page-dates.json`, and the `<url>` to `sitemap.xml`. For a single place, add it to `PLACES` in `tools/seo-pass.mjs`; for an event with fixed dates, add it to `EVENTS`.
+1. Copy an existing guide in the same section, e.g. `discover/torc-waterfall.html`, and edit the text and breadcrumb. Add its title (max 60 characters) and description (max 155) to `tools/seo-meta.json`, and the `<url>` to `sitemap.xml`. For a single place, add it to `PLACES` in `tools/seo-pass.mjs`; for an event with fixed dates, add it to `EVENTS`.
 2. Run `node tools/redesign.mjs`, then `node tools/seo-pass.mjs`. This refreshes the header, footer, breadcrumb data and links on every page, and reports any broken links.
 3. If it belongs in a menu, add it to the menus in `index.html`, then run step 2 again so every page gets the new menu. Search finds the page by itself. If people may use other words for it, add them to `tools/search-names.json` before running step 2.
 4. Optional: in `tools/redesign.mjs`, add the page to `MAP_AREA` to give it a "See it on the 3D map" button.
 
-**Edit a guide's text.** Change the page, set its date in `tools/page-dates.json` to today, then run `node tools/seo-pass.mjs`. This updates "Updated <month>", the sitemap and the search.
+**Edit a guide's text.** Change the page, then run `node tools/seo-pass.mjs`. This updates the search.
+
+**Mark a guide as checked.** Only after someone has checked the whole page by visit or phone, add it to `tools/checked-dates.json`, e.g. `"/eat-drink/restaurants": { "date": "2027-01-15", "how": "visit" }`, then run `node tools/seo-pass.mjs`. Pages not listed show no date. Never fill in dates in bulk.
 
 **Change a page's Google title or description.** Edit `tools/seo-meta.json`, then run `node tools/seo-pass.mjs`.
 
@@ -104,6 +106,12 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### Honest dates and a privacy page
+- "Updated <month>" is gone from every guide, the hidden page data and the sitemap. A guide shows "Checked on <date>, by visit" (or phone) only when it is listed in `tools/checked-dates.json`. The list starts empty.
+- About no longer says every fact is verified by a local. It says what a "Checked on" date means and that some pages have not been checked yet.
+- New `/privacy` page, linked beside the newsletter form and in the footer. Update it if the newsletter, statistics or hosting service changes.
+
 
 ### 2026-12-22 — Unsafe and wrong facts corrected
 Steps 1 and 2 of the audit plan. Every correction has a source link on its page.
