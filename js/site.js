@@ -136,10 +136,11 @@
   // ── Live weather + daylight for Killarney ──
   const wx = $$('[data-weather]'), day = $$('[data-daylight]');
   if (wx.length || day.length) {
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=52.06&longitude=-9.50&current=temperature_2m,weather_code,wind_speed_10m&daily=sunrise,sunset,temperature_2m_max,precipitation_probability_max&timezone=Europe%2FDublin&forecast_days=1')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=52.06&longitude=-9.50&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m&daily=sunrise,sunset,temperature_2m_max,precipitation_probability_max&timezone=Europe%2FDublin&forecast_days=1')
       .then(r => r.json()).then(d => {
         const codes = { 0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 80: 'Showers', 81: 'Showers', 82: 'Heavy showers', 95: 'Thunderstorm' };
         const c = d.current, dl = d.daily;
+        dispatchEvent(new CustomEvent('killarney-weather', { detail: c })); // the living sky (js/sky.js)
         const temp = Math.round(c.temperature_2m) + '°C', desc = codes[c.weather_code] || 'Weather';
         wx.forEach(el => {
           if (el.dataset.weather === 'short') el.textContent = `${temp} · ${desc} in Killarney now`;

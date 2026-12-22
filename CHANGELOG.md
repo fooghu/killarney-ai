@@ -29,6 +29,7 @@ js/site.js            Shared: theme, menus, search box, live weather/daylight
 js/search.js          Search engine: ranking, typo tolerance, result list (loads when search is first used)
 data/search.json      Text of every guide for the search. Generated, don't edit by hand
 js/terrain.js         The 3D map (plain WebGL, no library)
+js/sky.js             The living sky behind the 3D map: sun, moon, stars, clouds, rain
 tools/redesign.mjs    Applies the shared header/menus/footer to every guide page
 tools/seo-pass.mjs    Titles, descriptions, social tags, canonical, structured data, byline, sitemap lastmod
 tools/version-assets.mjs  Puts the version on CSS/JS links (seo-pass runs it for you)
@@ -103,9 +104,20 @@ shared.css            OLD stylesheet, only used by homepage.html
 - The preset views are in `VIEWS`. Deep links: `/#map`, `/#map-town`, `/#map-lakes`, `/#map-muckross`, `/#map-gap`.
 - Devices without WebGL see `img-sunset.jpg` instead.
 
+### The living sky (`js/sky.js`)
+- The sky behind the 3D map follows the time and weather in Killarney, not the visitor's. Sun and moon (height, moon phase and tilt) are calculated in the browser; clouds, rain, snow and fog come from the same Open-Meteo request as the weather text (`js/site.js` passes it on as the `killarney-weather` event). If the weather can't load, the sky is partly cloudy.
+- Sun and moon move from left to right between the headline and the right edge. Their place across the screen is simplified so they stay visible; their height, the light and the moon's shape are real.
+- To look at another moment: `/?sky=2027-06-21T21:30Z&wx=61&clouds=90` (time in UTC, `wx` = WMO weather code: 0 clear, 3 overcast, 45 fog, 61 rain, 73 snow).
+- Visitors who ask their device for less motion get a still sky without falling rain.
+
 ---
 
 ## Changelog
+
+### 2026-12-22 — Living sky on the homepage
+- The empty sky behind the 3D map now shows Killarney's own sky: sunrise, daylight, sunset, stars, the moon in its real phase, clouds, rain, snow and fog. See "The living sky" above.
+- The sunset photo no longer flashes up before the map. At the top of the page it is only used on devices without 3D.
+- Short laptop windows: the weather pill no longer covers the search box.
 
 ### Gap of Dunloe guide rewritten (first of ten)
 - Now a step-by-step guide: which way suits you, how to get back, the route, winter, and links to boat and tour companies (alphabetical, not ranked).
