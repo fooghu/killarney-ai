@@ -11,7 +11,9 @@ memory of past work) pick up the site from GitHub alone.
 |---|---|
 | Live site | https://www.killarney.ai |
 | Source | this repo, `fooghu/killarney-ai` (public) |
-| Hosting | **Cloudflare Pages**, connected to this repo. Every push to `main` deploys to the live site in about 1 minute. A push to any other branch builds an unlisted (but public) preview at `https://<hash>.killarney-ai.pages.dev`, linked from the commit's check run on GitHub. |
+| Hosting | **Cloudflare Pages**, project `killarney-ai` in the Cloudflare account **killarneyai@gmail.com** (test address `https://killarney-ai-d8k.pages.dev`), connected to this repo. Every push to `main` deploys in about 1 minute. A push to any other branch builds an unlisted (but public) preview at `https://<hash>.killarney-ai-d8k.pages.dev`. |
+| Domain & DNS | `killarney.ai` is registered at **Wix**. Since 22 Dec 2026 its nameservers point to Cloudflare (`jasper.ns.cloudflare.com`, `olga.ns.cloudflare.com`), and DNS is managed in the killarneyai@gmail.com Cloudflare account. Until that switch, `www` pointed to an older Pages project in a second Cloudflare account (Bart's personal login), which is now disconnected from GitHub and due to be deleted. |
+| Caching | `_headers`: photos and icons are cached for 30 days, CSS/JS for 1 hour. If you replace a photo, use a new file name. |
 | Build step | None. Plain HTML/CSS/JS, served as-is. Clean URLs: `/discover/torc-waterfall` serves `discover/torc-waterfall.html`. |
 | Newsletter | `functions/subscribe.js` (Cloudflare Pages Function) forwards signups to Web3Forms. The form posts to `/subscribe`. |
 | Redirects | `_redirects` (Cloudflare format) |
@@ -26,6 +28,9 @@ css/pages.css         Guide-page components in the v2 style (hero, cards, breadc
 js/site.js            Shared: theme, menus, search over all guides, live weather/daylight
 js/terrain.js         The 3D map (plain WebGL, no library)
 tools/redesign.mjs    Applies the shared header/menus/footer to every guide page
+tools/seo-pass.mjs    Titles, descriptions, social tags, canonical, structured data, byline, sitemap lastmod
+tools/seo-meta.json   The title + description for every page (edit here, then run seo-pass)
+tools/page-dates.json Date each page's content last changed (drives "Updated …" and sitemap lastmod)
 seo/baseline.sh       SEO snapshot script (crawls the live sitemap)
 seo/baseline-2026-12-22.tsv   "Before" SEO snapshot, taken just before the redesign
 seo/audit.mjs         Full SEO audit (node seo/audit.mjs) → seo/audit-<date>.json/.tsv
@@ -40,16 +45,20 @@ shared.css            OLD stylesheet, only used by homepage.html
 ### Common jobs
 
 **Add a new guide page**
-1. Copy an existing guide in the same section, e.g. `discover/torc-waterfall.html`, and edit the text, title, description, canonical URL and breadcrumb.
-2. Run `node tools/redesign.mjs`. This refreshes the header, footer, breadcrumb data and links on every page, and reports any broken links.
+1. Copy an existing guide in the same section, e.g. `discover/torc-waterfall.html`, and edit the text and breadcrumb. Add its title (max 60 characters) and description (max 155) to `tools/seo-meta.json`, today's date to `tools/page-dates.json`, and the `<url>` to `sitemap.xml`. For a single place, add it to `PLACES` in `tools/seo-pass.mjs`; for an event with fixed dates, add it to `EVENTS`.
+2. Run `node tools/redesign.mjs`, then `node tools/seo-pass.mjs`. This refreshes the header, footer, breadcrumb data and links on every page, and reports any broken links.
 3. Add the page to the search list `PAGES` in `js/site.js`, to `sitemap.xml`, and if it belongs in a menu, to the menus in `index.html`. Then run step 2 again so every page gets the new menu.
 4. Optional: in `tools/redesign.mjs`, add the page to `MAP_AREA` to give it a "See it on the 3D map" button.
+
+**Edit a guide's text.** Change the page, set its date in `tools/page-dates.json` to today, then run `node tools/seo-pass.mjs`. This updates "Updated <month>" and the sitemap.
+
+**Change a page's Google title or description.** Edit `tools/seo-meta.json`, then run `node tools/seo-pass.mjs`.
 
 **Change the menu or footer.** Edit them in `index.html` only, then run `node tools/redesign.mjs`. It copies them into every page.
 
 **Preview locally.** Any static server works, for example `npx serve .`. Clean URLs need a server that maps `/x` to `x.html`; without one, open the `.html` paths directly.
 
-**Undo a bad release.** Run `git revert <commit>` and `git push`, and Cloudflare redeploys. Or in the Cloudflare dashboard, go to Pages › killarney-ai › Deployments and roll back.
+**Undo a bad release.** Run `git revert <commit>` and `git push`, and Cloudflare redeploys. Or in the Cloudflare dashboard (killarneyai@gmail.com), go to Workers & Pages › killarney-ai › Deployments and roll back.
 
 ### The 3D map (`js/terrain.js`)
 - It's a stylised relief built from real coordinates: 1 unit = 1 km, origin at 9.60°W, 52.015°N.
@@ -61,6 +70,30 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — SEO pass and Cloudflare move
+**The six "almost top 5" pages** (from Search Console data):
+- Ladies View, Jaunting Car, Muckross Abbey, Puck Fair, MacGillycuddy's Reeks and Top 5 Coffee each got:
+  - a title that matches real searches;
+  - more practical info (time needed, getting there without a car);
+  - a "Common questions" section;
+  - more links to related guides.
+- Puck Fair split: `/events/puck-fair` is now the 2027 visitor guide (10–12 Aug) and `/heritage/puck-fair` the history. The history page points visitors to the guide.
+- Wildlife: new section on the Killarney shad (searched for, and found only in Lough Leane).
+- The coffee page's H1 is now "Best Cafés & Coffee Shops in Killarney".
+
+**Sitewide, via `tools/seo-pass.mjs`:**
+- Every title is now 60 characters or fewer, and every description 155 or fewer (from `tools/seo-meta.json`).
+- og:/twitter: title and description on every page.
+- `/activities` canonical fixed (it pointed to `.html`).
+- Structured data: WebPage (author and dateModified) on every page, TouristAttraction with coordinates on 13 more place pages, and Event for Puck Fair 2027 and St Patrick's Day 2027.
+- "By Bart, Killarney local · Updated <month>" byline on every guide.
+- `<lastmod>` in the sitemap.
+- `_headers` browser caching added.
+
+**Hosting:**
+- Site moved to a new Cloudflare Pages project in the killarneyai@gmail.com account.
+- The domain was added there and the nameservers were switched at Wix. Once that switch takes effect, `www.killarney.ai` and `killarney.ai` get connected to the new project, and the bare domain redirects to www.
 
 ### 2026-12-22 — SEO analysis
 - Added Google Search Console data (Jul–Dec 2026) to the report: impressions are growing, but rankings are stuck around position 11–17; 225 junk URLs were crawled because of the old relative links (fixed by the redesign).
@@ -120,15 +153,13 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 The full prioritised SEO list is in `seo/report-2026-12-22.md` §7.
 
-- **Bare domain broken (urgent).** `killarney.ai` without www has its DNS at Wix (ns4/ns5.wixdns.net), with an A record of 192.0.2.1, a dead placeholder address. Move DNS to Cloudflare, add `killarney.ai` as a Pages custom domain, and 301 it to www. Needs the owner's Wix and Cloudflare logins.
+- **Finish the Cloudflare move (in progress, 22 Dec 2026).** Wix nameservers were changed to Cloudflare at about 10:15. Once the `.ai` registry shows them:
+  1. In killarneyai@gmail.com › Workers & Pages › killarney-ai › Custom domains, add `www.killarney.ai` and `killarney.ai`.
+  2. Add a redirect so `killarney.ai` → `https://www.killarney.ai` (301).
+  3. Delete the 192.0.2.1 A record if it's still there.
+  4. In the old account (Bart's personal login), remove the custom domain and delete the old `killarney-ai` project.
 - **Search Console** (property `https://www.killarney.ai/`, owned by a different Google account from the one Chrome usually uses): submit the sitemap and request indexing. Real data from Jul–Dec 2026 is in the SEO report §1.2: 22.8k impressions, 166 clicks, average position 16.7. Biggest win: push Ladies View, Jaunting Car, Muckross Abbey, Puck Fair, the Reeks and Top 5 Coffee from about position 11 into the top 5.
-- **Quick SEO fixes:**
-  - `/activities` canonical (currently points to `.html`);
-  - shorter titles and descriptions;
-  - sitemap `lastmod`;
-  - TouristAttraction and Event structured data;
-  - author line and "Last updated" on guides;
-  - `_headers` caching.
+- **Check in Search Console (mid-January):** whether the six reworked pages moved up from about position 11. Also see whether "hype coffee killarney" (89 impressions, position 6.6) is worth covering: Hype Coffee isn't in the coffee guide and needs checking first.
 - **Content:**
   - expand `/activities` into a full "Things to do in Killarney" guide, then the other hubs;
   - new pages: Ross Castle, Ring of Kerry, lake boat tours, itineraries, getting here, where to stay.
@@ -137,6 +168,6 @@ The full prioritised SEO list is in `seo/report-2026-12-22.md` §7.
 - **Test on real phones.** The 3D map has so far been tested in desktop Chrome and phone-sized Chrome screenshots, not yet in iPhone Safari.
 - **Real photos** for Gap of Dunloe, Torc Waterfall, Muckross Abbey, Ladies View and Innisfallen, which show icons for now. Note that the Torc guide's hero is a general woodland photo.
 - **Faster images:** smaller WebP versions of the photos (currently 150–400 KB JPEGs).
-- **Event structured data** (dates and venues), so events can appear in Google's event listings.
+- **More Event structured data.** Only Puck Fair and St Patrick's Day have it so far, because their dates are fixed. Add the others to `EVENTS` in `tools/seo-pass.mjs` once the 2027 dates are announced.
 - **Unpublished drafts** from Dec 2026 (root-level `golf.html`, `music.html`, `wellness.html`, `advertise.html`, etc.) exist only in a private local backup and were never committed here. Decide whether to bring them in.
 - The `eat-drink/a` and `events/a` files are empty placeholders from creating folders on GitHub. They're harmless and can be deleted.

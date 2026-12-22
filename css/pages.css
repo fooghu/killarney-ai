@@ -114,3 +114,14 @@
   .card-grid-3, .card-grid-2 { grid-template-columns: 1fr; }
   .page .hero { height: clamp(420px, 70vh, 560px); }
 }
+
+/* Byline + FAQ (added by tools/seo-pass.mjs and page content) */
+.byline { font-size: 13px; color: var(--ink-3); margin: 6px 0 0; }
+.byline a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.faq { display: grid; gap: 10px; margin: 18px 0 8px; }
+.faq details { border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 14px; background: var(--card-bg); padding: 0 18px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--ink-3); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 0 0 16px; color: var(--ink-2); }

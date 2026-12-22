@@ -1,0 +1,15 @@
+# Browser caching (Cloudflare Pages). Photos and icons change rarely: cache 30 days.
+# If you replace a photo, give it a new file name so visitors get the new one.
+/*.jpg
+  Cache-Control: public, max-age=2592000
+/*.png
+  Cache-Control: public, max-age=2592000
+/*.webp
+  Cache-Control: public, max-age=2592000
+/*.svg
+  Cache-Control: public, max-age=2592000
+# CSS and JS keep their names when edited: cache 1 hour, refresh in the background.
+/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
