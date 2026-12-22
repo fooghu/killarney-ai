@@ -157,7 +157,7 @@
 
   // ── Events calendar: mark this month ──
   const m = new Date().getMonth();
-  $$('.month').forEach((el, i) => el.classList.toggle('now', i === m));
+  $('.cal .month').forEach((el, i) => el.classList.toggle('now', i === m));
 
   // ── Live weather + daylight for Killarney ──
   const wx = $$('[data-weather]'), day = $$('[data-daylight]');

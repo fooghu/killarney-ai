@@ -1,0 +1,116 @@
+/* ═══ killarney.ai — guide pages (layered on site.css) ═══
+   Maps the old page variables onto the new palette and restyles the
+   shared components the guide pages are built from. */
+
+:root {
+  --bg: var(--paper);
+  --bg-alt: var(--paper-2);
+  --nav-bg: var(--paper);
+  --ink-muted: var(--ink-2);
+  --accent: var(--forest-2);
+  --accent-light: color-mix(in srgb, var(--forest-2) 9%, var(--card));
+  --accent-gold: var(--gold);
+  --rule: var(--line);
+  --card-bg: var(--card);
+  --card-shadow: var(--shadow);
+  --serif: var(--display);
+  --sans: var(--text);
+  --hero-overlay: rgba(10, 20, 22, .35);
+}
+
+/* ── Page hero ── */
+.page .hero {
+  min-height: 0; height: clamp(440px, 64vh, 640px); max-height: none;
+  display: flex; align-items: flex-end; background: var(--forest);
+}
+.page .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.page .hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10,20,22,.55) 0%, rgba(10,20,22,.15) 55%, transparent 80%),
+    linear-gradient(0deg, rgba(10,20,22,.75) 0%, rgba(10,20,22,.2) 50%, rgba(10,20,22,.35) 100%);
+}
+.page .hero-content { position: relative; z-index: 2; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px) clamp(36px, 6vw, 64px); }
+.page .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #f3d9a4; margin-bottom: 12px; }
+.page .hero h1 { font-size: clamp(36px, 5.6vw, 72px); margin: 0 0 14px; max-width: 16ch; }
+.page .hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: rgba(255,255,255,.88); max-width: 52ch; margin: 0; }
+.page .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.page .hero-actions a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; color: #fff;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.32); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .2s;
+}
+.page .hero-actions a:hover { background: rgba(255,255,255,.28); }
+.page .hero-actions svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+/* ── Layout helpers ── */
+.container { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.section { padding: clamp(56px, 7vw, 88px) 0; }
+.section-sm { padding: clamp(36px, 5vw, 56px) 0; }
+.section-alt { background: var(--paper-2); }
+.section-header { margin-bottom: 36px; }
+.section-header h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; margin-bottom: 8px; }
+.section-header p { color: var(--ink-2); max-width: 60ch; }
+.text-accent { color: var(--forest-2); } .text-muted { color: var(--ink-2); } .text-center { text-align: center; }
+.mt-8 { margin-top: 8px; } .mt-16 { margin-top: 16px; } .mt-24 { margin-top: 24px; } .mt-40 { margin-top: 40px; }
+
+/* ── Breadcrumb ── */
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-3); padding: 20px 0 0; }
+.breadcrumb a { color: var(--ink-2); }
+.breadcrumb a:hover { color: var(--forest-2); }
+.breadcrumb-sep { color: var(--ink-3); opacity: .6; }
+
+/* ── Card grids ── */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.related-grid { gap: 20px; }
+
+.pillar-card {
+  display: flex; flex-direction: column; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+}
+.pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); text-decoration: none; }
+.pillar-card-img { height: 190px; position: relative; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--forest), var(--lake)); }
+.pillar-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.pillar-card:hover .pillar-card-img img { transform: scale(1.05); }
+.pillar-card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.pillar-card-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.pillar-card-body h3 { font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; margin-bottom: 8px; color: var(--ink); }
+.pillar-card-body p { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+.pillar-card-arrow { margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 600; color: var(--forest-2); }
+
+.pillar-card-img.tile { color: rgba(255,255,255,.9); }
+.pillar-card-img.tile::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background: radial-gradient(120% 90% at 80% 0%, rgba(255,255,255,.18), transparent 60%);
+}
+.tile-icon { position: relative; width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.pillar-card:hover .tile-icon { transform: scale(1.08); }
+
+.sub-card {
+  display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r); transition: transform .2s, border-color .2s;
+}
+.sub-card:hover { transform: translateY(-2px); border-color: var(--forest-2); text-decoration: none; }
+.sub-card-icon { font-size: 26px; flex-shrink: 0; }
+.sub-card-text h3 { font-family: var(--display); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.sub-card-text p { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+
+.weather-widget { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+
+/* ── Article typography (pages define the layout, this lifts the type) ── */
+.article-body h2 { letter-spacing: -.02em; font-weight: 600; }
+.article-body h3, .article-body h4 { letter-spacing: -.01em; }
+.article-body a:not([class]) { color: var(--forest-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.article-body a:not([class]):hover { text-decoration-thickness: 2px; }
+.fact-box, .practical-item, .trail-card, .route-card, .listing-card, .tip-box { border-radius: var(--r-sm); }
+.pull-quote p { font-weight: 400; }
+
+@media (max-width: 960px) { .card-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .card-grid-3, .card-grid-2 { grid-template-columns: 1fr; }
+  .page .hero { height: clamp(420px, 70vh, 560px); }
+}
