@@ -1,9 +1,9 @@
 {
   "sources": [
-    { "name": "Killarney Advertiser", "feed": "https://killarneyadvertiser.ie/feed/", "mustMention": false },
-    { "name": "Killarney National Park", "feed": "https://www.nationalparks.ie/category/killarney/feed/", "mustMention": false }
+    { "name": "Killarney Advertiser", "feeds": ["https://killarneyadvertiser.ie/feed/", "https://killarneyadvertiser.ie/feed/?paged=2"], "mustMention": false, "teaser": true }
   ],
-  "maxAgeDays": 45,
+  "parkFeed": "https://www.nationalparks.ie/category/killarney/feed/",
+  "maxAgeDays": 60,
   "maxItems": 30,
   "blockWords": [
     "died", "dies", "dead", "death", "deaths", "fatal", "fatally", "funeral", "tragedy", "tragic", "tragically", "mourn", "mourning", "mourns", "condolences", "obituary", "rip", "the late",

@@ -2,7 +2,7 @@
 //   node tools/live/update.mjs <output.json> [previous.json]
 // Run by .github/workflows/live-data.yml. If a source fails, its previous data is kept.
 import fs from 'node:fs';
-import { parseRss, pickNews, parseCsv, pickEvents } from './parse.mjs';
+import { parseRss, pickNews, pickPark, parseCsv, pickEvents } from './parse.mjs';
 
 const EVENTS_CSV = 'https://failteireland.azure-api.net/opendata-api/v2/events/csv';
 const EVENTS_EVERY_HOURS = 20; // the publisher updates daily and limits free use
@@ -27,9 +27,12 @@ const attempt = async (name, fn, fallback) => {
 
 const news = [];
 for (const s of config.sources) {
-  news.push(...await attempt(s.name, async () => pickNews(parseRss(await get(s.feed)), s, config, now),
-    () => (prev.news || []).filter(n => n.source === s.name && !config.hiddenLinks.includes(n.url) && Date.parse(n.date) >= now - config.maxAgeDays * 864e5)));
+  for (const [n, feed] of s.feeds.entries()) {
+    news.push(...await attempt(`${s.name} ${n + 1}`, async () => pickNews(parseRss(await get(feed)), s, config, now),
+      () => (prev.news || []).filter(x => x.source === s.name && !config.hiddenLinks.includes(x.url) && Date.parse(x.date) >= now - config.maxAgeDays * 864e5)));
+  }
 }
+const park = await attempt('Killarney National Park', async () => pickPark(parseRss(await get(config.parkFeed)), now), () => prev.park || []);
 
 let { events = [], eventsUpdated = '' } = prev;
 if (!(now - Date.parse(eventsUpdated) < EVENTS_EVERY_HOURS * 36e5)) {
@@ -40,6 +43,6 @@ if (!(now - Date.parse(eventsUpdated) < EVENTS_EVERY_HOURS * 36e5)) {
   }, () => events);
 }
 
-const unique = [...new Map(news.map(n => [n.url, n])).values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, config.maxItems);
-fs.writeFileSync(out, JSON.stringify({ updated: failed === tried ? prev.updated || '' : now.toISOString(), eventsUpdated, news: unique, events }, null, 1) + '\n');
+const unique = [...new Map(news.map(n => [n.title, n])).values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, config.maxItems);
+fs.writeFileSync(out, JSON.stringify({ updated: failed === tried ? prev.updated || '' : now.toISOString(), eventsUpdated, news: unique, park, events }, null, 1) + '\n');
 if (failed === tried) { console.error('Every source failed.'); process.exit(1); }

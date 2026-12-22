@@ -20,10 +20,22 @@ export function parseRss(xml) {
     const when = new Date(tag('pubDate').trim());
     return {
       title: plain(tag('title')), url: webUrl(decode(tag('link'))), date: isNaN(when) ? '' : when.toISOString(),
-      // Used only to decide whether a story is relevant or sensitive. Never saved or shown.
+      // The feed's own summary: used to judge relevance, and for the one-line teaser.
+      cats: [...item.matchAll(/<category\b[^>]*>([\s\S]*?)<\/category>/gi)].map(m => plain(m[1].replace(/<!\[CDATA\[|\]\]>/g, ''))),
       hay: [...item.matchAll(/<category\b[^>]*>([\s\S]*?)<\/category>/gi)].map(m => m[1]).concat(tag('description')).map(s => plain(s.replace(/<!\[CDATA\[|\]\]>/g, ''))).join(' '),
     };
   });
+}
+
+// One very short line from the publisher's own feed summary, never the article itself.
+export function teaser(i) {
+  let s = i.hay;
+  for (const c of i.cats || []) if (s.startsWith(c)) s = s.slice(c.length).trim();
+  for (let at; i.title && (at = s.indexOf(i.title)) >= 0 && at < 80;) s = s.slice(at + i.title.length).trim();
+  if (/^(words|photos?|pictures?|by)\b/i.test(s)) return ''; // starts with a credit line
+  s = s.replace(/\s*The post .* appeared first on .*$/, '').replace(/\s*(\[…\]|…)$/, '…');
+  const first = short((s.match(/^.{30,}?[a-z\d)][.!?](?=\s|$)/) || [s])[0], 140);
+  return first.length < 25 ? '' : first;
 }
 
 export function pickNews(items, source, config, now = new Date()) {
@@ -36,7 +48,16 @@ export function pickNews(items, source, config, now = new Date()) {
       && !blocked.test(all) && !config.hiddenLinks.includes(i.url)
       && (!source.mustMention || /killarney/i.test(all))
       && !titles.has(i.title) && titles.add(i.title);
-  }).map(i => ({ title: i.title, url: i.url, date: i.date, source: source.name }));
+  }).map(i => ({ title: i.title, url: i.url, date: i.date, source: source.name, ...(source.teaser && { teaser: teaser(i) }) }));
+}
+
+// National Park notices stay useful for longer than news, except alerts (fire, storm…), which date quickly.
+const ALERT = /\b(warning|danger|risk|storm|clos(ed|ure|ures|ing)|flood\w*|weather)\b/i;
+export function pickPark(items, now = new Date()) {
+  return items.filter(i => {
+    const age = (now - Date.parse(i.date)) / 864e5;
+    return i.title && i.url && age >= 0 && age <= (ALERT.test(i.title) ? 7 : 240);
+  }).slice(0, 3).map(i => ({ title: i.title, url: i.url, date: i.date, alert: ALERT.test(i.title), teaser: teaser(i) }));
 }
 
 export function parseCsv(text) {

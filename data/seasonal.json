@@ -1,0 +1,12 @@
+[
+  {"months": [12], "url": "/events/christmas-killarney", "img": "/img-eat-drink.jpg", "title": "Christmas in Killarney", "text": "Market stalls, lights on the main street and carol singers."},
+  {"months": [3], "url": "/events/st-patricks-day", "img": "/img-events.jpg", "title": "St Patrick's Day", "text": "The town parade on 17 March, with music in the pubs all day."},
+  {"months": [8], "url": "/events/puck-fair", "img": "/img-events.jpg", "title": "Puck Fair", "text": "Three days of music and markets in Killorglin, 10–12 August."},
+  {"months": [9, 10, 11], "url": "/discover/wildlife", "img": "/img-park.jpg", "title": "The red deer rut", "text": "Autumn is when the park's native red deer are most active."},
+  {"months": [12, 1, 2], "url": "/discover/national-park", "img": "/img-park.jpg", "title": "The park in winter", "text": "Bare oaks, mist on the lakes and far fewer people."},
+  {"months": [4, 5, 6, 7, 8, 9], "url": "/discover/three-lakes", "img": "/img-sunset.jpg", "title": "Out on the lakes", "text": "Lough Leane, Muckross Lake and the Upper Lake."},
+  {"months": [3, 4, 5, 6, 7, 8, 9], "url": "/heritage/ross-island", "img": "/img-ross-island.jpg", "title": "Ross Castle and Ross Island", "text": "A lakeshore tower house beside Bronze Age copper mines."},
+  {"months": [1, 2, 3, 10, 11, 12], "url": "/discover/torc-waterfall", "img": "/img-forest.jpg", "title": "Torc Waterfall after rain", "text": "A short walk through oak wood, at its best in wet weather."},
+  {"months": [10, 11, 12, 1, 2, 3], "url": "/eat-drink/live-music-pubs", "img": "/img-eat-drink.jpg", "title": "Trad sessions by the fire", "text": "Where to find live music in town through the darker months."},
+  {"months": [4, 5, 6, 7], "url": "/activities/hiking", "img": "/img-forest.jpg", "title": "Long-evening walks", "text": "Trails for every level, from the lakeshore to the high Reeks."}
+]

@@ -41,12 +41,13 @@ seo/baseline.sh       SEO snapshot script (crawls the live sitemap)
 seo/baseline-2026-12-22.tsv   "Before" SEO snapshot, taken just before the redesign
 seo/audit.mjs         Full SEO audit (node seo/audit.mjs) → seo/audit-<date>.json/.tsv
 seo/report-2026-12-22.md      SEO analysis + prioritised to-do list (read this for SEO work)
-whats-on.html, news.html   Live pages. The parts between <!--live:…--> markers are filled in on Cloudflare
-functions/_lib/live.js     Loads the live data and builds the HTML for /whats-on, /news and /api/live
-functions/news.js, whats-on.js, api/live.js, api/search.js   The routes (api/live feeds the homepage strip, api/search gives the search its events and headlines)
+events.html, news.html     Live pages. The parts between <!--live:…--> markers are filled in on Cloudflare
+functions/_lib/live.js     Loads the live data and builds the HTML for /events, /news and /api/live
+functions/news.js, events.js, api/live.js, api/search.js   The routes (api/live feeds the homepage strip, api/search gives the search its events and headlines)
 tools/live/                Collector for headlines and events (update.mjs, parse.mjs) and its tests (test.mjs)
 data/live-config.json      News sources, blocked words, hidden links
-data/festivals.json        Our own festivals with confirmed dates, shown on /whats-on
+data/festivals.json        Our own festivals with confirmed dates, shown on /events
+data/seasonal.json         "Good for <month>" picks on /news: our own guides and photos, by month
 data/live.json             Fallback copy of the live data, used only if the live-data branch can't be read
 .github/workflows/live-data.yml   Runs the collector every 2 hours
 icons.svg             Line-icon sprite used by cards (#gap, #waterfall, #abbey, …)
@@ -78,9 +79,12 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 **News and What's on (self-updating).**
 - *How it works:* every 2 hours GitHub Actions runs `tools/live/update.mjs`, which saves headlines and events to the separate `live-data` branch. It never commits to `main`, so it never publishes the site. The pages read that branch on each visit (cached 10 minutes). Weather warnings come straight from Met Éireann (cached 5 minutes). Past events and expired warnings drop off by themselves. If a source fails, its last good data stays.
+- *What's on /news:* weather warnings and the Kerry forecast (Met Éireann open data, read on each visit; its licence requires the warnings to be shown with the forecast), story cards, the next events, National Park notices and season picks. The topic and icon on each story come from keywords in its headline (`TOPICS` in `functions/_lib/live.js`).
+- *Park notices:* kept up to 8 months, but fire, storm and closure alerts only 7 days (`pickPark` in `tools/live/parse.mjs`).
 - *Hide a headline:* add its link to `hiddenLinks` in `data/live-config.json` and publish. It goes at the next update, or at once if you run the update by hand.
 - *Block a topic:* add a word to `blockWords` in the same file. Stories about deaths, crime and court cases are already blocked.
-- *Add a source:* add its RSS feed to `sources`, after checking that its terms allow it. We show headline, source, date and link only, never article text or photos.
+- *Add a source:* add it to `sources` with its RSS `feeds`, after checking that its terms allow it. We show the headline, source, date and link, never the article or its photos. `"teaser": true` adds one line (140 characters at most) from the feed's own summary; leave it out if the source only agreed to headlines, as in our request to Radio Kerry.
+- *Season picks:* edit `data/seasonal.json`. Every month needs at least three.
 - *Add a festival:* once its dates are confirmed, add it to `data/festivals.json`.
 - *Run an update by hand:* GitHub › Actions › "Update news and events" › Run workflow. A red run means every source failed; yellow warnings name the one that did.
 - *Tests:* `node --test tools/live/test.mjs`. To preview with the functions: `npx wrangler pages dev .` from the repo folder.
@@ -100,6 +104,11 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — One events page, richer news page
+- What's on and Events are now one page, `/events`: this week's listings first, later dates folded away by month, then the yearly festivals. `/whats-on` redirects there. The festival guides are unchanged.
+- `/news` redesigned: today's warnings and Kerry forecast, stories as cards with a topic and a one-line summary, the next events, National Park notices, and picks for the month from our own guides.
+- The collector reads two pages of the Killarney Advertiser's feed (18 stories instead of 8) and keeps stories for 60 days.
 
 ### 2026-12-22 — Lake shore locations corrected
 - Ross Castle is on Lough Leane's eastern shore, the town side, where Ross Island meets the mainland. The Three Lakes and Ross Island guides said western shore, and Ross Island put it at the tip. Checked against Heritage Ireland's map location and Google Maps.
