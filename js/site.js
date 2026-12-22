@@ -77,6 +77,8 @@
     ['/events/wander-wild', 'Wander Wild Festival', 'Events', 'september outdoor wellness'],
     ['/events/killarney-junction', 'Killarney Junction Festival', 'Events', 'october music'],
     ['/events/christmas-killarney', 'Christmas in Killarney', 'Events', 'december market lights'],
+    ['/whats-on', "What's On This Week", 'Events', 'today tonight weekend gigs concerts shows events'],
+    ['/news', 'Killarney News', 'News', 'headlines latest weather warnings road closures'],
     ['/about', 'About killarney.ai', 'Site', 'about contact'],
   ];
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
@@ -157,7 +159,7 @@
 
   // ── Events calendar: mark this month ──
   const m = new Date().getMonth();
-  $('.cal .month').forEach((el, i) => el.classList.toggle('now', i === m));
+  $$('.cal .month').forEach((el, i) => el.classList.toggle('now', i === m));
 
   // ── Live weather + daylight for Killarney ──
   const wx = $$('[data-weather]'), day = $$('[data-daylight]');
@@ -178,6 +180,19 @@
         wx.forEach(el => { el.textContent = 'Killarney, County Kerry'; });
       });
   }
+
+  // ── Homepage strip: warnings, what's on, news ──
+  const strip = $('[data-live]');
+  if (strip) fetch('/api/live').then(r => r.json()).then(d => {
+    const day = (s, o) => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', ...o }).format(new Date(s.length === 10 ? s + 'T12:00:00Z' : s));
+    const full = s => day(s, { weekday: 'short', day: 'numeric', month: 'short' });
+    const web = u => /^https?:\/\//.test(u) ? esc(u) : '#';
+    $('[data-live-warnings]').innerHTML = d.warnings.map(w => `<a class="warn warn-${/^(yellow|orange|red)$/i.test(w.level) ? w.level.toLowerCase() : 'yellow'}" href="/news"><strong>${esc(w.headline)}</strong><small>Source: Met Éireann. See details</small></a>`).join('');
+    const fill = (sel, items, row) => { const box = $(sel); box.hidden = !items.length; $('ul', box).innerHTML = items.map(row).join(''); };
+    fill('[data-live-events]', d.events, e => `<li><a class="live-item" href="/whats-on"><span class="live-date"><b>${day(e.start, { day: 'numeric' })}</b>${day(e.start, { month: 'short' })}</span><span class="live-body"><strong>${esc(e.name)}</strong><small>${full(e.start)}${e.end !== e.start ? ' – ' + full(e.end) : ''}${e.venue ? ' · ' + esc(e.venue) : ''}</small></span></a></li>`);
+    fill('[data-live-news]', d.news, n => `<li><a class="live-item" href="${web(n.url)}" rel="noopener"><span class="live-body"><strong>${esc(n.title)}</strong><small>${esc(n.source)} · ${full(n.date)}</small></span></a></li>`);
+    strip.hidden = !(d.warnings.length || d.events.length || d.news.length);
+  }).catch(() => {});
 
   // ── Newsletter result ──
   const q = new URLSearchParams(location.search).get('subscribed');
