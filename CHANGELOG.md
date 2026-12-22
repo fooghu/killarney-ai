@@ -12,7 +12,7 @@ memory of past work) pick up the site from GitHub alone.
 | Live site | https://www.killarney.ai |
 | Source | this repo, `fooghu/killarney-ai` (public) |
 | Hosting | **Cloudflare Pages**, project `killarney-ai` in the Cloudflare account **killarneyai@gmail.com** (test address `https://killarney-ai-d8k.pages.dev`), connected to this repo. Every push to `main` deploys in about 1 minute. A push to any other branch builds an unlisted (but public) preview at `https://<hash>.killarney-ai-d8k.pages.dev`. |
-| Domain & DNS | `killarney.ai` is registered at **Wix**. Since 22 Dec 2026 its nameservers point to Cloudflare (`jasper.ns.cloudflare.com`, `olga.ns.cloudflare.com`), and DNS is managed in the killarneyai@gmail.com Cloudflare account. Until that switch, `www` pointed to an older Pages project in a second Cloudflare account (Bart's personal login), which is now disconnected from GitHub and due to be deleted. |
+| Domain & DNS | `killarney.ai` is registered at **Wix**. Since 22 Dec 2026 its nameservers point to Cloudflare (`jasper.ns.cloudflare.com`, `olga.ns.cloudflare.com`), and DNS is managed in the killarneyai@gmail.com Cloudflare account. The DNS records are `www` (a CNAME to `killarney-ai-d8k.pages.dev`, proxied) and `killarney.ai` (an A record to 192.0.2.1, proxied, a placeholder only). The redirect rule "killarney.ai to www" (Rules › Redirect Rules) 301s `http(s)://killarney.ai/*` to `https://www.killarney.ai/…`. An older Pages project in a second Cloudflare account is disconnected from GitHub and due to be deleted. |
 | Caching | `_headers`: photos and icons are cached for 30 days, CSS/JS for 1 hour. If you replace a photo, use a new file name. |
 | Build step | None. Plain HTML/CSS/JS, served as-is. Clean URLs: `/discover/torc-waterfall` serves `discover/torc-waterfall.html`. |
 | Newsletter | `functions/subscribe.js` (Cloudflare Pages Function) forwards signups to Web3Forms. The form posts to `/subscribe`. |
@@ -117,7 +117,7 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 **Hosting:**
 - Site moved to a new Cloudflare Pages project in the killarneyai@gmail.com account.
-- The domain was added there and the nameservers were switched at Wix. Once that switch takes effect, `www.killarney.ai` and `killarney.ai` get connected to the new project, and the bare domain redirects to www.
+- The domain was added there and the nameservers were switched at Wix. Live at 10:40: `www.killarney.ai` serves the new project, and `killarney.ai` (which used to be broken) redirects to www.
 
 ### 2026-12-22 — SEO analysis
 - Added Google Search Console data (Jul–Dec 2026) to the report: impressions are growing, but rankings are stuck around position 11–17; 225 junk URLs were crawled because of the old relative links (fixed by the redesign).
@@ -177,11 +177,7 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 The full prioritised SEO list is in `seo/report-2026-12-22.md` §7.
 
-- **Finish the Cloudflare move (in progress, 22 Dec 2026).** Wix nameservers were changed to Cloudflare at about 10:15. Once the `.ai` registry shows them:
-  1. In killarneyai@gmail.com › Workers & Pages › killarney-ai › Custom domains, add `www.killarney.ai` and `killarney.ai`.
-  2. Add a redirect so `killarney.ai` → `https://www.killarney.ai` (301).
-  3. Delete the 192.0.2.1 A record if it's still there.
-  4. In the old account (Bart's personal login), remove the custom domain and delete the old `killarney-ai` project.
+- **Old Cloudflare project cleanup.** The domain move was completed on 22 Dec 2026 at 10:40: `killarney.ai` now 301s to `https://www.killarney.ai`, and www serves the new project. What's left: in the old account (Bart's personal login), remove the `www.killarney.ai` custom domain from the old `killarney-ai` Pages project and delete that project. It's no longer serving anything.
 - **Search Console** (property `https://www.killarney.ai/`, owned by a different Google account from the one Chrome usually uses): submit the sitemap and request indexing. Real data from Jul–Dec 2026 is in the SEO report §1.2: 22.8k impressions, 166 clicks, average position 16.7. Biggest win: push Ladies View, Jaunting Car, Muckross Abbey, Puck Fair, the Reeks and Top 5 Coffee from about position 11 into the top 5.
 - **Check in Search Console (mid-January):** whether the six reworked pages moved up from about position 11. Also see whether "hype coffee killarney" (89 impressions, position 6.6) is worth covering: Hype Coffee isn't in the coffee guide and needs checking first.
 - **Content:**
