@@ -1,10 +1,9 @@
-# Collects news headlines and event listings every 2 hours.
+# Collects news headlines and event listings. A Cloudflare timer starts it every 2 hours
+# (tools/live/timer-worker.js); GitHub's own schedule never fired.
 # The result is saved to the separate "live-data" branch, which the website reads.
 # It never touches "main", so it never publishes the site itself.
 name: Update news and events
 on:
-  schedule:
-    - cron: '17 */2 * * *'
   workflow_dispatch:
 permissions:
   contents: write
