@@ -36,7 +36,7 @@ tools/search-index.mjs  Builds data/search.json (seo-pass runs it for you)
 tools/search-names.json Short name and extra search words per page (optional)
 tools/search-test.mjs   Search tests
 tools/seo-meta.json   The title + description for every page (edit here, then run seo-pass)
-tools/page-dates.json Date each page's content last changed (drives "Updated …" and sitemap lastmod)
+tools/checked-dates.json Pages a person really checked, with date and how (drives "Checked on …" and sitemap lastmod)
 seo/baseline.sh       SEO snapshot script (crawls the live sitemap)
 seo/baseline-2026-12-22.tsv   "Before" SEO snapshot, taken just before the redesign
 seo/audit.mjs         Full SEO audit (node seo/audit.mjs) → seo/audit-<date>.json/.tsv
@@ -61,12 +61,14 @@ shared.css            OLD stylesheet, only used by homepage.html
 ### Common jobs
 
 **Add a new guide page**
-1. Copy an existing guide in the same section, e.g. `discover/torc-waterfall.html`, and edit the text and breadcrumb. Add its title (max 60 characters) and description (max 155) to `tools/seo-meta.json`, today's date to `tools/page-dates.json`, and the `<url>` to `sitemap.xml`. For a single place, add it to `PLACES` in `tools/seo-pass.mjs`; for an event with fixed dates, add it to `EVENTS`.
+1. Copy an existing guide in the same section, e.g. `discover/torc-waterfall.html`, and edit the text and breadcrumb. Add its title (max 60 characters) and description (max 155) to `tools/seo-meta.json`, and the `<url>` to `sitemap.xml`. For a single place, add it to `PLACES` in `tools/seo-pass.mjs`; for an event with fixed dates, add it to `EVENTS`.
 2. Run `node tools/redesign.mjs`, then `node tools/seo-pass.mjs`. This refreshes the header, footer, breadcrumb data and links on every page, and reports any broken links.
 3. If it belongs in a menu, add it to the menus in `index.html`, then run step 2 again so every page gets the new menu. Search finds the page by itself. If people may use other words for it, add them to `tools/search-names.json` before running step 2.
 4. Optional: in `tools/redesign.mjs`, add the page to `MAP_AREA` to give it a "See it on the 3D map" button.
 
-**Edit a guide's text.** Change the page, set its date in `tools/page-dates.json` to today, then run `node tools/seo-pass.mjs`. This updates "Updated <month>", the sitemap and the search.
+**Edit a guide's text.** Change the page, then run `node tools/seo-pass.mjs`. This updates the search.
+
+**Mark a guide as checked.** Only after someone has checked the whole page by visit or phone, add it to `tools/checked-dates.json`, e.g. `"/eat-drink/restaurants": { "date": "2027-01-15", "how": "visit" }`, then run `node tools/seo-pass.mjs`. Pages not listed show no date. Never fill in dates in bulk.
 
 **Change a page's Google title or description.** Edit `tools/seo-meta.json`, then run `node tools/seo-pass.mjs`.
 
@@ -109,6 +111,26 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 ### 2026-12-22 — Cloudflare timer for news and events
 - GitHub's own schedule was unreliable (its first run came about 10 hours late), so a small Cloudflare Worker now starts the update every 2 hours. The schedule was removed from the workflow.
+
+### Gap of Dunloe guide rewritten (first of ten)
+- Now a step-by-step guide: which way suits you, how to get back, the route, winter, and links to boat and tour companies (alphabetical, not ranked).
+- Uses Bart's own advice to guests. Prices, times and seasons come from the companies' websites, read on 22 December 2026: check them again each spring.
+
+### Honest dates and a privacy page
+- "Updated <month>" is gone from every guide, the hidden page data and the sitemap. A guide shows "Checked on <date>, by visit" (or phone) only when it is listed in `tools/checked-dates.json`. The list starts empty.
+- About no longer says every fact is verified by a local. It says what a "Checked on" date means and that some pages have not been checked yet.
+- New `/privacy` page, linked beside the newsletter form and in the footer. Update it if the newsletter, statistics or hosting service changes.
+
+
+### 2026-12-22 — Unsafe and wrong facts corrected
+Steps 1 and 2 of the audit plan. Every correction has a source link on its page.
+- **Safety.** The swimming texts no longer call the lakes clean and now warn about algae. The Gap of Dunloe is no longer described as closed to traffic. The Reeks and Hiking guides show 112 / 999 and link to Kerry Mountain Rescue.
+- **Removed pages.** Pan Celtic (Carlow hosts it in 2026 and 2027) and Killarney Junction (no trace of it found). Both addresses redirect to `/events`, which has one line on Pan Celtic. To bring one back, restore its file from git and remove its lines from `_redirects`.
+- **Removed listing.** Jam café (closed October 2022). The coffee guide no longer says "Top 5"; its address is unchanged.
+- **Hidden until checked.** The Smoke House, The Stonechat and Café Mocha: it is not known whether they are open. Each card is still in its page inside a `<!-- hidden until checked: … -->` comment. To bring one back, remove the comment marks around it and run `node tools/seo-pass.mjs`.
+- **Corrected.** Wander Wild (April, not September), Killarney Races (four meetings in 2026, left-handed track), King Puck's hours on the platform, parade time, the park's highest point, woodpeckers, O'Connor's street, the Irish Open course, the cinemas, kayak permits and one-way cycle routes.
+- **"Updated" dates were left alone on purpose.** `tools/page-dates.json` was not changed, because the rest of each page has not been checked. Step 3 of the plan replaces these dates with real "Checked on" dates.
+- **To do:** ring or visit every food and pub listing (the three hidden ones first), add the 2027 race dates and parade time when announced, and ask a ranger which way round Muckross is one-way.
 
 ### 2026-12-22 — One events page, richer news page
 - What's on and Events are now one page, `/events`: this week's listings first, later dates folded away by month, then the yearly festivals. `/whats-on` redirects there. The festival guides are unchanged.
