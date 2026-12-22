@@ -2,37 +2,26 @@
 //   node tools/seo-pass.mjs
 // - title, meta description, og:/twitter: title+description, og:url (from tools/seo-meta.json)
 // - canonical = clean URL
-// - JSON-LD (data-auto="page"): WebPage with author + dateModified, plus a
+// - JSON-LD (data-auto="page"): WebPage with author, plus a
 //   TouristAttraction (with coordinates) or Event where we know enough
-// - byline "By Bart · Updated <Month YYYY>" under the breadcrumb on guide pages
+// - byline "By Bart · Checked on <date>, by visit" under the breadcrumb on guide pages
 // - an id on every heading, so search results can open a guide at the right section
 // - sitemap.xml <lastmod>
 // - data/search.json, the site search index (tools/search-index.mjs)
-// Dates come from tools/page-dates.json: the date of the last real content change.
-// When you change a page's content, update its date there and re-run.
+// Dates come from tools/checked-dates.json, and only when a person really checked the
+// whole page: "/eat-drink/restaurants": { "date": "2027-01-15", "how": "visit" }
+// ("how" is "visit" or "phone"). A page that is not listed shows no date anywhere.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const SITE = 'https://www.killarney.ai';
 const META = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/seo-meta.json'), 'utf8'));
-const DATES_FILE = path.join(ROOT, 'tools/page-dates.json');
+const CHECKED = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/checked-dates.json'), 'utf8'));
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const pages = Object.keys(META).filter(k => k.startsWith('/'));
-
-// First run: seed dates from git history (last commit before the Dec 2026 redesign,
-// which changed layout only, not content).
-let dates = fs.existsSync(DATES_FILE) ? JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')) : {};
-for (const p of ['/', ...pages]) {
-  if (dates[p]) continue;
-  const file = p === '/' ? 'index.html' : p.slice(1) + '.html';
-  dates[p] = execSync(`git log -1 --format=%cs --before=2026-12-21T23:59:59 -- "${file}"`, { cwd: ROOT }).toString().trim() || '2026-12-22';
-}
-dates['/'] = dates['/'] > '2026-12-22' ? dates['/'] : '2026-12-22'; // homepage rebuilt in the redesign
-fs.writeFileSync(DATES_FILE, JSON.stringify(Object.fromEntries(Object.entries(dates).sort()), null, 2) + '\n');
 
 // Coordinates: the 3D map pins in index.html are the source of truth.
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -74,10 +63,10 @@ for (const p of pages) {
   h = h.replace(/(\n\s*)<meta property="og:image"/, (m, ws) => social.map(s => ws + s).join('') + m);
 
   // Structured data
-  const date = dates[p];
+  const checked = CHECKED[p];
   const name = ((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || title).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
   const graph = [{
-    '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: 'en-IE', dateModified: date,
+    '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: 'en-IE', ...(checked && { dateModified: checked.date }),
     isPartOf: { '@type': 'WebSite', name: 'killarney.ai', url: SITE + '/' },
     author: { '@type': 'Person', name: 'Bart', url: SITE + '/about' },
   }];
@@ -103,9 +92,10 @@ for (const p of pages) {
   else h = h.replace(/(\s*)<script type="application\/ld\+json" data-auto="breadcrumb">/, (m, ws) => ws + ld + m);
 
   // Byline on guide pages (they have an article body)
-  if (h.includes('class="article-body"')) {
-    const [y, mo] = date.split('-');
-    const byline = `<div class="container"><p class="byline">By <a href="/about">Bart</a>, Killarney local · Updated <time datetime="${date}">${MONTHS[+mo - 1]} ${y}</time></p></div>`;
+  if (h.includes('class="article-body"') && p !== '/privacy') {
+    const [y, mo, d] = checked ? checked.date.split('-') : [];
+    const stamp = checked ? ` · Checked on <time datetime="${checked.date}">${+d} ${MONTHS[+mo - 1]} ${y}</time>, by ${checked.how}` : '';
+    const byline = `<div class="container"><p class="byline">By <a href="/about">Bart</a>, Killarney local${stamp}</p></div>`;
     if (h.includes('<p class="byline">')) h = h.replace(/<div class="container"><p class="byline">[\s\S]*?<\/p><\/div>/, byline);
     else h = h.replace(/(<div class="container">\s*<div class="breadcrumb">[\s\S]*?<\/div>\s*<\/div>)/, `$1\n  ${byline}`);
   }
@@ -131,7 +121,7 @@ const smFile = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smFile, 'utf8').replace(/\s*<lastmod>[^<]*<\/lastmod>/g, '');
 sm = sm.replace(/(<loc>([^<]+)<\/loc>)/g, (m, loc, u) => {
   const p = u.replace(SITE, '').replace(/\/$/, '') || '/';
-  return dates[p] ? `${loc}<lastmod>${dates[p]}</lastmod>` : loc;
+  return CHECKED[p] ? `${loc}<lastmod>${CHECKED[p].date}</lastmod>` : loc;
 });
 fs.writeFileSync(smFile, sm);
 console.log(`SEO pass: ${changed} pages updated, sitemap lastmod set.`);

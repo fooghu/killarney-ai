@@ -34,7 +34,7 @@
   "/eat-drink": ["Eat & Drink in Killarney — Restaurants, Pubs & Cafés", "Where to eat and drink in Killarney: restaurants, the best pubs, live music sessions and coffee shops. A local guide with no paid rankings."],
   "/eat-drink/restaurants": ["Best Restaurants in Killarney — A Local's Guide", "Where to eat in Killarney town centre, from casual lunch spots to special-occasion dinners, with Kerry produce on the menu. A local's picks."],
   "/eat-drink/top-10-bars": ["Best Pubs in Killarney — Top 10 Bars for a Good Pint", "The 10 best pubs in Killarney, from traditional bars with nightly sessions to lively spots on the main street. A local's guide to drinking well."],
-  "/eat-drink/top-5-coffee": ["Cafés & Coffee Shops in Killarney", "The best cafés and coffee shops in Killarney town: where to go in town, plus lake-view and National Park options."],
+  "/eat-drink/top-5-coffee": ["Cafés & Coffee Shops in Killarney", "Cafés and coffee shops around Killarney: lake views at the Europe Hotel and the café at Muckross House in the National Park."],
   "/eat-drink/live-music-pubs": ["Live Music Pubs in Killarney — Trad Sessions Guide", "Where to hear live music and traditional Irish sessions in Killarney: the pubs that run real sessions, the best nights and what to expect."],
   "/eat-drink/town-laneways": ["Killarney Town & Laneways — Hidden Gems Off Main Street", "The laneways, courtyards and tucked-away spots of Killarney town, where the best food, drink and independent shops are often found."],
   "/events": ["What's On in Killarney: Events This Week & Festivals", "What's on in Killarney today and this week: concerts, shows and family events, updated daily, plus the year's festivals from St Patrick's Day to Christmas."],
@@ -44,5 +44,6 @@
   "/events/st-patricks-day": ["St Patrick's Day in Killarney — Parade & Celebrations", "St Patrick's Day in Killarney, 17 March: the town parade, live music in the pubs and a festive, family-friendly atmosphere in the town centre."],
   "/events/christmas-killarney": ["Christmas in Killarney — Markets, Lights & Winter Breaks", "Christmas in Killarney: festive market stalls, lights on the main street, carol singers and the town at its most welcoming. A favourite December break."],
   "/news": ["Killarney News Today: Local Stories, Weather & Warnings", "The latest from Killarney: local stories, today's Met Éireann forecast and weather warnings for Kerry, National Park notices and what's coming up."],
+  "/privacy": ["Privacy — killarney.ai", "What killarney.ai collects, why, who handles it and how to have it deleted: newsletter, visitor statistics and your rights."],
   "/about": ["About killarney.ai — Independent Killarney Guide", "killarney.ai is an independent, locally written guide to Killarney and its National Park. No paid rankings, no invented listings: real places, checked."]
 }
