@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createSearch, resultsHtml } from '../js/search.js';
 import { buildIndex, indexText } from './search-index.mjs';
+import { assetVersion, htmlFiles } from './version-assets.mjs';
 
 const live = {
   events: [{ name: 'Songs of Leonard Cohen', start: '2026-12-29', end: '2026-12-29', venue: 'Gleneagle', text: 'A tribute night', url: 'https://x.ie/a' }],
@@ -42,4 +43,8 @@ test('nonsense finds nothing; a half match is labelled as one', () => {
 test('outside text and links are made safe', () => {
   const html = resultsHtml(createSearch([], { news: [{ title: '<img src=x> fair', source: '"', date: '2026-12-01', url: 'javascript:alert(1)' }] })('fair'));
   assert.ok(!/<img|javascript:/.test(html));
+});
+test('every page links to the current CSS and JS (if not, run node tools/seo-pass.mjs)', () => {
+  const v = assetVersion();
+  for (const f of htmlFiles()) for (const [link] of fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').matchAll(/(?:href|src)="\/(?:css|js)\/[^"]*"/g)) assert.ok(link.endsWith(`?v=${v}"`), `${f}: ${link}`);
 });
