@@ -47,6 +47,7 @@ const PLACES = ['/discover/national-park', '/discover/gap-of-dunloe', '/discover
   '/heritage/muckross-abbey', '/heritage/aghadoe', '/heritage/ross-island', '/heritage/kenmare-stone-circle'];
 // Events with fixed, known dates → Event (Google needs a real startDate)
 const EVENTS = {
+  '/events/wander-wild': { name: 'Wander Wild Festival 2027', startDate: '2027-04-09', endDate: '2027-04-11', place: 'Killarney National Park and town centre', locality: 'Killarney', free: false },
   '/events/puck-fair': { name: 'Puck Fair 2027', startDate: '2027-08-10', endDate: '2027-08-12', place: 'Killorglin town centre', locality: 'Killorglin', free: true },
   '/events/st-patricks-day': { name: "St Patrick's Day in Killarney 2027", startDate: '2027-03-17', endDate: '2027-03-17', place: 'Killarney town centre', locality: 'Killarney', free: true },
 };

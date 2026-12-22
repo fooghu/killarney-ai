@@ -1,4 +1,5 @@
 [
+  { "name": "Wander Wild Festival", "start": "2027-04-09", "end": "2027-04-11", "venue": "Killarney National Park and town centre", "url": "/events/wander-wild", "text": "Hikes, climbing, paddleboarding, yoga and more than 120 events." },
   { "name": "St Patrick's Day in Killarney", "start": "2027-03-17", "end": "2027-03-17", "venue": "Killarney town centre", "url": "/events/st-patricks-day", "free": true, "text": "Town parade, music and a full day of celebration." },
   { "name": "Puck Fair, Killorglin", "start": "2027-08-10", "end": "2027-08-12", "venue": "Killorglin town centre", "url": "/events/puck-fair", "free": true, "nearby": true, "text": "Three days of music, markets and a crowned wild goat, 20 minutes from Killarney." }
 ]
