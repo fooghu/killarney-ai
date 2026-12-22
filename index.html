@@ -1,671 +1,472 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<meta name="google-site-verification" content="oj6KlQWUg0PyJqyYcUvvdp89EbX_JVR1djGUVFFxWVU" />
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Killarney.ai — Your Guide to Killarney, Kerry, Ireland</title>
-  <meta name="description" content="Killarney.ai is your complete guide to Killarney, County Kerry. Discover the National Park, heritage sites, restaurants, activities and annual events.">
-  <meta name="keywords" content="Killarney, Kerry, Ireland, tourism, National Park, Gap of Dunloe, things to do in Killarney">
-  <meta property="og:title" content="Killarney.ai — Your Guide to Killarney">
-  <meta property="og:description" content="Discover Killarney, County Kerry — nature, heritage, food, activities and events.">
-  <meta property="og:url" content="https://www.killarney.ai/">
-  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google-site-verification" content="oj6KlQWUg0PyJqyYcUvvdp89EbX_JVR1djGUVFFxWVU" />
+  <title>Killarney Travel Guide — Things to Do, Kerry | killarney.ai</title>
+  <meta name="description" content="The independent guide to Killarney, County Kerry: the National Park, Gap of Dunloe, lakes, heritage, food, activities and events, with live weather.">
   <link rel="canonical" href="https://www.killarney.ai/">
-  <link rel="stylesheet" href="shared.css">
-  <style>
-    /* ── HOME-SPECIFIC ── */
-
-    /* Hero — full bleed with placeholder gradient */
-    .home-hero {
-      position: relative;
-      height: 580px;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      background: linear-gradient(160deg, #1a3a1f 0%, #2d5a34 40%, #1e4a28 70%, #0d2412 100%);
-    }
-
-    .home-hero-img {
-      position: absolute;
-      inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0.7;
-    }
-
-    .home-hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top,
-        rgba(0,0,0,0.75) 0%,
-        rgba(0,0,0,0.3) 50%,
-        transparent 100%);
-    }
-
-    .home-hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 24px 56px;
-    }
-
-    .home-hero-content .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #c9a84c;
-      margin-bottom: 12px;
-    }
-
-    .home-hero-content h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 6vw, 64px);
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.1;
-      max-width: 720px;
-      margin-bottom: 16px;
-    }
-
-    .home-hero-content h1 em {
-      font-style: italic;
-      color: #8fd49a;
-    }
-
-    .home-hero-content p {
-      font-size: 17px;
-      color: rgba(255,255,255,0.82);
-      max-width: 480px;
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
-
-    .hero-weather {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.12);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 14px;
-      color: rgba(255,255,255,0.9);
-    }
-
-    /* ── PILLAR SECTION ── */
-    .pillars {
-      padding: 72px 0;
-    }
-
-    .pillars-intro {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .pillars-intro h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(26px, 3vw, 38px);
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .pillars-intro p {
-      font-size: 16px;
-      color: var(--ink-muted);
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    .pillar-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    /* Featured pillar spans 2 columns */
-    .pillar-card-featured {
-      grid-column: span 2;
-    }
-
-    .pillar-card-featured .pillar-card-img {
-      height: 260px;
-    }
-
-    /* Pillar colour accents */
-    .pillar-discover .pillar-card-img  { background: linear-gradient(135deg, #1a4a24 0%, #2d7a38 100%); }
-    .pillar-heritage .pillar-card-img  { background: linear-gradient(135deg, #3a2a10 0%, #7a5a20 100%); }
-    .pillar-eat      .pillar-card-img  { background: linear-gradient(135deg, #4a1a1a 0%, #8a3a2a 100%); }
-    .pillar-do       .pillar-card-img  { background: linear-gradient(135deg, #1a3a4a 0%, #2a6a8a 100%); }
-    .pillar-events   .pillar-card-img  { background: linear-gradient(135deg, #2a1a4a 0%, #5a3a8a 100%); }
-    .pillar-blog     .pillar-card-img  { background: linear-gradient(135deg, #1a3a2a 0%, #3a6a4a 100%); }
-
-    /* ── QUICK FACTS STRIP ── */
-    .facts-strip {
-      background: var(--accent);
-      padding: 20px 0;
-      overflow: hidden;
-    }
-
-    .facts-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      gap: 40px;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-
-    .fact-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: rgba(255,255,255,0.9);
-    }
-
-    .fact-icon { width: 30px; height: 30px; flex-shrink: 0; color: #f3dfa6; }
-    .fact-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-
-    .fact-text strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .fact-text span {
-      font-size: 12px;
-      opacity: 0.8;
-    }
-
-    /* ── HIGHLIGHTS ── */
-    .highlight-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .highlight-text h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 14px;
-      line-height: 1.25;
-    }
-
-    .highlight-text p {
-      font-size: 15px;
-      color: var(--ink-muted);
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: opacity .2s, transform .2s;
-    }
-    .btn:hover { opacity: 0.88; transform: translateY(-1px); text-decoration: none; }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
-    }
-    .btn-outline:hover { background: var(--accent-light); }
-
-    .highlight-visual {
-      background: var(--bg-alt);
-      border: 1px solid var(--rule);
-      border-radius: 16px;
-      height: 320px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 64px;
-    }
-
-    .highlight-visual img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-
-    /* ── EVENTS PREVIEW ── */
-    .event-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .event-item {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      background: var(--card-bg);
-      border: 1px solid var(--rule);
-      border-radius: 10px;
-      padding: 16px 20px;
-      text-decoration: none;
-      color: var(--ink);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .event-item:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--card-shadow);
-      text-decoration: none;
-    }
-
-    .event-date {
-      text-align: center;
-      min-width: 48px;
-      flex-shrink: 0;
-    }
-
-    .event-date .month {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .event-date .day {
-      font-family: 'Playfair Display', serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    .event-divider {
-      width: 1px;
-      height: 40px;
-      background: var(--rule);
-      flex-shrink: 0;
-    }
-
-    .event-info h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .event-info p {
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      .pillar-grid { grid-template-columns: repeat(2, 1fr); }
-      .pillar-card-featured { grid-column: span 2; }
-      .highlight-grid { grid-template-columns: 1fr; }
-      .highlight-visual { height: 240px; }
-    }
-
-    @media (max-width: 640px) {
-      .home-hero { height: 480px; }
-      .pillar-grid { grid-template-columns: 1fr; }
-      .pillar-card-featured { grid-column: span 1; }
-      .pillar-card-featured .pillar-card-img { height: 180px; }
-      .facts-inner { gap: 20px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ── NAVIGATION ── -->
-  <nav class="site-nav" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" aria-label="Killarney.ai home">
-        
-        <span class="nav-logo-text">killarney<span>.ai</span></span>
-      </a>
-
-      <ul class="nav-links" role="list">
-        <li><a href="discover.html">Discover</a></li>
-        <li><a href="heritage.html">Heritage</a></li>
-        <li><a href="eat-drink.html">Eat &amp; Drink</a></li>
-        <li><a href="activities.html">Activities</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li><a href="blog.html">Blog</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <span id="themeIcon">🌙</span>
-        </button>
-        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Mobile menu -->
-  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
-    <a href="discover.html">Discover</a>
-    <a href="heritage.html">Heritage</a>
-    <a href="eat-drink.html">Eat &amp; Drink</a>
-    <a href="activities.html">Activities</a>
-    <a href="events.html">Events</a>
-    <a href="blog.html">Blog</a>
-    <a href="about.html">About</a>
-    <a href="advertise.html">Advertise</a>
-  </div>
-
-  <!-- ── HERO ── -->
-  <section class="home-hero" aria-label="Hero">
-    <!-- Replace src with your actual hero image e.g. img-park.jpg -->
-    <img class="home-hero-img" src="img-park.jpg" alt="Killarney National Park, County Kerry, Ireland" onerror="this.style.display='none'">
-    <div class="home-hero-overlay"></div>
-    <div class="home-hero-content">
-      <p class="eyebrow">County Kerry, Ireland</p>
-      <h1>Where <em>wild nature</em> meets ancient history</h1>
-      <p>Your complete guide to Killarney — the National Park, heritage sites, food, activities and everything in between.</p>
-      <div class="hero-weather" id="weatherWidget">
-        <span>🌤</span>
-        <span id="weatherText">Loading weather…</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── QUICK FACTS STRIP ── -->
-  <div class="facts-strip" role="complementary" aria-label="Killarney at a glance">
-    <div class="facts-inner">
-      <div class="fact-item">
-        <span class="fact-icon" aria-hidden="true"><svg><use href="/icons.svg#tree"/></svg></span>
-        <div class="fact-text">
-          <strong>26,000 acres</strong>
-          <span>National Park</span>
-        </div>
-      </div>
-      <div class="fact-item">
-        <span class="fact-icon" aria-hidden="true"><svg><use href="/icons.svg#lake"/></svg></span>
-        <div class="fact-text">
-          <strong>3 Glacial Lakes</strong>
-          <span>Lough Leane &amp; beyond</span>
-        </div>
-      </div>
-      <div class="fact-item">
-        <span class="fact-icon" aria-hidden="true"><svg><use href="/icons.svg#peak"/></svg></span>
-        <div class="fact-text">
-          <strong>1,038m</strong>
-          <span>Carrauntoohil — Ireland's highest</span>
-        </div>
-      </div>
-      <div class="fact-item">
-        <span class="fact-icon" aria-hidden="true"><svg><use href="/icons.svg#stag"/></svg></span>
-        <div class="fact-text">
-          <strong>Wild Red Deer</strong>
-          <span>Ireland's only native herd</span>
-        </div>
-      </div>
-      <div class="fact-item">
-        <span class="fact-icon" aria-hidden="true"><svg><use href="/icons.svg#ogham"/></svg></span>
-        <div class="fact-text">
-          <strong>4,500 Years</strong>
-          <span>of human history</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── PILLAR NAVIGATION ── -->
-  <section class="pillars">
-    <div class="container">
-      <div class="pillars-intro">
-        <h2>Everything Killarney</h2>
-        <p>From glacial valleys to ancient monasteries, Michelin-recommended restaurants to mountain trails — explore it all.</p>
-      </div>
-
-      <div class="pillar-grid">
-
-        <!-- Discover — featured -->
-        <a href="discover.html" class="pillar-card pillar-discover pillar-card-featured" aria-label="Discover Killarney's nature and landscapes">
-          <div class="pillar-card-img">
-            <img src="img-park.jpg" alt="Killarney National Park" onerror="this.parentElement.classList.add('tile');this.outerHTML='<svg class=&quot;tile-icon&quot; aria-hidden=&quot;true&quot;><use href=&quot;/icons.svg#tree&quot;/></svg>'">
-          </div>
-          <div class="pillar-card-body">
-            <p class="pillar-card-eyebrow">Nature &amp; Landscape</p>
-            <h3>Discover</h3>
-            <p>The National Park, three glacial lakes, the Gap of Dunloe, Torc Waterfall and Ireland's highest mountains — all within reach.</p>
-            <span class="pillar-card-arrow">Explore nature →</span>
-          </div>
-        </a>
-
-        <!-- Heritage -->
-        <a href="heritage.html" class="pillar-card pillar-heritage" aria-label="Discover Killarney's Celtic and ancient heritage">
-          <div class="pillar-card-img"><img src="img-heritage.jpg" alt="Carved Romanesque doorway in a ruined stone church" style="object-position:50% 30%" loading="lazy" onerror="this.parentElement.classList.add('tile');this.outerHTML='<svg class=&quot;tile-icon&quot; aria-hidden=&quot;true&quot;><use href=&quot;/icons.svg#round-tower&quot;/></svg>'"></div>
-          <div class="pillar-card-body">
-            <p class="pillar-card-eyebrow">Celtic &amp; Ancient History</p>
-            <h3>Heritage</h3>
-            <p>A 7th century island monastery, 4,500-year-old copper mines, and ancient standing stones.</p>
-            <span class="pillar-card-arrow">Explore heritage →</span>
-          </div>
-        </a>
-
-        <!-- Eat & Drink -->
-        <a href="eat-drink.html" class="pillar-card pillar-eat" aria-label="Discover Killarney's restaurants, bars and coffee shops">
-          <div class="pillar-card-img"><img src="img-eat-drink.jpg" alt="A colourful laneway of shops and cafés in Killarney town" loading="lazy" onerror="this.parentElement.classList.add('tile');this.outerHTML='<svg class=&quot;tile-icon&quot; aria-hidden=&quot;true&quot;><use href=&quot;/icons.svg#plate&quot;/></svg>'"></div>
-          <div class="pillar-card-body">
-            <p class="pillar-card-eyebrow">Restaurants, Bars &amp; Coffee</p>
-            <h3>Eat &amp; Drink</h3>
-            <p>From traditional pub sessions to contemporary Kerry cuisine — the best of Killarney's food and drink scene.</p>
-            <span class="pillar-card-arrow">Explore food →</span>
-          </div>
-        </a>
-
-        <!-- Do -->
-        <a href="activities.html" class="pillar-card pillar-do" aria-label="Things to do in Killarney">
-          <div class="pillar-card-img">
-            <img src="img-forest.jpg" alt="Activities in Killarney" onerror="this.parentElement.classList.add('tile');this.outerHTML='<svg class=&quot;tile-icon&quot; aria-hidden=&quot;true&quot;><use href=&quot;/icons.svg#boot&quot;/></svg>'">
-          </div>
-          <div class="pillar-card-body">
-            <p class="pillar-card-eyebrow">Activities &amp; Experiences</p>
-            <h3>Activities</h3>
-            <p>Hiking, cycling, golf, fishing, wellness and jaunting cars — there's something for everyone.</p>
-            <span class="pillar-card-arrow">Explore activities →</span>
-          </div>
-        </a>
-
-        <!-- Events -->
-        <a href="events.html" class="pillar-card pillar-events" aria-label="Annual events in Killarney">
-          <div class="pillar-card-img"><img src="img-events.jpg" alt="Motorbikes ride through a crowded town street in a bike festival parade" loading="lazy" onerror="this.parentElement.classList.add('tile');this.outerHTML='<svg class=&quot;tile-icon&quot; aria-hidden=&quot;true&quot;><use href=&quot;/icons.svg#bunting&quot;/></svg>'"></div>
-          <div class="pillar-card-body">
-            <p class="pillar-card-eyebrow">Annual Festivals</p>
-            <h3>Events</h3>
-            <p>The Races, Wander Wild, Puck Fair, Pan Celtic — Killarney's calendar of unmissable annual events.</p>
-            <span class="pillar-card-arrow">Explore events →</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── HIGHLIGHT — NATIONAL PARK ── -->
-  <section class="section section-alt" aria-label="Killarney National Park highlight">
-    <div class="container">
-      <div class="highlight-grid">
-        <div class="highlight-text">
-          <p class="text-accent" style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Did you know?</p>
-          <h2>Ireland's oldest and largest National Park</h2>
-          <p>Killarney National Park covers over 26,000 acres of ancient oak woodland, glacial lakes and mountain terrain. It was the first area in Ireland to be designated a UNESCO Biosphere Reserve and is home to the country's only remaining wild herd of native red deer.</p>
-          <a href="discover/national-park.html" class="btn">Discover the Park →</a>
-        </div>
-        <div class="highlight-visual">
-          <img src="img-sunset.jpg" alt="Killarney National Park at sunset" onerror="this.parentElement.classList.add('tile');this.outerHTML='<svg class=&quot;tile-icon&quot; aria-hidden=&quot;true&quot;><use href=&quot;/icons.svg#tree&quot;/></svg>'">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── EVENTS PREVIEW ── -->
-  <section class="section" aria-label="Upcoming annual events">
-    <div class="container">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:12px;">
-        <div>
-          <h2 style="font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);font-weight:700;">Annual Events</h2>
-          <p class="text-muted" style="margin-top:6px;font-size:15px;">Events that happen every year — plan your visit around them.</p>
-        </div>
-        <a href="events.html" class="btn btn-outline">All events →</a>
-      </div>
-
-      <div class="event-list">
-        <a href="events/killarney-races.html" class="event-item">
-          <div class="event-date"><div class="month">Jul</div><div class="day">17</div></div>
-          <div class="event-divider"></div>
-          <div class="event-info">
-            <h4>Killarney Races — Summer Festival</h4>
-            <p>Three days of horse racing, fashion and atmosphere at one of Ireland's most celebrated race meetings.</p>
-          </div>
-        </a>
-        <a href="events/puck-fair.html" class="event-item">
-          <div class="event-date"><div class="month">Aug</div><div class="day">10</div></div>
-          <div class="event-divider"></div>
-          <div class="event-info">
-            <h4>Puck Fair, Killorglin</h4>
-            <p>One of Ireland's oldest fairs — three days of music, street entertainment and ancient Celtic tradition.</p>
-          </div>
-        </a>
-        <a href="events/wander-wild.html" class="event-item">
-          <div class="event-date"><div class="month">Sep</div><div class="day">TBC</div></div>
-          <div class="event-divider"></div>
-          <div class="event-info">
-            <h4>Wander Wild Festival</h4>
-            <p>Kerry's outdoor adventure and wellness festival — hiking, kayaking, yoga and wild swimming.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/" class="nav-logo" style="margin-bottom:8px;">
-            
-            <span class="nav-logo-text">killarney<span>.ai</span></span>
-          </a>
-          <p>Your independent guide to Killarney, County Kerry — written by locals, for visitors and everyone in between.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="discover.html">Discover</a></li>
-            <li><a href="heritage.html">Heritage</a></li>
-            <li><a href="eat-drink.html">Eat &amp; Drink</a></li>
-            <li><a href="activities.html">Activities</a></li>
-            <li><a href="events.html">Events</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Site</h4>
-          <ul>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="advertise.html">Advertise</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Killarney</h4>
-          <ul>
-            <li><a href="discover/national-park.html">National Park</a></li>
-            <li><a href="discover/gap-of-dunloe.html">Gap of Dunloe</a></li>
-            <li><a href="heritage/muckross-abbey.html">Muckross Abbey</a></li>
-            <li><a href="events/killarney-races.html">Killarney Races</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 killarney.ai — Killarney, County Kerry, Ireland</p>
-        <p><a href="mailto:killarneyai@gmail.com">killarneyai@gmail.com</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // ── THEME TOGGLE ──
-    const html = document.documentElement;
-    const btn  = document.getElementById('themeToggle');
-    const icon = document.getElementById('themeIcon');
-
-    const saved = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', saved);
-    icon.textContent = saved === 'dark' ? '☀️' : '🌙';
-
-    btn.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      icon.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-
-    // ── HAMBURGER ──
-    const ham  = document.getElementById('hamburger');
-    const menu = document.getElementById('mobileMenu');
-
-    ham.addEventListener('click', () => {
-      const open = menu.classList.toggle('open');
-      ham.classList.toggle('open', open);
-      ham.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
-
-    // Close mobile menu on link click
-    menu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        menu.classList.remove('open');
-        ham.classList.remove('open');
-        ham.setAttribute('aria-expanded', false);
-        document.body.style.overflow = '';
-      });
-    });
-
-    // ── WEATHER ──
-    async function loadWeather() {
-      try {
-        const r = await fetch(
-          'https://api.open-meteo.com/v1/forecast?latitude=52.06&longitude=-9.50&current_weather=true'
-        );
-        const d = await r.json();
-        const w = d.current_weather;
-        const codes = {0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Foggy',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm'};
-        const icons = {0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌦',63:'🌧',65:'🌧',71:'🌨',73:'❄️',75:'❄️',80:'🌦',81:'🌧',82:'⛈',95:'⛈'};
-        const desc = codes[w.weathercode] || 'Killarney';
-        const ic   = icons[w.weathercode] || '🌤';
-        document.getElementById('weatherWidget').innerHTML =
-          `<span>${ic}</span><span>${Math.round(w.temperature)}°C · ${desc} in Killarney right now</span>`;
-      } catch(e) {
-        document.getElementById('weatherWidget').innerHTML =
-          `<span>🌤</span><span>Killarney, County Kerry</span>`;
+  <meta name="theme-color" content="#13201a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="killarney.ai">
+  <meta property="og:title" content="Killarney.ai — Your guide to Killarney, County Kerry">
+  <meta property="og:description" content="Lakes, mountains and 4,500 years of stories. Everything to see, do, eat and plan in Killarney.">
+  <meta property="og:url" content="https://www.killarney.ai/">
+  <meta property="og:image" content="https://www.killarney.ai/img-sunset.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="preload" as="image" href="/img-sunset.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.killarney.ai/#site",
+        "name": "killarney.ai",
+        "url": "https://www.killarney.ai/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "TouristDestination",
+        "name": "Killarney",
+        "description": "Town in County Kerry, Ireland, gateway to Killarney National Park, its three lakes and MacGillycuddy's Reeks.",
+        "url": "https://www.killarney.ai/",
+        "geo": { "@type": "GeoCoordinates", "latitude": 52.059, "longitude": -9.504 },
+        "containedInPlace": { "@type": "AdministrativeArea", "name": "County Kerry, Ireland" },
+        "includesAttraction": [
+          { "@type": "TouristAttraction", "name": "Killarney National Park", "url": "https://www.killarney.ai/discover/national-park" },
+          { "@type": "TouristAttraction", "name": "Gap of Dunloe", "url": "https://www.killarney.ai/discover/gap-of-dunloe" },
+          { "@type": "TouristAttraction", "name": "Torc Waterfall", "url": "https://www.killarney.ai/discover/torc-waterfall" },
+          { "@type": "TouristAttraction", "name": "Muckross Abbey", "url": "https://www.killarney.ai/heritage/muckross-abbey" },
+          { "@type": "TouristAttraction", "name": "Ross Island", "url": "https://www.killarney.ai/heritage/ross-island" }
+        ]
       }
-    }
-    loadWeather();
+    ]
+  }
   </script>
+</head>
+<body class="has-hero">
+<a class="skip" href="#main">Skip to content</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 00.5-8A6 6 0 006 9.5 4.3 4.3 0 007 18z"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l-2 2M16 20l2 2M9 13h.01M15 13h.01"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 00.5-8A6 6 0 006 5.5 4.3 4.3 0 007 14z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+  <symbol id="i-boot" viewBox="0 0 24 24"><path d="M7 3h6v8l6 3c1 .5 2 1.5 2 3v2H4V3z"/><path d="M4 16h17"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 24 24"><circle cx="8" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2"/><path d="M4 21v-6a4 4 0 018 0v6M14 21v-4a3 3 0 016 0v4"/></symbol>
+  <symbol id="i-pint" viewBox="0 0 24 24"><path d="M6 3h12l-1.5 17a1 1 0 01-1 1h-7a1 1 0 01-1-1L6 3zM6.5 8h11"/></symbol>
+</svg>
+
+<!-- ═══ NAV ═══ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="logo" aria-label="killarney.ai home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f4d3a"/><path d="M3.5 21l7-9 4.5 5.5 4-5 9.5 8.5" fill="none" stroke="#f3d9a4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 24.5c3 1.2 6-1.2 9 0s6 1.2 9 0" fill="none" stroke="#9fd0e0" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>killarney<b>.ai</b></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="menu">
+        <li><a href="/discover">Discover <svg class="chev"><use href="#i-chev"/></svg></a>
+          <div class="drop">
+            <a class="drop-feature" href="/discover/national-park"><img src="/img-park.jpg" alt="" loading="lazy"><span>Killarney National Park</span><small>26,000 acres of lakes, oak and mountain</small></a>
+            <ul>
+              <li><a href="/discover/gap-of-dunloe">Gap of Dunloe</a></li>
+              <li><a href="/discover/torc-waterfall">Torc Waterfall</a></li>
+              <li><a href="/discover/three-lakes">The Three Lakes</a></li>
+              <li><a href="/discover/ladies-view">Ladies View</a></li>
+              <li><a href="/discover/macgillycuddys-reeks">The Reeks &amp; Carrauntoohil</a></li>
+              <li><a href="/discover/muckross-gardens">Muckross House</a></li>
+              <li><a href="/discover/black-valley">Black Valley</a></li>
+              <li><a href="/discover/purple-mountain">Purple Mountain</a></li>
+              <li><a href="/discover/wildlife">Wildlife</a></li>
+              <li><a href="/discover/reenadinna-yew-wood">Reenadinna Yew Wood</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="/heritage">Heritage <svg class="chev"><use href="#i-chev"/></svg></a>
+          <div class="drop">
+            <a class="drop-feature" href="/heritage/ross-island"><img src="/img-ross-island.jpg" alt="" loading="lazy"><span>Ross Island</span><small>Bronze Age copper mines on Lough Leane</small></a>
+            <ul>
+              <li><a href="/heritage/muckross-abbey">Muckross Abbey</a></li>
+              <li><a href="/heritage/innisfallen-island">Innisfallen Island</a></li>
+              <li><a href="/heritage/aghadoe">Aghadoe</a></li>
+              <li><a href="/heritage/kenmare-stone-circle">Kenmare Stone Circle</a></li>
+              <li><a href="/heritage/ringforts-ogham">Ringforts &amp; Ogham</a></li>
+              <li><a href="/heritage/traditional-music">Traditional Music</a></li>
+              <li><a href="/heritage/puck-fair">Puck Fair history</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="/activities">Things to do <svg class="chev"><use href="#i-chev"/></svg></a>
+          <div class="drop">
+            <a class="drop-feature" href="/activities/hiking"><img src="/img-forest.jpg" alt="" loading="lazy"><span>Hiking &amp; walking</span><small>Trails for every level</small></a>
+            <ul>
+              <li><a href="/activities/cycling">Cycling</a></li>
+              <li><a href="/activities/watersports">Watersports</a></li>
+              <li><a href="/activities/golf">Golf</a></li>
+              <li><a href="/activities/fishing">Fishing</a></li>
+              <li><a href="/activities/jaunting-car">Jaunting cars</a></li>
+              <li><a href="/activities/family">With kids</a></li>
+              <li><a href="/activities/wellness">Wellness &amp; spa</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="/eat-drink">Eat &amp; Drink <svg class="chev"><use href="#i-chev"/></svg></a>
+          <div class="drop">
+            <a class="drop-feature" href="/eat-drink/live-music-pubs"><img src="/img-eat-drink.jpg" alt="" loading="lazy"><span>Live music &amp; trad sessions</span><small>Where to find them tonight</small></a>
+            <ul>
+              <li><a href="/eat-drink/restaurants">Restaurants</a></li>
+              <li><a href="/eat-drink/top-10-bars">Top 10 bars</a></li>
+              <li><a href="/eat-drink/top-5-coffee">Top 5 coffee</a></li>
+              <li><a href="/eat-drink/town-laneways">Town &amp; laneways</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="/events">Events <svg class="chev"><use href="#i-chev"/></svg></a>
+          <div class="drop">
+            <a class="drop-feature" href="/events/christmas-killarney"><img src="/img-events.jpg" alt="" loading="lazy"><span>What's on</span><small>Killarney's year of festivals</small></a>
+            <ul>
+              <li><a href="/events/st-patricks-day">St Patrick's Day</a></li>
+              <li><a href="/events/pan-celtic">Pan Celtic Festival</a></li>
+              <li><a href="/events/killarney-races">Killarney Races</a></li>
+              <li><a href="/events/puck-fair">Puck Fair</a></li>
+              <li><a href="/events/wander-wild">Wander Wild</a></li>
+              <li><a href="/events/killarney-junction">Killarney Junction</a></li>
+              <li><a href="/events/christmas-killarney">Christmas</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-search-open aria-label="Search the guide"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark mode"><svg><use href="#i-moon"/></svg></button>
+      <button class="icon-btn burger" data-sheet-open aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet-top">
+    <a href="/" class="logo"><span>killarney<b>.ai</b></span></a>
+    <div class="nav-tools">
+      <button class="icon-btn" data-search-open aria-label="Search the guide"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" data-sheet-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <details><summary>Discover</summary><ul>
+    <li><a href="/discover">Overview</a></li><li><a href="/discover/national-park">National Park</a></li><li><a href="/discover/gap-of-dunloe">Gap of Dunloe</a></li><li><a href="/discover/torc-waterfall">Torc Waterfall</a></li><li><a href="/discover/three-lakes">Three Lakes</a></li><li><a href="/discover/ladies-view">Ladies View</a></li><li><a href="/discover/macgillycuddys-reeks">The Reeks</a></li><li><a href="/discover/muckross-gardens">Muckross House</a></li><li><a href="/discover/black-valley">Black Valley</a></li><li><a href="/discover/purple-mountain">Purple Mountain</a></li><li><a href="/discover/wildlife">Wildlife</a></li><li><a href="/discover/reenadinna-yew-wood">Yew Wood</a></li><li><a href="/discover/killarneywood">Killarneywood</a></li>
+  </ul></details>
+  <details><summary>Heritage</summary><ul>
+    <li><a href="/heritage">Overview</a></li><li><a href="/heritage/muckross-abbey">Muckross Abbey</a></li><li><a href="/heritage/innisfallen-island">Innisfallen</a></li><li><a href="/heritage/ross-island">Ross Island</a></li><li><a href="/heritage/aghadoe">Aghadoe</a></li><li><a href="/heritage/kenmare-stone-circle">Stone Circle</a></li><li><a href="/heritage/ringforts-ogham">Ringforts &amp; Ogham</a></li><li><a href="/heritage/traditional-music">Trad Music</a></li><li><a href="/heritage/puck-fair">Puck Fair</a></li>
+  </ul></details>
+  <details><summary>Things to do</summary><ul>
+    <li><a href="/activities">Overview</a></li><li><a href="/activities/hiking">Hiking</a></li><li><a href="/activities/cycling">Cycling</a></li><li><a href="/activities/watersports">Watersports</a></li><li><a href="/activities/golf">Golf</a></li><li><a href="/activities/fishing">Fishing</a></li><li><a href="/activities/jaunting-car">Jaunting cars</a></li><li><a href="/activities/family">With kids</a></li><li><a href="/activities/wellness">Wellness</a></li>
+  </ul></details>
+  <details><summary>Eat &amp; Drink</summary><ul>
+    <li><a href="/eat-drink">Overview</a></li><li><a href="/eat-drink/restaurants">Restaurants</a></li><li><a href="/eat-drink/top-10-bars">Top 10 bars</a></li><li><a href="/eat-drink/top-5-coffee">Top 5 coffee</a></li><li><a href="/eat-drink/live-music-pubs">Live music</a></li><li><a href="/eat-drink/town-laneways">Town &amp; laneways</a></li>
+  </ul></details>
+  <details><summary>Events</summary><ul>
+    <li><a href="/events">All events</a></li><li><a href="/events/st-patricks-day">St Patrick's Day</a></li><li><a href="/events/pan-celtic">Pan Celtic</a></li><li><a href="/events/killarney-races">Races</a></li><li><a href="/events/puck-fair">Puck Fair</a></li><li><a href="/events/wander-wild">Wander Wild</a></li><li><a href="/events/killarney-junction">Junction Festival</a></li><li><a href="/events/christmas-killarney">Christmas</a></li>
+  </ul></details>
+  <div class="sheet-links"><a href="/about">About</a><a href="mailto:killarneyai@gmail.com">Contact</a><button class="icon-btn" data-theme-toggle aria-label="Switch light or dark mode"><svg><use href="#i-moon"/></svg></button></div>
+</div>
+
+<!-- Search overlay -->
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search">
+  <form class="search" role="search">
+    <label class="search-box"><svg><use href="#i-search"/></svg><span class="sr-only">Search killarney.ai</span>
+      <input type="search" placeholder="Try “waterfall”, “pubs”, “kids”…" autocomplete="off"></label>
+    <ul class="results"></ul>
+  </form>
+</div>
+
+<main id="main">
+
+<!-- ═══ HERO: 3D landscape ═══ -->
+<section class="hero" aria-label="Killarney">
+  <img class="hero-photo" src="/img-sunset.jpg" alt="Sunset over Lough Leane with the mountains of Killarney National Park" fetchpriority="high">
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <div class="pins" aria-label="Places on the map">
+    <a class="map-pin town" href="/eat-drink/town-laneways" data-lon="-9.504" data-lat="52.059"><span>Killarney town</span><i></i></a>
+    <a class="map-pin" href="/discover/macgillycuddys-reeks" data-lon="-9.742" data-lat="51.999"><span>Carrauntoohil</span><i></i></a>
+    <a class="map-pin" href="/discover/gap-of-dunloe" data-lon="-9.645" data-lat="52.025"><span>Gap of Dunloe</span><i></i></a>
+    <a class="map-pin" href="/discover/three-lakes" data-lon="-9.585" data-lat="52.048"><span>Lough Leane</span><i></i></a>
+    <a class="map-pin minor" href="/heritage/ross-island" data-lon="-9.531" data-lat="52.043"><span>Ross Castle</span><i></i></a>
+    <a class="map-pin" href="/discover/torc-waterfall" data-lon="-9.508" data-lat="52.000"><span>Torc Waterfall</span><i></i></a>
+    <a class="map-pin minor" href="/discover/muckross-gardens" data-lon="-9.503" data-lat="52.020"><span>Muckross House</span><i></i></a>
+    <a class="map-pin minor" href="/discover/ladies-view" data-lon="-9.592" data-lat="51.962"><span>Ladies View</span><i></i></a>
+    <a class="map-pin minor" href="/discover/black-valley" data-lon="-9.665" data-lat="51.978"><span>Black Valley</span><i></i></a>
+  </div>
+  <div class="hero-shade"></div>
+
+  <div class="wrap hero-in">
+    <p class="eyebrow">County Kerry · Ireland</p>
+    <h1>Lakes, mountains &amp; <em>4,500 years</em> of stories</h1>
+    <p class="hero-sub">The independent guide to Killarney: what to see, where to walk, eat and stay out late, and what's on through the year.</p>
+    <form class="search" role="search">
+      <label class="search-box"><svg><use href="#i-search"/></svg><span class="sr-only">Search killarney.ai</span>
+        <input type="search" placeholder="Search walks, castles, pubs, festivals…" autocomplete="off">
+        <button class="btn" type="submit">Search</button></label>
+      <ul class="results"></ul>
+    </form>
+    <div class="chips">
+      <a class="chip" href="/discover/gap-of-dunloe">Gap of Dunloe</a>
+      <a class="chip" href="/discover/torc-waterfall">Torc Waterfall</a>
+      <a class="chip" href="/eat-drink/live-music-pubs">Trad music tonight</a>
+      <a class="chip" href="#ideas">Rainy day ideas</a>
+    </div>
+  </div>
+
+  <div class="hero-foot wrap">
+    <span class="pill"><span class="pill-dot"></span><span data-weather="short">Killarney, County Kerry</span></span>
+    <span class="hint">Tap a place on the map to explore</span>
+  </div>
+</section>
+
+<!-- ═══ PLAN YOUR VISIT ═══ -->
+<section class="plan" aria-label="Plan your visit">
+  <div class="wrap">
+    <div class="plan-grid">
+      <div class="plan-item"><span class="plan-ic"><svg><use href="#i-cloud"/></svg></span><div><small>Weather now</small><div data-weather><strong>Killarney</strong><p>Live conditions loading…</p></div></div></div>
+      <div class="plan-item"><span class="plan-ic"><svg><use href="#i-sun"/></svg></span><div><small>Daylight today</small><div data-daylight><strong>Sunrise – sunset</strong><p>Plan walks around the light</p></div></div></div>
+      <div class="plan-item"><span class="plan-ic"><svg><use href="#i-train"/></svg></span><div><small>Getting here</small><strong>Train, bus or fly</strong><p>Kerry Airport is about 20 minutes away. Trains run from Dublin and Cork.</p></div></div>
+      <div class="plan-item"><span class="plan-ic"><svg><use href="#i-leaf"/></svg></span><div><small>Entry</small><strong>The park is free</strong><p>Open all year. Some houses and tours charge.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PILLARS ═══ -->
+<section class="section" aria-labelledby="h-pillars">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Explore by theme</p>
+        <h2 class="h-display" id="h-pillars">Choose your <em>Killarney</em></h2>
+      </div>
+      <p class="lede">Five ways into the place: wild landscape, deep history, good food, the outdoors and a calendar full of festivals.</p>
+    </div>
+    <div class="bento">
+      <a class="tile t-a reveal" href="/discover" data-tilt>
+        <img src="/img-park.jpg" alt="Oak parkland in Killarney National Park with mountains and Lough Leane behind" loading="lazy">
+        <span class="go"><svg><use href="#i-arrow"/></svg></span>
+        <p class="eyebrow">Nature &amp; landscape</p>
+        <h3>Discover</h3>
+        <p>The National Park, three glacial lakes, the Gap of Dunloe, Torc Waterfall and Ireland's highest mountains.</p>
+        <p class="count">13 guides</p>
+      </a>
+      <a class="tile t-b reveal" href="/heritage" data-tilt>
+        <img src="/img-ross-island.jpg" alt="Ross Castle on the shore of Lough Leane" loading="lazy">
+        <span class="go"><svg><use href="#i-arrow"/></svg></span>
+        <p class="eyebrow">Celtic &amp; ancient</p>
+        <h3>Heritage</h3>
+        <p>An island monastery, Bronze Age copper mines and standing stones.</p>
+        <p class="count">8 guides</p>
+      </a>
+      <a class="tile t-c reveal" href="/activities" data-tilt>
+        <img src="/img-forest.jpg" alt="Moss-covered woodland in County Kerry" loading="lazy">
+        <span class="go"><svg><use href="#i-arrow"/></svg></span>
+        <p class="eyebrow">Outdoors</p>
+        <h3>Things to do</h3>
+        <p class="count">Hiking, cycling, kayaking, golf &amp; more</p>
+      </a>
+      <a class="tile t-d reveal" href="/eat-drink" data-tilt>
+        <img src="/img-eat-drink.jpg" alt="A colourful laneway of shops and cafés in Killarney town" loading="lazy">
+        <span class="go"><svg><use href="#i-arrow"/></svg></span>
+        <p class="eyebrow">Food &amp; drink</p>
+        <h3>Eat &amp; Drink</h3>
+        <p class="count">Restaurants, pubs, coffee, trad sessions</p>
+      </a>
+      <a class="tile t-e reveal" href="/events" data-tilt>
+        <img src="/img-events.jpg" alt="A bike festival parade on a busy Killarney street" loading="lazy">
+        <span class="go"><svg><use href="#i-arrow"/></svg></span>
+        <p class="eyebrow">Festivals</p>
+        <h3>Events</h3>
+        <p class="count">7 annual highlights</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MUST-SEES ═══ -->
+<section class="section section-tint" aria-labelledby="h-must">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">First time here?</p>
+        <h2 class="h-display" id="h-must">The <em>unmissables</em></h2>
+      </div>
+      <a class="btn btn-ghost" href="/discover">See all places <span class="arr">→</span></a>
+    </div>
+    <div class="rail reveal">
+      <a class="spot" href="/discover/national-park">
+        <div class="spot-img"><img src="/img-park.jpg" alt="" loading="lazy"><span class="tag">Discover</span></div>
+        <div class="spot-body"><h3>Killarney National Park</h3><p>Ireland's first national park: oak woods, lakes and Ireland's only native red deer.</p>
+          <div class="meta"><span><svg><use href="#i-clock"/></svg>Half day+</span><span><svg><use href="#i-pin"/></svg>Edge of town</span></div></div>
+      </a>
+      <a class="spot" href="/discover/gap-of-dunloe">
+        <div class="spot-img"><div class="glyph"><svg><use href="/icons.svg#gap"/></svg></div><span class="tag">Discover</span></div>
+        <div class="spot-body"><h3>Gap of Dunloe</h3><p>A glacial pass between the Reeks and Purple Mountain. Walk it, cycle it or take a jaunting car.</p>
+          <div class="meta"><span><svg><use href="#i-clock"/></svg>Full day</span><span><svg><use href="#i-pin"/></svg>West of town</span></div></div>
+      </a>
+      <a class="spot" href="/discover/torc-waterfall">
+        <div class="spot-img" style="background:linear-gradient(135deg,#1d4e5f,#2f6b50)"><div class="glyph"><svg><use href="/icons.svg#waterfall"/></svg></div><span class="tag">Discover</span></div>
+        <div class="spot-body"><h3>Torc Waterfall</h3><p>A short walk through ancient oak wood to a 20-metre cascade. Best after rain.</p>
+          <div class="meta"><span><svg><use href="#i-clock"/></svg>15-min walk</span><span><svg><use href="#i-pin"/></svg>N71, south</span></div></div>
+      </a>
+      <a class="spot" href="/heritage/ross-island">
+        <div class="spot-img"><img src="/img-ross-island.jpg" alt="" loading="lazy"><span class="tag">Heritage</span></div>
+        <div class="spot-body"><h3>Ross Island &amp; Castle</h3><p>A tower house on Lough Leane beside some of Europe's oldest copper mines.</p>
+          <div class="meta"><span><svg><use href="#i-clock"/></svg>1–2 hours</span><span><svg><use href="#i-pin"/></svg>Lakeshore</span></div></div>
+      </a>
+      <a class="spot" href="/heritage/muckross-abbey">
+        <div class="spot-img" style="background:linear-gradient(135deg,#4a3a22,#7a5a30)"><div class="glyph"><svg><use href="/icons.svg#abbey"/></svg></div><span class="tag">Heritage</span></div>
+        <div class="spot-body"><h3>Muckross Abbey</h3><p>A 15th-century Franciscan friary with a great yew tree growing in its cloister.</p>
+          <div class="meta"><span><svg><use href="#i-clock"/></svg>1 hour</span><span><svg><use href="#i-pin"/></svg>National Park</span></div></div>
+      </a>
+      <a class="spot" href="/discover/ladies-view">
+        <div class="spot-img" style="background:linear-gradient(135deg,#5a4a6a,#c99a86)"><div class="glyph"><svg><use href="/icons.svg#viewpoint"/></svg></div><span class="tag">Discover</span></div>
+        <div class="spot-body"><h3>Ladies View</h3><p>The classic panorama over the Upper Lake, on the road to Moll's Gap.</p>
+          <div class="meta"><span><svg><use href="#i-clock"/></svg>Stop-off</span><span><svg><use href="#i-pin"/></svg>Ring of Kerry</span></div></div>
+      </a>
+      <a class="spot" href="/heritage/innisfallen-island">
+        <div class="spot-img" style="background:linear-gradient(135deg,#1d4e5f,#3f7c8c)"><div class="glyph"><svg><use href="/icons.svg#island-church"/></svg></div><span class="tag">Heritage</span></div>
+        <div class="spot-body"><h3>Innisfallen Island</h3><p>A 7th-century monastery on Lough Leane, reached by boat from Ross Castle.</p>
+          <div class="meta"><span><svg><use href="#i-clock"/></svg>Half day</span><span><svg><use href="#i-pin"/></svg>Lough Leane</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRIP IDEAS ═══ -->
+<section class="section" id="ideas" aria-labelledby="h-ideas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Plan by mood</p>
+        <h2 class="h-display" id="h-ideas">What kind of <em>day</em> is it?</h2>
+      </div>
+      <p class="lede">Kerry weather changes by the hour. Here's where to go whatever it does.</p>
+    </div>
+    <div class="ideas">
+      <div class="idea reveal"><span class="idea-ic"><svg><use href="#i-rain"/></svg></span><h3>Rainy day</h3>
+        <ul><li><a href="/discover/torc-waterfall">Torc Waterfall at its best <span>→</span></a></li><li><a href="/discover/muckross-gardens">Muckross House <span>→</span></a></li><li><a href="/activities/wellness">Spa afternoon <span>→</span></a></li><li><a href="/eat-drink/top-5-coffee">A long coffee <span>→</span></a></li></ul></div>
+      <div class="idea reveal"><span class="idea-ic"><svg><use href="#i-boot"/></svg></span><h3>Active</h3>
+        <ul><li><a href="/activities/hiking">Hiking trails <span>→</span></a></li><li><a href="/activities/cycling">Cycle the Gap <span>→</span></a></li><li><a href="/activities/watersports">Kayak the lakes <span>→</span></a></li><li><a href="/discover/macgillycuddys-reeks">Climb Carrauntoohil <span>→</span></a></li></ul></div>
+      <div class="idea reveal"><span class="idea-ic"><svg><use href="#i-kids"/></svg></span><h3>With kids</h3>
+        <ul><li><a href="/activities/family">Family favourites <span>→</span></a></li><li><a href="/activities/jaunting-car">Jaunting car ride <span>→</span></a></li><li><a href="/discover/wildlife">Spot red deer <span>→</span></a></li><li><a href="/heritage/ross-island">Castle &amp; mines <span>→</span></a></li></ul></div>
+      <div class="idea reveal"><span class="idea-ic"><svg><use href="#i-pint"/></svg></span><h3>Evening out</h3>
+        <ul><li><a href="/eat-drink/restaurants">Where to eat <span>→</span></a></li><li><a href="/eat-drink/live-music-pubs">Trad sessions <span>→</span></a></li><li><a href="/eat-drink/top-10-bars">Best pubs <span>→</span></a></li><li><a href="/eat-drink/town-laneways">Town laneways <span>→</span></a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EVENTS CALENDAR ═══ -->
+<section class="section section-tint" aria-labelledby="h-cal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Through the year</p>
+        <h2 class="h-display" id="h-cal">Killarney's <em>calendar</em></h2>
+      </div>
+      <a class="btn btn-ghost" href="/events">All events <span class="arr">→</span></a>
+    </div>
+    <div class="cal reveal">
+      <div class="month"><b>Jan</b></div>
+      <div class="month"><b>Feb</b></div>
+      <div class="month"><b>Mar</b><a class="ev" href="/events/st-patricks-day">St Patrick's Day<small>17 March · parade</small></a></div>
+      <div class="month"><b>Apr</b><a class="ev" href="/events/pan-celtic">Pan Celtic Festival<small>Six Celtic nations</small></a></div>
+      <div class="month"><b>May</b></div>
+      <div class="month"><b>Jun</b></div>
+      <div class="month"><b>Jul</b><a class="ev" href="/events/killarney-races">Killarney Races<small>Summer meeting</small></a></div>
+      <div class="month"><b>Aug</b><a class="ev" href="/events/puck-fair">Puck Fair<small>10–12 Aug · Killorglin</small></a><a class="ev" href="/events/killarney-races">Killarney Races<small>August meeting</small></a></div>
+      <div class="month"><b>Sep</b><a class="ev" href="/events/wander-wild">Wander Wild<small>Outdoor festival</small></a></div>
+      <div class="month"><b>Oct</b><a class="ev" href="/events/killarney-junction">Junction Festival<small>Live music</small></a></div>
+      <div class="month"><b>Nov</b></div>
+      <div class="month"><b>Dec</b><a class="ev" href="/events/christmas-killarney">Christmas in Killarney<small>Market &amp; lights</small></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURE ═══ -->
+<section class="section" aria-labelledby="h-park">
+  <div class="wrap feature">
+    <div class="feature-media reveal"><img src="/img-sunset.jpg" alt="Lough Leane at sunset with the Killarney mountains in silhouette" loading="lazy"></div>
+    <div class="reveal">
+      <p class="eyebrow">Did you know?</p>
+      <h2 class="h-display" id="h-park">Ireland's first <em>national park</em></h2>
+      <div class="stats">
+        <div><strong>26,000</strong><span>acres of oak, lake and mountain</span></div>
+        <div><strong>1,038 m</strong><span>Carrauntoohil, Ireland's highest</span></div>
+        <div><strong>UNESCO</strong><span>Biosphere Reserve, Ireland's first</span></div>
+      </div>
+      <p class="lede">Killarney National Park holds Ireland's last native herd of red deer and some of its oldest oak and yew woodland. Most of it is open, free, and a short walk from the town centre.</p>
+      <p style="margin-top:28px"><a class="btn" href="/discover/national-park">Explore the park <span class="arr">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section aria-label="Newsletter">
+  <div class="wrap">
+    <div class="news reveal">
+      <div>
+        <p class="eyebrow" style="color:#f3d9a4">The Killarney letter</p>
+        <h2 class="h-display">New guides, events and local tips</h2>
+        <p>Occasional, useful, never spammy. Unsubscribe any time.</p>
+      </div>
+      <div>
+        <form action="/subscribe" method="post">
+          <label class="sr-only" for="nl-email">Email address</label>
+          <input id="nl-email" type="email" name="email" placeholder="you@example.com" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p class="note" data-subscribe-note></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2f6b50"/><path d="M3.5 21l7-9 4.5 5.5 4-5 9.5 8.5" fill="none" stroke="#f3d9a4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 24.5c3 1.2 6-1.2 9 0s6 1.2 9 0" fill="none" stroke="#9fd0e0" stroke-width="1.8" stroke-linecap="round"/></svg><span>killarney<b>.ai</b></span></a>
+        <p>An independent guide to Killarney, County Kerry, written by locals for visitors and everyone in between.</p>
+      </div>
+      <div><h4>Discover</h4><ul><li><a href="/discover/national-park">National Park</a></li><li><a href="/discover/gap-of-dunloe">Gap of Dunloe</a></li><li><a href="/discover/torc-waterfall">Torc Waterfall</a></li><li><a href="/discover/three-lakes">Three Lakes</a></li></ul></div>
+      <div><h4>Heritage</h4><ul><li><a href="/heritage/muckross-abbey">Muckross Abbey</a></li><li><a href="/heritage/ross-island">Ross Island</a></li><li><a href="/heritage/innisfallen-island">Innisfallen</a></li><li><a href="/heritage/aghadoe">Aghadoe</a></li></ul></div>
+      <div><h4>Plan</h4><ul><li><a href="/activities">Things to do</a></li><li><a href="/eat-drink">Eat &amp; Drink</a></li><li><a href="/events">Events</a></li><li><a href="/activities/family">With kids</a></li></ul></div>
+      <div><h4>killarney.ai</h4><ul><li><a href="/about">About</a></li><li><a href="mailto:killarneyai@gmail.com">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 killarney.ai · Killarney, County Kerry, Ireland</span>
+      <a href="mailto:killarneyai@gmail.com">killarneyai@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+<script src="/js/terrain.js" defer></script>
 </body>
 </html>
