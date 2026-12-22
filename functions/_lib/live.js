@@ -45,7 +45,12 @@ export function kerryWarnings(list, now) {
 
 export function weekEvents(events, today = dublinDay()) {
   const week = addDays(today, 6), month = addDays(today, 34);
-  const live = events.filter(e => e.end >= today).sort((a, b) => a.start.localeCompare(b.start));
+  // An event with several dates is listed once, at its next date, with the others in `also`.
+  const live = [];
+  for (const e of events.filter(e => e.end >= today).sort((a, b) => a.start.localeCompare(b.start))) {
+    const first = live.find(x => x.name === e.name && x.venue === e.venue);
+    if (first) first.also.push(e.start); else live.push({ ...e, also: [] });
+  }
   const long = e => span(e.start, e.end) > LONG_RUN_DAYS;
   return {
     today: live.filter(e => !long(e) && e.start <= today),
@@ -66,7 +71,7 @@ const eventHtml = e => {
   const url = safeUrl(e.url), out = url.startsWith('http');
   const when = e.start === e.end ? dayName(e.start) : `${dayName(e.start)} – ${dayName(e.end)}`;
   const tags = [e.nearby && 'Nearby', e.free && 'Free'].filter(Boolean).map(t => `<span class="live-tag">${t}</span>`).join('');
-  const inner = `<span class="live-date"><b>${fmt(e.start, { day: 'numeric' })}</b>${fmt(e.start, { month: 'short' })}</span><span class="live-body"><strong>${esc(e.name)}</strong><small>${when}${e.time ? ` · ${esc(e.time)}` : ''}${e.venue ? ` · ${esc(e.venue)}` : ''}${tags}</small>${e.text ? `<span class="live-text">${esc(e.text)}</span>` : ''}</span>`;
+  const inner = `<span class="live-date"><b>${fmt(e.start, { day: 'numeric' })}</b>${fmt(e.start, { month: 'short' })}</span><span class="live-body"><strong>${esc(e.name)}</strong><small>${when}${e.time ? ` · ${esc(e.time)}` : ''}${e.also?.length ? `, also ${e.also.slice(0, 3).map(dayName).join(', ')}${e.also.length > 3 ? ' and later' : ''}` : ''}${e.venue ? ` · ${esc(e.venue)}` : ''}${tags}</small>${e.text ? `<span class="live-text">${esc(e.text)}</span>` : ''}</span>`;
   return `<li>${url ? `<a class="live-item" href="${esc(url)}"${out ? ' rel="noopener"' : ''}>${inner}</a>` : `<div class="live-item">${inner}</div>`}</li>`;
 };
 const group = (title, list, empty) => list.length || empty ? `<h2 class="live-h">${title}</h2>${list.length ? `<ul class="live-list">${list.map(eventHtml).join('')}</ul>` : `<p class="live-note">${empty}</p>`}` : '';

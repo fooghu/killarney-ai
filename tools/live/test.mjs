@@ -20,11 +20,21 @@ test('a web page instead of a feed is an error, not an empty list', () => assert
 const HEAD = 'Name,Event Type,Description,Contact URL,Booking URL,Venue Name,Address,County,Latitude,Longitude,Is Free To Visit,Start Date,End Date,Start Time,Recurring Dates\r\n';
 test('events: quotes, distance, past events and unsafe links', () => {
   const e = pickEvents(parseCsv('\uFEFF' + HEAD
-    + '"Gig, ""Live""",x,"Line 1\nLine 2",javascript:alert(1),https://b.ie/,Arena,Muckross Road,Kerry,52.04,-9.50,true,2026-12-27T00:00:00,2026-12-27T00:00:00,20:00:00,\r\n'
-    + 'Far,x,,,,Dublin,Dublin,Dublin,53.3,-6.2,false,2026-12-27,2026-12-27,,\r\nPast,x,,,,A,Killarney,Kerry,52.05,-9.5,false,2026-12-01,2026-12-02,,\r\nTralee,x,,,,T,Tralee,Kerry,52.27,-9.70,false,2026-12-28,,,\r\n'), '2026-12-22');
+    + '"Gig, ""Live""",x,"Line 1\nLine 2",javascript:alert(1),https://b.ie/,Arena,Muckross Road,Kerry,52.04,-9.50,true,27/12/2026,27/12/2026,20:00:00,\r\n'
+    + 'Far,x,,,,Dublin,Dublin,Dublin,53.3,-6.2,false,27/12/2026,27/12/2026,,\r\nPast,x,,,,A,Killarney,Kerry,52.05,-9.5,false,01/12/2026,02/12/2026,,\r\nTralee,x,,,,T,Tralee,Kerry,52.27,-9.70,false,28/12/2026,,,\r\n'), '2026-12-22');
   assert.deepEqual(e.map(x => [x.name, x.nearby, x.url, x.time, x.free]), [['Gig, "Live"', false, 'https://b.ie/', '20:00', true], ['Tralee', true, '', '', false]]);
 });
-test('changed columns are an error', () => assert.throws(() => pickEvents(parseCsv('a,b\n1,2\n'), '2026-12-22')));
+test('repeating events: back-to-back days join, other dates are listed once', () => {
+  const row = d => `Panto,x,,,,Hall,Killarney,Kerry,52.05,-9.5,No,${d},${d},,Yes\r\n`;
+  const e = pickEvents(parseCsv(HEAD + ['29/12/2026', '27/12/2026', '28/12/2026', '02/01/2027'].map(row).join('')), '2026-12-22');
+  assert.deepEqual(e.map(x => [x.start, x.end]), [['2026-12-27', '2026-12-29'], ['2027-01-02', '2027-01-02']]);
+  const g = weekEvents(e, '2026-12-22');
+  assert.deepEqual([g.week[0].also, g.later], [['2027-01-02'], []]);
+});
+test('changed columns or date format are errors', () => {
+  assert.throws(() => pickEvents(parseCsv('a,b\n1,2\n'), '2026-12-22'));
+  assert.throws(() => pickEvents(parseCsv('Name,Start Date\nA,27 Dec\n'), '2026-12-22'));
+});
 
 const ev = (name, start, end = start) => ({ name, start, end });
 test('events are grouped by day and past ones drop off', () => {

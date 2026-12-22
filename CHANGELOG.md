@@ -72,7 +72,7 @@ shared.css            OLD stylesheet, only used by homepage.html
 - *Add a festival:* once its dates are confirmed, add it to `data/festivals.json`.
 - *Run an update by hand:* GitHub › Actions › "Update news and events" › Run workflow. A red run means every source failed; yellow warnings name the one that did.
 - *Tests:* `node --test tools/live/test.mjs`. To preview with the functions: `npx wrangler pages dev .` from the repo folder.
-- *Sources left out on purpose:* RTÉ (feeds are for personal, non-commercial use only) and Radio Kerry (terms don't allow copying) unless they give permission. Kerry County Council has no dated news feed, so we link to its road closures page.
+- *Sources left out on purpose:* killarneytoday.com (hardly any new posts since May 2026), RTÉ (feeds are for personal, non-commercial use only) and Radio Kerry (terms don't allow copying) unless they give permission. Kerry County Council has no dated news feed, so we link to its road closures page.
 
 **Preview locally.** Any static server works, for example `npx serve .`. Clean URLs need a server that maps `/x` to `x.html`; without one, open the `.html` paths directly.
 
