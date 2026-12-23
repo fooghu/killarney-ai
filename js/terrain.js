@@ -2,15 +2,20 @@
    A stylised low-poly relief laid out from real coordinates (1 unit = 1 km),
    with the town, landmarks and main roads. Plain WebGL, no library.
    Hero mode: a slow drifting overview. Map mode: drag, zoom, rotate, fly-to.
-   If WebGL is missing the hero simply keeps its photo. */
+   The sky behind it is js/sky.js. If WebGL is missing the hero shows a photo instead. */
 (function () {
   'use strict';
 
   const canvas = document.getElementById('terrain');
   if (!canvas) return;
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, powerPreference: 'low-power' });
-  if (!gl) return;
   const hero = canvas.closest('.hero');
+  if (!gl) { // no 3D: show the photo instead of the sky
+    const photo = hero.querySelector('.hero-photo');
+    photo.src = photo.dataset.src; photo.hidden = false; photo.alt = 'Sunset over Lough Leane with the mountains of Killarney National Park';
+    hero.classList.add('no-3d');
+    return;
+  }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ── Geography: lon/lat → km, north is −z ──

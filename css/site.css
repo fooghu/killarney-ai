@@ -204,9 +204,42 @@ body:not(.has-hero) main { padding-top: var(--nav-h); }
   background: linear-gradient(180deg, #2a3550 0%, #6b6a7c 34%, #c99a86 62%, #edc9a8 74%, #edc9a8 100%);
   isolation: isolate;
 }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1.2s; }
-.hero.is-3d .hero-photo { opacity: 0; }
-#terrain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo[hidden] { display: none; }
+
+/* Living sky behind the 3D map (js/sky.js sets the colours, clouds, sun and moon) */
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero.no-3d .sky { display: none; }
+.sky > * { position: absolute; }
+.sky-stars { inset: 0; width: 100%; height: 100%; opacity: 0; }
+.sky-moon { width: 58px; height: 58px; translate: -50% -50%; opacity: 0; filter: drop-shadow(0 0 18px rgba(205, 220, 255, .55)); }
+.sky-sun { width: 58px; height: 58px; translate: -50% -50%; border-radius: 50%; opacity: 0; }
+.sky-sun::before { content: ""; position: absolute; inset: -400px; background: radial-gradient(closest-side, rgba(var(--glow), .85) 5%, rgba(var(--glow), .42) 20%, rgba(var(--glow), .14) 52%, transparent); }
+.sky-sun::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fffdf2; opacity: var(--disc); }
+.sky-far, .sky-near {
+  left: 0; top: 0; width: 300%; height: 70%; transition: opacity 1s; will-change: transform;
+  background: linear-gradient(var(--cloud-base), var(--cloud-lit));
+  -webkit-mask: var(--cloud) 0 0 / 33.3333% 100% repeat-x; mask: var(--cloud) 0 0 / 33.3333% 100% repeat-x;
+  animation: sky-drift 240s linear infinite;
+}
+.sky-near { height: 95%; animation-duration: 150s; }
+.sky-fall { inset: -240px 0 0; background: var(--fall); opacity: 0; }
+.sky[data-fall="rain"] .sky-fall { animation: sky-fall .75s linear infinite; }
+.sky[data-fall="snow"] .sky-fall { animation: sky-fall 9s linear infinite; }
+.sky-dim {
+  inset: 0; opacity: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 30, 42, .34) 0%, rgba(12, 30, 42, .36) 42%, transparent 60%),
+    linear-gradient(180deg, rgba(12, 30, 42, .42) 0%, rgba(12, 30, 42, .3) 8%, transparent 17%);
+}
+.sky.resting > * { animation-play-state: paused; }
+@keyframes sky-drift { to { transform: translateX(-33.3333%); } }
+@keyframes sky-fall { to { transform: translateY(240px); } }
+@media (max-width: 760px) { .sky-sun, .sky-moon { width: 42px; height: 42px; } .sky-far, .sky-near { width: 600%; } }
+@media (prefers-reduced-motion: reduce) { .sky > * { animation: none !important; } }
+
+#terrain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; filter: var(--land); }
+.hero.map-mode #terrain { filter: none; }
 .hero.is-3d #terrain { opacity: 1; }
 .hero-shade {
   position: absolute; inset: 0; pointer-events: none; z-index: 1;
@@ -223,7 +256,7 @@ body:not(.has-hero) main { padding-top: var(--nav-h); }
   text-shadow: 0 2px 30px rgba(0,0,0,.25);
 }
 .hero h1 em { font-style: italic; font-weight: 400; color: #f3d9a4; }
-.hero .eyebrow { color: #f3d9a4; }
+.hero .eyebrow { color: #f3d9a4; text-shadow: 0 1px 10px rgba(10, 20, 22, .5); }
 .hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: rgba(255,255,255,.88); max-width: 48ch; margin-bottom: 28px; }
 .hero-in .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .hero-in .chip {
@@ -238,6 +271,15 @@ body:not(.has-hero) main { padding-top: var(--nav-h); }
 }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(0,0,0,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: #7fe0a6; box-shadow: 0 0 0 4px rgba(127,224,166,.25); }
+
+/* Short laptop windows: keep the search box and links clear of the weather pill and the plan bar */
+@media (min-width: 761px) and (max-height: 800px) {
+  .hero h1 { font-size: clamp(40px, min(6.4vw, 9.4vh), 84px); margin: 10px 0 14px; }
+  .hero-sub { margin-bottom: 20px; }
+  .hero-in { padding-bottom: 66px; }
+  .hero-foot .pill { display: none; }
+  .hero-foot .map-open { margin-left: auto; }
+}
 
 /* 3D map pins */
 .pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }

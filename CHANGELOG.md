@@ -29,6 +29,7 @@ js/site.js            Shared: theme, menus, search box, live weather/daylight
 js/search.js          Search engine: ranking, typo tolerance, result list (loads when search is first used)
 data/search.json      Text of every guide for the search. Generated, don't edit by hand
 js/terrain.js         The 3D map (plain WebGL, no library)
+js/sky.js             The living sky behind the 3D map: sun, moon, stars, clouds, rain
 tools/redesign.mjs    Applies the shared header/menus/footer to every guide page
 tools/seo-pass.mjs    Titles, descriptions, social tags, canonical, structured data, byline, sitemap lastmod
 tools/version-assets.mjs  Puts the version on CSS/JS links (seo-pass runs it for you)
@@ -89,7 +90,7 @@ shared.css            OLD stylesheet, only used by homepage.html
 - *Add a source:* add it to `sources` with its RSS `feeds`, after checking that its terms allow it. We show the headline, source, date and link, never the article or its photos. `"teaser": true` adds one line (140 characters at most) from the feed's own summary; leave it out if the source only agreed to headlines, as in our request to Radio Kerry.
 - *Season picks:* edit `data/seasonal.json`. Every month needs at least three.
 - *Add a festival:* once its dates are confirmed, add it to `data/festivals.json`.
-- *The timer:* Worker `killarney-news-timer` in the killarneyai@gmail.com Cloudflare account, with cron trigger `17 */2 * * *` (UTC). Its secret `GITHUB_TOKEN` is a GitHub fine-grained token for this repo only, with Actions read and write. It lasts up to a year: when it expires, updates stop, so make a new one and replace the secret. Never put it in this repo.
+- *The timer:* Worker `killarney-news-timer` in the same Cloudflare account as the site, with cron trigger `17 */2 * * *` (UTC). Its secret `GITHUB_TOKEN` is a GitHub fine-grained token for this repo only, with Actions read and write. It lasts up to a year: when it expires, updates stop, so make a new one and replace the secret. Never put it in this repo.
 - *Run an update by hand:* GitHub › Actions › "Update news and events" › Run workflow. A red run means every source failed; yellow warnings name the one that did.
 - *Tests:* `node --test tools/live/test.mjs`. To preview with the functions: `npx wrangler pages dev .` from the repo folder.
 - *Sources left out on purpose:* killarneytoday.com (hardly any new posts since May 2026), RTÉ (feeds are for personal, non-commercial use only) and Radio Kerry (terms don't allow copying) unless they give permission. Kerry County Council has no dated news feed, so we link to its road closures page.
@@ -105,12 +106,23 @@ shared.css            OLD stylesheet, only used by homepage.html
 - The preset views are in `VIEWS`. Deep links: `/#map`, `/#map-town`, `/#map-lakes`, `/#map-muckross`, `/#map-gap`.
 - Devices without WebGL see `img-sunset.jpg` instead.
 
+### The living sky (`js/sky.js`)
+- The sky behind the 3D map follows the time and weather in Killarney, not the visitor's. Sun and moon (height, moon phase and tilt) are calculated in the browser; clouds, rain, snow and fog come from the same Open-Meteo request as the weather text (`js/site.js` passes it on as the `killarney-weather` event). If the weather can't load, the sky is partly cloudy.
+- Sun and moon move from left to right between the headline and the right edge. Their place across the screen is simplified so they stay visible; their height, the light and the moon's shape are real.
+- To look at another moment: `/?sky=2027-06-21T21:30Z&wx=61&clouds=90` (time in UTC, `wx` = WMO weather code: 0 clear, 3 overcast, 45 fog, 61 rain, 73 snow).
+- Visitors who ask their device for less motion get a still sky without falling rain.
+
 ---
 
 ## Changelog
 
 ### 2026-12-22 — Cloudflare timer for news and events
 - GitHub's own schedule was unreliable (its first run came about 10 hours late), so a small Cloudflare Worker now starts the update every 2 hours. The schedule was removed from the workflow.
+
+### 2026-12-22 — Living sky on the homepage
+- The empty sky behind the 3D map now shows Killarney's own sky: sunrise, daylight, sunset, stars, the moon in its real phase, clouds, rain, snow and fog. See "The living sky" above.
+- The sunset photo no longer flashes up before the map. At the top of the page it is only used on devices without 3D.
+- Short laptop windows: the weather pill no longer covers the search box.
 
 ### Gap of Dunloe guide rewritten (first of ten)
 - Now a step-by-step guide: which way suits you, how to get back, the route, winter, and links to boat and tour companies (alphabetical, not ranked).
