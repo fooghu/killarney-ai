@@ -50,7 +50,8 @@ data/live-config.json      News sources, blocked words, hidden links
 data/festivals.json        Our own festivals with confirmed dates, shown on /events
 data/seasonal.json         "Good for <month>" picks on /news: our own guides and photos, by month
 data/live.json             Fallback copy of the live data, used only if the live-data branch can't be read
-.github/workflows/live-data.yml   Runs the collector every 2 hours
+.github/workflows/live-data.yml   Runs the collector when the Cloudflare timer starts it
+tools/live/timer-worker.js   Copy of the Cloudflare timer's code (Worker "killarney-news-timer")
 icons.svg             Line-icon sprite used by cards (#gap, #waterfall, #abbey, …)
 discover/ heritage/ activities/ eat-drink/ events/   The guides (one .html each)
 discover.html heritage.html activities.html eat-drink.html events.html about.html   Section hubs
@@ -81,7 +82,7 @@ shared.css            OLD stylesheet, only used by homepage.html
 **Change the menu or footer.** Edit them in `index.html` only, then run `node tools/redesign.mjs`. It copies them into every page.
 
 **News and What's on (self-updating).**
-- *How it works:* every 2 hours GitHub Actions runs `tools/live/update.mjs`, which saves headlines and events to the separate `live-data` branch. It never commits to `main`, so it never publishes the site. The pages read that branch on each visit (cached 10 minutes). Weather warnings come straight from Met Éireann (cached 5 minutes). Past events and expired warnings drop off by themselves. If a source fails, its last good data stays.
+- *How it works:* every 2 hours a Cloudflare timer starts a GitHub Action that runs `tools/live/update.mjs`, which saves headlines and events to the separate `live-data` branch. It never commits to `main`, so it never publishes the site. The pages read that branch on each visit (cached 10 minutes). Weather warnings come straight from Met Éireann (cached 5 minutes). Past events and expired warnings drop off by themselves. If a source fails, its last good data stays.
 - *What's on /news:* weather warnings and the Kerry forecast (Met Éireann open data, read on each visit; its licence requires the warnings to be shown with the forecast), story cards, the next events, National Park notices and season picks. The topic and icon on each story come from keywords in its headline (`TOPICS` in `functions/_lib/live.js`).
 - *Park notices:* kept up to 8 months, but fire, storm and closure alerts only 7 days (`pickPark` in `tools/live/parse.mjs`).
 - *Hide a headline:* add its link to `hiddenLinks` in `data/live-config.json` and publish. It goes at the next update, or at once if you run the update by hand.
@@ -89,6 +90,7 @@ shared.css            OLD stylesheet, only used by homepage.html
 - *Add a source:* add it to `sources` with its RSS `feeds`, after checking that its terms allow it. We show the headline, source, date and link, never the article or its photos. `"teaser": true` adds one line (140 characters at most) from the feed's own summary; leave it out if the source only agreed to headlines, as in our request to Radio Kerry.
 - *Season picks:* edit `data/seasonal.json`. Every month needs at least three.
 - *Add a festival:* once its dates are confirmed, add it to `data/festivals.json`.
+- *The timer:* Worker `killarney-news-timer` in the same Cloudflare account as the site, with cron trigger `17 */2 * * *` (UTC). Its secret `GITHUB_TOKEN` is a GitHub fine-grained token for this repo only, with Actions read and write. It lasts up to a year: when it expires, updates stop, so make a new one and replace the secret. Never put it in this repo.
 - *Run an update by hand:* GitHub › Actions › "Update news and events" › Run workflow. A red run means every source failed; yellow warnings name the one that did.
 - *Tests:* `node --test tools/live/test.mjs`. To preview with the functions: `npx wrangler pages dev .` from the repo folder.
 - *Sources left out on purpose:* killarneytoday.com (hardly any new posts since May 2026), RTÉ (feeds are for personal, non-commercial use only) and Radio Kerry (terms don't allow copying) unless they give permission. Kerry County Council has no dated news feed, so we link to its road closures page.
@@ -113,6 +115,9 @@ shared.css            OLD stylesheet, only used by homepage.html
 ---
 
 ## Changelog
+
+### 2026-12-22 — Cloudflare timer for news and events
+- GitHub's own schedule was unreliable (its first run came about 10 hours late), so a small Cloudflare Worker now starts the update every 2 hours. The schedule was removed from the workflow.
 
 ### 2026-12-22 — Living sky on the homepage
 - The empty sky behind the 3D map now shows Killarney's own sky: sunrise, daylight, sunset, stars, the moon in its real phase, clouds, rain, snow and fog. See "The living sky" above.
