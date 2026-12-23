@@ -16,8 +16,8 @@ const top = q => search(q).groups[0]?.items[0]?.item;
 test('data/search.json matches the pages (if not, run node tools/seo-pass.mjs)', () =>
   assert.equal(fs.readFileSync(new URL('../data/search.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), indexText().replace(/\r\n/g, '\n')));
 test('finds places named only inside a guide, and links to that section', () => {
-  assert.equal(top('courtyard cafe').u, '/eat-drink/top-5-coffee');
-  assert.match(resultsHtml(search('Courtyard Café')), /href="\/eat-drink\/top-5-coffee#courtyard-cafe-muckross-house"/);
+  assert.equal(top('garden restaurant muckross').u, '/eat-drink/top-5-coffee');
+  assert.match(resultsHtml(search('Garden Restaurant Muckross')), /href="\/eat-drink\/top-5-coffee#garden-restaurant-muckross-house"/);
   assert.equal(top('airport').u, '/#plan');
 });
 test('listings hidden until checked are not in the search', () =>

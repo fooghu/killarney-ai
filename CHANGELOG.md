@@ -116,6 +116,19 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 ## Changelog
 
+### 2026-12-23 — Fact-check of the published guides
+All 38 guides were read and their checkable claims compared with online sources (National Park, Heritage Ireland, organisers, newspapers, and Wikipedia where nothing better was found). Corrected guides end with a "Sources" list. This was an online check, not a visit, so no "Checked on" dates were added.
+- **Safety.** Purple Mountain was recommended to walkers who can't navigate. It is steep and unmarked, and the guide, Hiking and the hubs now say so.
+- **Lakes.** The water flows from the Upper Lake down to Lough Leane and out by the River Laune, not from Lough Leane into Muckross Lake. Muckross House is near Muckross Lake's eastern shore.
+- **National Park.** Biosphere Reserve since 1982 and Ireland's second, not its first. The Reeks are outside the park. It is the oldest national park, not the largest. Fewer than 20 white-fronted geese winter here.
+- **Torc Waterfall.** Five minutes from the car park, not 15.
+- **History.** Moll's Gap (Moll Kissane), Innisfallen (closed 1582, Annals compiled about 1092), the Muckross Abbey yew (up to about 400 years old), Puck Fair's charter (1613), the Black Valley's electricity (winter 1977–78), Aghadoe, Kenmare Stone Circle, Ross Island and the ogham stones.
+- **Visiting.** Muckross House is self-guided. Prices and seasons added for Muckross House and Ross Castle. Fishing seasons and licence rules, jaunting car fares, the Friday market and Celtic Steps corrected.
+- **Killarney Races.** 2027 dates added to the guide, `/events`, the homepage calendar and `data/festivals.json`. The official site is killarneyracecourse.ie.
+- **Food and pubs.** The Lake Room is at Aghadoe Heights, not the Europe. Muckross House has the Garden Restaurant, not a Courtyard Café. O'Donoghue's, the Speakeasy, Dunloe Lodge and Danny Mann corrected.
+- **Hidden until checked.** The Innisfallen Bar: no pub of that name was found. The page is now called "Best Bars" instead of "Top 10 Bars"; its address is unchanged.
+- **To do.** Bart to confirm: whether "Killarneywood" is a real local name (no source uses it); whether Darby O'Gill's is open to the public; the pub and restaurant descriptions; bike routes on the Kerry Way. Each spring, check the prices again (Muckross House, Ross Castle, boats, jaunting cars).
+
 ### 2026-12-22 — Cloudflare timer for news and events
 - GitHub's own schedule was unreliable (its first run came about 10 hours late), so a small Cloudflare Worker now starts the update every 2 hours. The schedule was removed from the workflow.
 
@@ -271,6 +284,6 @@ The full prioritised SEO list is in `seo/report-2026-12-22.md` §7.
 - **Test on real phones.** The 3D map has so far been tested in desktop Chrome and phone-sized Chrome screenshots, not yet in iPhone Safari.
 - **Real photos** for Gap of Dunloe, Torc Waterfall, Muckross Abbey, Ladies View and Innisfallen, which show icons for now. Note that the Torc guide's hero is a general woodland photo.
 - **Faster images:** smaller WebP versions of the photos (currently 150–400 KB JPEGs).
-- **More Event structured data.** Only Puck Fair and St Patrick's Day have it so far, because their dates are fixed. Add the others to `EVENTS` in `tools/seo-pass.mjs` once the 2027 dates are announced.
+- **More Event structured data.** Only Puck Fair and St Patrick's Day have it so far, because their dates are fixed. Add the others to `EVENTS` in `tools/seo-pass.mjs` once the 2027 dates are announced. The race dates are out, but `EVENTS` takes only one date range per page and the races have four.
 - **Unpublished drafts** from Dec 2026 (root-level `golf.html`, `music.html`, `wellness.html`, `advertise.html`, etc.) exist only in a private local backup and were never committed here. Decide whether to bring them in.
 - The `eat-drink/a` and `events/a` files are empty placeholders from creating folders on GitHub. They're harmless and can be deleted.
