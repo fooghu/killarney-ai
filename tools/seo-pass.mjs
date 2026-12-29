@@ -35,10 +35,12 @@ const PLACES = ['/discover/national-park', '/discover/gap-of-dunloe', '/discover
   '/discover/killarneywood', '/discover/muckross-gardens', '/discover/purple-mountain', '/heritage/innisfallen-island',
   '/heritage/muckross-abbey', '/heritage/aghadoe', '/heritage/ross-island', '/heritage/kenmare-stone-circle'];
 // Events with fixed, known dates → Event (Google needs a real startDate)
+// `organizer` and `price` (lowest ticket, EUR) go in only when the organisers' own pages or the press confirm them.
+// Google also suggests `performer`; it is left out because these festivals have no single named act.
 const EVENTS = {
-  '/events/wander-wild': { name: 'Wander Wild Festival 2027', startDate: '2027-04-09', endDate: '2027-04-11', place: 'Killarney National Park and town centre', locality: 'Killarney', free: false },
-  '/events/puck-fair': { name: 'Puck Fair 2027', startDate: '2027-08-10', endDate: '2027-08-12', place: 'Killorglin town centre', locality: 'Killorglin', free: true },
-  '/events/st-patricks-day': { name: "St Patrick's Day in Killarney 2027", startDate: '2027-03-17', endDate: '2027-03-17', place: 'Killarney town centre', locality: 'Killarney', free: true },
+  '/events/wander-wild': { name: 'Wander Wild Festival 2027', startDate: '2027-04-09', endDate: '2027-04-11', place: 'Killarney National Park and town centre', locality: 'Killarney', free: false, price: 10, tickets: 'https://wanderwildfestival.com/full-schedule/' },
+  '/events/puck-fair': { name: 'Puck Fair 2027', startDate: '2027-08-10', endDate: '2027-08-12', place: 'Killorglin town centre', locality: 'Killorglin', free: true, price: 0, tickets: 'https://puckfair.ie/information/', organizer: ['Puck Fair Committee', 'https://puckfair.ie'] },
+  '/events/st-patricks-day': { name: "St Patrick's Day in Killarney 2027", startDate: '2027-03-17', endDate: '2027-03-17', place: 'Killarney town centre', locality: 'Killarney', free: true, price: 0, organizer: ['Killarney Chamber of Tourism & Commerce', 'https://killarneychamber.ie'] },
 };
 
 let changed = 0;
@@ -85,6 +87,8 @@ for (const p of pages) {
       startDate: e.startDate, endDate: e.endDate, eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', isAccessibleForFree: e.free,
       location: { '@type': 'Place', name: e.place, address: { '@type': 'PostalAddress', addressLocality: e.locality, addressRegion: 'County Kerry', addressCountry: 'IE' } },
+      ...(e.organizer && { organizer: { '@type': 'Organization', name: e.organizer[0], url: e.organizer[1] } }),
+      offers: { '@type': 'Offer', price: e.price, priceCurrency: 'EUR', url: e.tickets || url },
       image: [(h.match(/property="og:image" content="([^"]+)"/) || [])[1]].filter(Boolean) });
   }
   const ld = `<script type="application/ld+json" data-auto="page">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;

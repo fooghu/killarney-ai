@@ -116,6 +116,11 @@ shared.css            OLD stylesheet, only used by homepage.html
 
 ## Changelog
 
+### 2026-12-29 — Google Search Console messages
+- **"Not found (404)".** The addresses used before June 2026 (`/aghadoe`, `/ross-island`, …) and the links on the old homepage (`/golf.html`, `/music.html`, …) now lead to the matching guide. They are in `_redirects`.
+- **Event details.** Puck Fair and St Patrick's Day now name their organiser and are marked as free (price 0). Wander Wild has its lowest ticket price and booking page. Google may keep suggesting `performer`, and `organizer` for Wander Wild: we found no confirmed name, and both are optional.
+- The Wander Wild website is now given as wanderwildfestival.com, the address killarney.ie links to.
+
 ### 2026-12-23 — Fact-check of the published guides
 All 38 guides were read and their checkable claims compared with online sources (National Park, Heritage Ireland, organisers, newspapers, and Wikipedia where nothing better was found). Corrected guides end with a "Sources" list. This was an online check, not a visit, so no "Checked on" dates were added.
 - **Safety.** Purple Mountain was recommended to walkers who can't navigate. It is steep and unmarked, and the guide, Hiking and the hubs now say so.
